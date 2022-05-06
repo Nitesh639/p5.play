@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Animation", "classes/Camera", "classes/Group", "classes/p5.play", "classes/Sprite", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
         </form>
     </div>
 </div>
@@ -38,11 +38,12 @@
     <div id="sidebar">
     <div id="classes">
         <ul id="api-classes" class="nav nav-list">
-                <li><a href="../classes/Animation.html">Animation</a></li>
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
                 <li><a href="../classes/p5.play.html">p5.play</a></li>
+                <li><a href="../classes/Quadtree.html">Quadtree</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
+                <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
                 <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
@@ -111,11 +112,15 @@ it belongs to.</p>
 			<strong>Methods</strong>
 			<ul>
 				<li class="private"><a href="#method-_groupCollide"><span class="im">_groupCollide</span>(<span class="ia">type</span><span class="ia">target</span><span class="ia">callback</span>)</a></li>
+				<li class=""><a href="#method-_rebuildQuadtree"><span class="im">_rebuildQuadtree</span>()</a></li>
 				<li class=""><a href="#method-add"><span class="im">add</span>(<span class="ia">s</span>)</a></li>
+				<li class=""><a href="#method-addAnimation"><span class="im">addAnimation</span>(<span class="ia">label</span><span class="ia">animation</span>)</a></li>
+				<li class=""><a href="#method-addImage"><span class="im">addImage</span>(<span class="ia">label</span><span class="ia">img</span>)</a></li>
 				<li class=""><a href="#method-bounce"><span class="im">bounce</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-clear"><span class="im">clear</span>()</a></li>
 				<li class=""><a href="#method-collide"><span class="im">collide</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-contains"><span class="im">contains</span>(<span class="ia">sprite</span>)</a></li>
+				<li class=""><a href="#method-cull"><span class="im">cull</span>(<span class="ia">top|size</span><span class="ia">bottom|cb</span><span class="ia">left</span><span class="ia">right</span><span class="ia">cb</span>)</a></li>
 				<li class=""><a href="#method-displace"><span class="im">displace</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-draw"><span class="im">draw</span>()</a></li>
 				<li class=""><a href="#method-get"><span class="im">get</span>(<span class="ia">i</span>)</a></li>
@@ -130,6 +135,12 @@ it belongs to.</p>
 			</ul>
 		</li>
 
+		<li>
+			<strong>Properties</strong>
+			<ul>
+				<li class=""><a href="#prop-animations"><span class="ip">animations</span></a></li>
+			</ul>
+		</li>
 
 
 	</ul>
@@ -155,7 +166,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2577"><code>lib&#x2F;p5.play.js:2577</code></a>
+		<a href="../files/lib_p5.play.js.html#l1851"><code>lib&#x2F;p5.play.js:1851</code></a>
 		</p>
 
 
@@ -203,7 +214,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2787"><code>lib&#x2F;p5.play.js:2787</code></a>
+		<a href="../files/lib_p5.play.js.html#l2347"><code>lib&#x2F;p5.play.js:2347</code></a>
 		</p>
 
 
@@ -261,6 +272,35 @@ Internal use</p>
 		</div>
 
 </div>
+<div id="method-_rebuildQuadtree" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>_rebuildQuadtree</code></span>
+
+		<span class="paren">()</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l2129"><code>lib&#x2F;p5.play.js:2129</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Not for p5.play users! This method is used to rebuild quad tree and
+should only be called on the allSprites group.</p>
+</div>
+
+
+
+</div>
 <div id="method-add" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>add</code></span>
@@ -282,14 +322,15 @@ Internal use</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2633"><code>lib&#x2F;p5.play.js:2633</code></a>
+		<a href="../files/lib_p5.play.js.html#l2036"><code>lib&#x2F;p5.play.js:2036</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Adds a sprite to the group.</p>
+	<div class="description"><p>Adds a sprite to the group. Returns true if the sprite was added
+because it was not already in the group.</p>
 </div>
 
 		<div class="params">
@@ -302,6 +343,154 @@ Internal use</p>
 
 
 					<div class="param-description"><p>The sprite to be added</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+<div id="method-addAnimation" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>addAnimation</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>label</code>
+				</li>
+				<li class="arg">
+						<code>animation</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l2270"><code>lib&#x2F;p5.play.js:2270</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Adds an animation to the group.
+The animation should be preloaded in the preload() function
+using loadAnimation.
+Animations require a identifying label (string) to change them.
+Animations are stored in the group but not necessarily displayed
+until Sprite.changeAnimation(label) is called.</p>
+<p>Usage:</p>
+<ul>
+<li>group.addAnimation(label, animation);</li>
+</ul>
+<p>Alternative usages. See SpriteAnimation for more information on file sequences:</p>
+<ul>
+<li>group.addAnimation(label, firstFrame, lastFrame);</li>
+<li>group.addAnimation(label, frame1, frame2, frame3...);</li>
+</ul>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">label</code>
+						<span class="type">String</span>
+
+
+					<div class="param-description"><p>SpriteAnimation identifier</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">animation</code>
+						<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
+
+
+					<div class="param-description"><p>The preloaded animation</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+<div id="method-addImage" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>addImage</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>label</code>
+				</li>
+				<li class="arg">
+						<code class="optional">img</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l2245"><code>lib&#x2F;p5.play.js:2245</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Adds an image to the Group.
+An image will be considered a one-frame animation.
+The image should be preloaded in the preload() function using p5 loadImage.
+Animations require a identifying label (string) to change them.
+The image is stored in the Group but not necessarily displayed
+until Sprite.changeAnimation(label) is called</p>
+<p>Usages:</p>
+<ul>
+<li>group.addImage(label, image);</li>
+<li>group.addImage(image);</li>
+</ul>
+<p>If only an image is passed no label is specified</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">label</code>
+						<span class="type">String  |  p5.Image</span>
+
+
+					<div class="param-description"><p>Label or image</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[img]</code>
+						<span class="type">p5.Image</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>Image</p>
 </div>
 
 				</li>
@@ -337,7 +526,7 @@ Internal use</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2891"><code>lib&#x2F;p5.play.js:2891</code></a>
+		<a href="../files/lib_p5.play.js.html#l1965"><code>lib&#x2F;p5.play.js:1965</code></a>
 		</p>
 
 
@@ -421,7 +610,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2670"><code>lib&#x2F;p5.play.js:2670</code></a>
+		<a href="../files/lib_p5.play.js.html#l2144"><code>lib&#x2F;p5.play.js:2144</code></a>
 		</p>
 
 
@@ -462,7 +651,7 @@ Does not remove the actual sprites.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2833"><code>lib&#x2F;p5.play.js:2833</code></a>
+		<a href="../files/lib_p5.play.js.html#l1907"><code>lib&#x2F;p5.play.js:1907</code></a>
 		</p>
 
 
@@ -555,7 +744,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2609"><code>lib&#x2F;p5.play.js:2609</code></a>
+		<a href="../files/lib_p5.play.js.html#l2012"><code>lib&#x2F;p5.play.js:2012</code></a>
 		</p>
 
 
@@ -592,6 +781,106 @@ function explosion(spriteA, spriteB) {
 		</div>
 
 </div>
+<div id="method-cull" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>cull</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>top|size</code>
+				</li>
+				<li class="arg">
+						<code>bottom|cb</code>
+				</li>
+				<li class="arg">
+						<code class="optional">left</code>
+				</li>
+				<li class="arg">
+						<code class="optional">right</code>
+				</li>
+				<li class="arg">
+						<code class="optional">cb</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l2063"><code>lib&#x2F;p5.play.js:2063</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Remove sprites that go outside the culling boundary</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">top|size</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>The distance that sprites can move below the p5.js canvas before they are removed. <em>OR</em> The distance sprites can travel outside the screen on all sides before they get removed.</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">bottom|cb</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>The distance that sprites can move below the p5.js canvas before they are removed.</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[left]</code>
+						<span class="type">Number</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>The distance that sprites can move beyond the left side of the p5.js canvas before they are removed.</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[right]</code>
+						<span class="type">Number</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>The distance that sprites can move beyond the right side of the p5.js canvas before they are removed.</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[cb]</code>
+						<span class="type">Function</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>The function to be called if any sprites in the group are culled</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
 <div id="method-displace" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>displace</code></span>
@@ -619,7 +908,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2862"><code>lib&#x2F;p5.play.js:2862</code></a>
+		<a href="../files/lib_p5.play.js.html#l1936"><code>lib&#x2F;p5.play.js:1936</code></a>
 		</p>
 
 
@@ -703,7 +992,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2752"><code>lib&#x2F;p5.play.js:2752</code></a>
+		<a href="../files/lib_p5.play.js.html#l2229"><code>lib&#x2F;p5.play.js:2229</code></a>
 		</p>
 
 
@@ -737,7 +1026,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2599"><code>lib&#x2F;p5.play.js:2599</code></a>
+		<a href="../files/lib_p5.play.js.html#l2002"><code>lib&#x2F;p5.play.js:2002</code></a>
 		</p>
 
 
@@ -780,7 +1069,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2620"><code>lib&#x2F;p5.play.js:2620</code></a>
+		<a href="../files/lib_p5.play.js.html#l2023"><code>lib&#x2F;p5.play.js:2023</code></a>
 		</p>
 
 
@@ -811,7 +1100,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2720"><code>lib&#x2F;p5.play.js:2720</code></a>
+		<a href="../files/lib_p5.play.js.html#l2197"><code>lib&#x2F;p5.play.js:2197</code></a>
 		</p>
 
 
@@ -851,7 +1140,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2736"><code>lib&#x2F;p5.play.js:2736</code></a>
+		<a href="../files/lib_p5.play.js.html#l2213"><code>lib&#x2F;p5.play.js:2213</code></a>
 		</p>
 
 
@@ -900,7 +1189,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2806"><code>lib&#x2F;p5.play.js:2806</code></a>
+		<a href="../files/lib_p5.play.js.html#l1881"><code>lib&#x2F;p5.play.js:1881</code></a>
 		</p>
 
 
@@ -991,7 +1280,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2680"><code>lib&#x2F;p5.play.js:2680</code></a>
+		<a href="../files/lib_p5.play.js.html#l2154"><code>lib&#x2F;p5.play.js:2154</code></a>
 		</p>
 
 
@@ -1044,7 +1333,7 @@ Does not remove the actual sprite, only the affiliation (reference).</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2658"><code>lib&#x2F;p5.play.js:2658</code></a>
+		<a href="../files/lib_p5.play.js.html#l2112"><code>lib&#x2F;p5.play.js:2112</code></a>
 		</p>
 
 
@@ -1073,7 +1362,7 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2650"><code>lib&#x2F;p5.play.js:2650</code></a>
+		<a href="../files/lib_p5.play.js.html#l2055"><code>lib&#x2F;p5.play.js:2055</code></a>
 		</p>
 
 
@@ -1101,14 +1390,16 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2712"><code>lib&#x2F;p5.play.js:2712</code></a>
+		<a href="../files/lib_p5.play.js.html#l2187"><code>lib&#x2F;p5.play.js:2187</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Returns a copy of the group as standard array.</p>
+	<div class="description"><p>Returns a copy of the group as standard array.
+Keep for backwards compatibility, not necessary now
+since Group extends Array.</p>
 </div>
 
 
@@ -1117,6 +1408,37 @@ from the scene.</p>
         </div>
     </div>
 
+    <div id="properties" class="page-section">
+        <h2 class="off-left">Properties</h2>
+
+        <div class="item-list">
+<div id="prop-animations" class="property item ">
+    <h3 class="name"><code>animations</code></h3>
+    <span class="type">Object</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l1873"><code>lib&#x2F;p5.play.js:1873</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Keys are the animation label, values are SpriteAnimation objects.</p>
+
+    </div>
+
+
+
+</div>
+        </div>
+    </div>
 
 
 

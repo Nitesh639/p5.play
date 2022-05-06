@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Animation", "classes/Camera", "classes/Group", "classes/p5.play", "classes/Sprite", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
         </form>
     </div>
 </div>
@@ -38,11 +38,12 @@
     <div id="sidebar">
     <div id="classes">
         <ul id="api-classes" class="nav nav-list">
-                <li><a href="../classes/Animation.html">Animation</a></li>
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
                 <li><a href="../classes/p5.play.html">p5.play</a></li>
+                <li><a href="../classes/Quadtree.html">Quadtree</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
+                <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
                 <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
@@ -90,7 +91,7 @@
 
 
 <div class="yuidoc-class-description">
-<p>Represents a sprite sheet and all it's frames.  To be used with Animation,
+<p>Represents a sprite sheet and all it's frames.  To be used with SpriteAnimation,
 or static drawing single frames.</p>
 <p>There are two different ways to load a SpriteSheet</p>
 <ol>
@@ -117,12 +118,17 @@ sprite sheets that don't have uniform rows and columns.</p>
 			<strong>Methods</strong>
 			<ul>
 				<li class="private"><a href="#method-_generateSheetFrames"><span class="im">_generateSheetFrames</span>()</a></li>
-				<li class="private"><a href="#method-_warn"><span class="im">_warn</span>(<span class="ia">message</span>)</a></li>
 				<li class=""><a href="#method-clone"><span class="im">clone</span>()</a></li>
 				<li class=""><a href="#method-drawFrame"><span class="im">drawFrame</span>(<span class="ia">frame_name</span><span class="ia">x</span><span class="ia">y</span><span class="ia">width</span><span class="ia">height</span>)</a></li>
 			</ul>
 		</li>
 
+		<li>
+			<strong>Properties</strong>
+			<ul>
+				<li class=""><a href="#prop-{number} height    Height"><span class="ip">{number} height    Height</span></a></li>
+			</ul>
+		</li>
 
 
 	</ul>
@@ -154,7 +160,7 @@ sprite sheets that don't have uniform rows and columns.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3810"><code>lib&#x2F;p5.play.js:3810</code></a>
+		<a href="../files/lib_p5.play.js.html#l3154"><code>lib&#x2F;p5.play.js:3154</code></a>
 		</p>
 
 
@@ -215,7 +221,7 @@ player_sprite_sheet = loadSpriteSheet('assets/player_spritesheet.png', player_fr
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3845"><code>lib&#x2F;p5.play.js:3845</code></a>
+		<a href="../files/lib_p5.play.js.html#l3219"><code>lib&#x2F;p5.play.js:3219</code></a>
 		</p>
 
 
@@ -225,56 +231,6 @@ player_sprite_sheet = loadSpriteSheet('assets/player_spritesheet.png', player_fr
 	<div class="description"><p>Generate the frames data for this sprite sheet baesd on user params</p>
 </div>
 
-
-
-</div>
-<div id="method-_warn" class="method item private">
-	<div class="method-signature">
-	<span class="name"><code>_warn</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>message</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-		<span class="flag private">private</span>
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l4321"><code>lib&#x2F;p5.play.js:4321</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Log a warning message to the host console, using native <code>console.warn</code>
-if it is available but falling back on <code>console.log</code> if not.  If no
-console is available, this method will fail silently.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">message</code>
-						<span class="type">!string</span>
-
-
-
-				</li>
-			</ul>
-		</div>
 
 
 </div>
@@ -296,7 +252,7 @@ console is available, this method will fail silently.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3926"><code>lib&#x2F;p5.play.js:3926</code></a>
+		<a href="../files/lib_p5.play.js.html#l3285"><code>lib&#x2F;p5.play.js:3285</code></a>
 		</p>
 
 
@@ -352,7 +308,7 @@ using the same animation you need to clone it.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3899"><code>lib&#x2F;p5.play.js:3899</code></a>
+		<a href="../files/lib_p5.play.js.html#l3248"><code>lib&#x2F;p5.play.js:3248</code></a>
 		</p>
 
 
@@ -421,6 +377,38 @@ using the same animation you need to clone it.</p>
         </div>
     </div>
 
+    <div id="properties" class="page-section">
+        <h2 class="off-left">Properties</h2>
+
+        <div class="item-list">
+<div id="prop-{number} height    Height" class="property item ">
+    <h3 class="name"><code>{number} height    Height</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l3320"><code>lib&#x2F;p5.play.js:3320</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The Quadtree uses rectangle objects for all areas ("Rect").
+All rectangles require the properties x, y, width, height</p>
+
+    </div>
+
+
+
+</div>
+        </div>
+    </div>
 
 
 

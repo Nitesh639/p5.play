@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Animation - p5.play</title>
+    <title>SpriteAnimation - p5.play</title>
     <link rel="stylesheet" href="">
     <link rel="stylesheet" href="../assets/vendor/prettify/prettify-min.css">
     <link rel="stylesheet" href="../assets/css/main.css" id="site_styles">
@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Animation", "classes/Camera", "classes/Group", "classes/p5.play", "classes/Sprite", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
         </form>
     </div>
 </div>
@@ -38,11 +38,12 @@
     <div id="sidebar">
     <div id="classes">
         <ul id="api-classes" class="nav nav-list">
-                <li><a href="../classes/Animation.html">Animation</a></li>
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
                 <li><a href="../classes/p5.play.html">p5.play</a></li>
+                <li><a href="../classes/Quadtree.html">Quadtree</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
+                <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
                 <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
@@ -77,7 +78,7 @@
                 <div id="docs-main">
                     <div class="content">
 <div class="page-header">
-    <h1>Animation</h1>
+    <h1>SpriteAnimation</h1>
 </div>
 
 
@@ -90,7 +91,7 @@
 
 
 <div class="yuidoc-class-description">
-<p>An Animation object contains a series of images (p5.Image) that
+<p>An SpriteAnimation object contains a series of images (p5.Image) that
 can be displayed sequentially.</p>
 <p>All files must be png images. You must include the directory from the sketch root,
 and the extension .png</p>
@@ -125,6 +126,7 @@ p5.play will try to detect the sequence pattern.</p>
 				<li class=""><a href="#method-getWidth"><span class="im">getWidth</span>()</a></li>
 				<li class=""><a href="#method-goToFrame"><span class="im">goToFrame</span>(<span class="ia">toFrame</span>)</a></li>
 				<li class=""><a href="#method-nextFrame"><span class="im">nextFrame</span>()</a></li>
+				<li class=""><a href="#method-onComplete"><span class="im">onComplete</span>()</a></li>
 				<li class=""><a href="#method-play"><span class="im">play</span>()</a></li>
 				<li class=""><a href="#method-previousFrame"><span class="im">previousFrame</span>()</a></li>
 				<li class=""><a href="#method-rewind"><span class="im">rewind</span>()</a></li>
@@ -153,9 +155,9 @@ p5.play will try to detect the sequence pattern.</p>
     <div class="constructor yuidoc-class-constructor page-section">
         <h2>Constructor</h2>
         <div class="item-list">
-<div id="method-Animation" class="method item ">
+<div id="method-SpriteAnimation" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>Animation</code></span>
+	<span class="name"><code>SpriteAnimation</code></span>
 
 		<div class="args">
 			<span class="paren">(</span><ul class="args-list inline commas">
@@ -180,7 +182,7 @@ p5.play will try to detect the sequence pattern.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3273"><code>lib&#x2F;p5.play.js:3273</code></a>
+		<a href="../files/lib_p5.play.js.html#l2638"><code>lib&#x2F;p5.play.js:2638</code></a>
 		</p>
 
 
@@ -277,7 +279,7 @@ function draw() {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3661"><code>lib&#x2F;p5.play.js:3661</code></a>
+		<a href="../files/lib_p5.play.js.html#l3016"><code>lib&#x2F;p5.play.js:3016</code></a>
 		</p>
 
 
@@ -311,7 +313,7 @@ function draw() {
 
 		<span class="paren">()</span>
 		<span class="returns-inline">
-			<span class="type"><a href="../classes/Animation.html" class="crosslink">Animation</a></span>
+			<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
 		</span>
 	</div>
 
@@ -323,7 +325,7 @@ function draw() {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3505"><code>lib&#x2F;p5.play.js:3505</code></a>
+		<a href="../files/lib_p5.play.js.html#l2853"><code>lib&#x2F;p5.play.js:2853</code></a>
 		</p>
 
 
@@ -339,7 +341,7 @@ using the same animation you need to clone it.</p>
 			<h4>Returns:</h4>
 
 			<div class="returns-description">
-						<span class="type"><a href="../classes/Animation.html" class="crosslink">Animation</a></span>:
+						<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>:
 					<p>A clone of the current animation</p>
 
 			</div>
@@ -373,7 +375,7 @@ using the same animation you need to clone it.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3530"><code>lib&#x2F;p5.play.js:3530</code></a>
+		<a href="../files/lib_p5.play.js.html#l2878"><code>lib&#x2F;p5.play.js:2878</code></a>
 		</p>
 
 
@@ -439,7 +441,7 @@ Updates the frames automatically.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3729"><code>lib&#x2F;p5.play.js:3729</code></a>
+		<a href="../files/lib_p5.play.js.html#l3076"><code>lib&#x2F;p5.play.js:3076</code></a>
 		</p>
 
 
@@ -479,7 +481,7 @@ Updates the frames automatically.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3749"><code>lib&#x2F;p5.play.js:3749</code></a>
+		<a href="../files/lib_p5.play.js.html#l3096"><code>lib&#x2F;p5.play.js:3096</code></a>
 		</p>
 
 
@@ -519,7 +521,7 @@ Updates the frames automatically.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3788"><code>lib&#x2F;p5.play.js:3788</code></a>
+		<a href="../files/lib_p5.play.js.html#l3135"><code>lib&#x2F;p5.play.js:3135</code></a>
 		</p>
 
 
@@ -566,7 +568,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3759"><code>lib&#x2F;p5.play.js:3759</code></a>
+		<a href="../files/lib_p5.play.js.html#l3106"><code>lib&#x2F;p5.play.js:3106</code></a>
 		</p>
 
 
@@ -621,7 +623,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3739"><code>lib&#x2F;p5.play.js:3739</code></a>
+		<a href="../files/lib_p5.play.js.html#l3086"><code>lib&#x2F;p5.play.js:3086</code></a>
 		</p>
 
 
@@ -661,7 +663,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3770"><code>lib&#x2F;p5.play.js:3770</code></a>
+		<a href="../files/lib_p5.play.js.html#l3117"><code>lib&#x2F;p5.play.js:3117</code></a>
 		</p>
 
 
@@ -705,7 +707,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3709"><code>lib&#x2F;p5.play.js:3709</code></a>
+		<a href="../files/lib_p5.play.js.html#l3056"><code>lib&#x2F;p5.play.js:3056</code></a>
 		</p>
 
 
@@ -748,7 +750,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3677"><code>lib&#x2F;p5.play.js:3677</code></a>
+		<a href="../files/lib_p5.play.js.html#l3030"><code>lib&#x2F;p5.play.js:3030</code></a>
 		</p>
 
 
@@ -759,6 +761,44 @@ If there is no image loaded, returns 1.</p>
 </div>
 
 
+
+</div>
+<div id="method-onComplete" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>onComplete</code></span>
+
+		<span class="paren">()</span>
+		<span class="returns-inline">
+			<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
+		</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l3006"><code>lib&#x2F;p5.play.js:3006</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>fire when animation ends</p>
+</div>
+
+
+		<div class="returns">
+			<h4>Returns:</h4>
+
+			<div class="returns-description">
+						<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
+			</div>
+		</div>
 
 </div>
 <div id="method-play" class="method item ">
@@ -776,7 +816,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3633"><code>lib&#x2F;p5.play.js:3633</code></a>
+		<a href="../files/lib_p5.play.js.html#l2978"><code>lib&#x2F;p5.play.js:2978</code></a>
 		</p>
 
 
@@ -804,7 +844,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3693"><code>lib&#x2F;p5.play.js:3693</code></a>
+		<a href="../files/lib_p5.play.js.html#l3043"><code>lib&#x2F;p5.play.js:3043</code></a>
 		</p>
 
 
@@ -832,7 +872,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3652"><code>lib&#x2F;p5.play.js:3652</code></a>
+		<a href="../files/lib_p5.play.js.html#l2997"><code>lib&#x2F;p5.play.js:2997</code></a>
 		</p>
 
 
@@ -860,7 +900,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l3643"><code>lib&#x2F;p5.play.js:3643</code></a>
+		<a href="../files/lib_p5.play.js.html#l2988"><code>lib&#x2F;p5.play.js:2988</code></a>
 		</p>
 
 
@@ -891,7 +931,7 @@ If there is no image loaded, returns 1.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3376"><code>lib&#x2F;p5.play.js:3376</code></a>
+        <a href="../files/lib_p5.play.js.html#l2740"><code>lib&#x2F;p5.play.js:2740</code></a>
         </p>
 
 
@@ -916,7 +956,7 @@ If there is no image loaded, returns 1.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3338"><code>lib&#x2F;p5.play.js:3338</code></a>
+        <a href="../files/lib_p5.play.js.html#l2702"><code>lib&#x2F;p5.play.js:2702</code></a>
         </p>
 
 
@@ -944,7 +984,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3323"><code>lib&#x2F;p5.play.js:3323</code></a>
+        <a href="../files/lib_p5.play.js.html#l2687"><code>lib&#x2F;p5.play.js:2687</code></a>
         </p>
 
 
@@ -969,7 +1009,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3367"><code>lib&#x2F;p5.play.js:3367</code></a>
+        <a href="../files/lib_p5.play.js.html#l2731"><code>lib&#x2F;p5.play.js:2731</code></a>
         </p>
 
 
@@ -995,7 +1035,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3349"><code>lib&#x2F;p5.play.js:3349</code></a>
+        <a href="../files/lib_p5.play.js.html#l2713"><code>lib&#x2F;p5.play.js:2713</code></a>
         </p>
 
 
@@ -1021,7 +1061,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l3358"><code>lib&#x2F;p5.play.js:3358</code></a>
+        <a href="../files/lib_p5.play.js.html#l2722"><code>lib&#x2F;p5.play.js:2722</code></a>
         </p>
 
 
