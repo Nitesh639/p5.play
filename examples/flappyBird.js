@@ -1,22 +1,22 @@
-//flappy bird-like
-//mouse click or x to flap
+// flappy bird clone
+// mouse click or x to flap
 
 let GRAVITY = 0.3;
 let FLAP = -7;
 let GROUND_Y = 450;
 let MIN_OPENING = 300;
-let bird, ground;
-let pipes;
-let gameOver;
+let bird, ground, pipes, gameOver;
 let birdImg, pipeImg, groundImg, bgImg;
 
-function setup() {
-	createCanvas(400, 600);
-
+function preload() {
 	birdImg = loadImage('assets/flappy_bird.png');
 	pipeImg = loadImage('assets/flappy_pipe.png');
 	groundImg = loadImage('assets/flappy_ground.png');
 	bgImg = loadImage('assets/flappy_bg.png');
+}
+
+function setup() {
+	createCanvas(400, 600);
 
 	bird = createSprite(width / 2, height / 2, 40, 40);
 	bird.rotateToDirection = true;
@@ -44,9 +44,7 @@ function draw() {
 
 		bird.velocity.y += GRAVITY;
 
-		if (bird.position.y < 0) {
-			bird.position.y = 0;
-		}
+		if (bird.position.y < 0) bird.position.y = 0;
 
 		if (bird.position.y + bird.height / 2 > GROUND_Y) {
 			die();

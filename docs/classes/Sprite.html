@@ -161,6 +161,10 @@ puts it in front of all other sprites by default.</p>
 				<li class=""><a href="#prop-mouseActive"><span class="ip">mouseActive</span></a></li>
 				<li class=""><a href="#prop-mouseIsOver"><span class="ip">mouseIsOver</span></a></li>
 				<li class=""><a href="#prop-mouseIsPressed"><span class="ip">mouseIsPressed</span></a></li>
+				<li class=""><a href="#prop-onBounce"><span class="ip">onBounce</span></a></li>
+				<li class=""><a href="#prop-onCollide"><span class="ip">onCollide</span></a></li>
+				<li class=""><a href="#prop-onDisplace"><span class="ip">onDisplace</span></a></li>
+				<li class=""><a href="#prop-onOverlap"><span class="ip">onOverlap</span></a></li>
 				<li class=""><a href="#prop-originalHeight"><span class="ip">originalHeight</span></a></li>
 				<li class=""><a href="#prop-originalWidth"><span class="ip">originalWidth</span></a></li>
 				<li class=""><a href="#prop-position"><span class="ip">position</span></a></li>
@@ -306,7 +310,7 @@ until an image or new collider are set createVector</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1174"><code>lib&#x2F;p5.play.js:1174</code></a>
+		<a href="../files/lib_p5.play.js.html#l1214"><code>lib&#x2F;p5.play.js:1214</code></a>
 		</p>
 
 
@@ -381,7 +385,7 @@ until Sprite.changeAnimation(label) is called.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1149"><code>lib&#x2F;p5.play.js:1149</code></a>
+		<a href="../files/lib_p5.play.js.html#l1189"><code>lib&#x2F;p5.play.js:1189</code></a>
 		</p>
 
 
@@ -454,7 +458,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1115"><code>lib&#x2F;p5.play.js:1115</code></a>
+		<a href="../files/lib_p5.play.js.html#l1155"><code>lib&#x2F;p5.play.js:1155</code></a>
 		</p>
 
 
@@ -513,7 +517,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1050"><code>lib&#x2F;p5.play.js:1050</code></a>
+		<a href="../files/lib_p5.play.js.html#l1090"><code>lib&#x2F;p5.play.js:1090</code></a>
 		</p>
 
 
@@ -529,7 +533,7 @@ The force is added to the current velocity.</p>
 			<ul class="params-list">
 				<li class="param">
 						<code class="param-name">group</code>
-						<span class="type">Object</span>
+						<span class="type"><a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
 
@@ -566,7 +570,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1134"><code>lib&#x2F;p5.play.js:1134</code></a>
+		<a href="../files/lib_p5.play.js.html#l1174"><code>lib&#x2F;p5.play.js:1174</code></a>
 		</p>
 
 
@@ -640,7 +644,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1443"><code>lib&#x2F;p5.play.js:1443</code></a>
+		<a href="../files/lib_p5.play.js.html#l1483"><code>lib&#x2F;p5.play.js:1483</code></a>
 		</p>
 
 
@@ -665,7 +669,7 @@ current sprite and the colliding sprite.</p>
 			<ul class="params-list">
 				<li class="param">
 						<code class="param-name">target</code>
-						<span class="type">Object</span>
+						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
 					<div class="param-description"><p>Sprite or group to check against the current one</p>
@@ -730,7 +734,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1261"><code>lib&#x2F;p5.play.js:1261</code></a>
+		<a href="../files/lib_p5.play.js.html#l1301"><code>lib&#x2F;p5.play.js:1301</code></a>
 		</p>
 
 
@@ -783,7 +787,7 @@ has been added to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1240"><code>lib&#x2F;p5.play.js:1240</code></a>
+		<a href="../files/lib_p5.play.js.html#l1280"><code>lib&#x2F;p5.play.js:1280</code></a>
 		</p>
 
 
@@ -839,7 +843,7 @@ Equivalent to changeAnimation</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1380"><code>lib&#x2F;p5.play.js:1380</code></a>
+		<a href="../files/lib_p5.play.js.html#l1420"><code>lib&#x2F;p5.play.js:1420</code></a>
 		</p>
 
 
@@ -864,7 +868,7 @@ current sprite and the colliding sprite.</p>
 			<ul class="params-list">
 				<li class="param">
 						<code class="param-name">target</code>
-						<span class="type">Object</span>
+						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
 					<div class="param-description"><p>Sprite or group to check against the current one</p>
@@ -935,7 +939,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1412"><code>lib&#x2F;p5.play.js:1412</code></a>
+		<a href="../files/lib_p5.play.js.html#l1452"><code>lib&#x2F;p5.play.js:1452</code></a>
 		</p>
 
 
@@ -960,7 +964,7 @@ current sprite and the colliding sprite.</p>
 			<ul class="params-list">
 				<li class="param">
 						<code class="param-name">target</code>
-						<span class="type">Object</span>
+						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
 					<div class="param-description"><p>Sprite or group to check against the current one</p>
@@ -1021,7 +1025,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l904"><code>lib&#x2F;p5.play.js:904</code></a>
+		<a href="../files/lib_p5.play.js.html#l944"><code>lib&#x2F;p5.play.js:944</code></a>
 		</p>
 
 
@@ -1050,7 +1054,7 @@ Called automatically, it should not be overridden</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l962"><code>lib&#x2F;p5.play.js:962</code></a>
+		<a href="../files/lib_p5.play.js.html#l1002"><code>lib&#x2F;p5.play.js:1002</code></a>
 		</p>
 
 
@@ -1086,7 +1090,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1251"><code>lib&#x2F;p5.play.js:1251</code></a>
+		<a href="../files/lib_p5.play.js.html#l1291"><code>lib&#x2F;p5.play.js:1291</code></a>
 		</p>
 
 
@@ -1123,7 +1127,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l838"><code>lib&#x2F;p5.play.js:838</code></a>
+		<a href="../files/lib_p5.play.js.html#l878"><code>lib&#x2F;p5.play.js:878</code></a>
 		</p>
 
 
@@ -1154,7 +1158,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1028"><code>lib&#x2F;p5.play.js:1028</code></a>
+		<a href="../files/lib_p5.play.js.html#l1068"><code>lib&#x2F;p5.play.js:1068</code></a>
 		</p>
 
 
@@ -1194,7 +1198,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1018"><code>lib&#x2F;p5.play.js:1018</code></a>
+		<a href="../files/lib_p5.play.js.html#l1058"><code>lib&#x2F;p5.play.js:1058</code></a>
 		</p>
 
 
@@ -1237,7 +1241,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1063"><code>lib&#x2F;p5.play.js:1063</code></a>
+		<a href="../files/lib_p5.play.js.html#l1103"><code>lib&#x2F;p5.play.js:1103</code></a>
 		</p>
 
 
@@ -1289,7 +1293,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l856"><code>lib&#x2F;p5.play.js:856</code></a>
+		<a href="../files/lib_p5.play.js.html#l896"><code>lib&#x2F;p5.play.js:896</code></a>
 		</p>
 
 
@@ -1353,7 +1357,7 @@ If no argument returns the current x mirroring</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l871"><code>lib&#x2F;p5.play.js:871</code></a>
+		<a href="../files/lib_p5.play.js.html#l911"><code>lib&#x2F;p5.play.js:911</code></a>
 		</p>
 
 
@@ -1408,7 +1412,7 @@ If no argument returns the current y mirroring</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l712"><code>lib&#x2F;p5.play.js:712</code></a>
+		<a href="../files/lib_p5.play.js.html#l752"><code>lib&#x2F;p5.play.js:752</code></a>
 		</p>
 
 
@@ -1449,7 +1453,7 @@ onMouseOver, onMouseOut, onMousePressed, onMouseReleased</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1351"><code>lib&#x2F;p5.play.js:1351</code></a>
+		<a href="../files/lib_p5.play.js.html#l1391"><code>lib&#x2F;p5.play.js:1391</code></a>
 		</p>
 
 
@@ -1472,7 +1476,7 @@ current sprite and the colliding sprite.</p>
 			<ul class="params-list">
 				<li class="param">
 						<code class="param-name">target</code>
-						<span class="type">Object</span>
+						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
 					<div class="param-description"><p>Sprite or group to check against the current one</p>
@@ -1543,7 +1547,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1290"><code>lib&#x2F;p5.play.js:1290</code></a>
+		<a href="../files/lib_p5.play.js.html#l1330"><code>lib&#x2F;p5.play.js:1330</code></a>
 		</p>
 
 
@@ -1618,7 +1622,7 @@ against only the visible part of the sprite.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1322"><code>lib&#x2F;p5.play.js:1322</code></a>
+		<a href="../files/lib_p5.play.js.html#l1362"><code>lib&#x2F;p5.play.js:1362</code></a>
 		</p>
 
 
@@ -1679,7 +1683,7 @@ against only the visible part of the sprite.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l986"><code>lib&#x2F;p5.play.js:986</code></a>
+		<a href="../files/lib_p5.play.js.html#l1026"><code>lib&#x2F;p5.play.js:1026</code></a>
 		</p>
 
 
@@ -1726,7 +1730,7 @@ The removed Sprite won't be drawn or updated anymore.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l771"><code>lib&#x2F;p5.play.js:771</code></a>
+		<a href="../files/lib_p5.play.js.html#l811"><code>lib&#x2F;p5.play.js:811</code></a>
 		</p>
 
 
@@ -1823,7 +1827,7 @@ different dimensions and offset from the sprite's center.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l681"><code>lib&#x2F;p5.play.js:681</code></a>
+		<a href="../files/lib_p5.play.js.html#l721"><code>lib&#x2F;p5.play.js:721</code></a>
 		</p>
 
 
@@ -1861,7 +1865,7 @@ placeholder rectangle or the bounding box of the image.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1081"><code>lib&#x2F;p5.play.js:1081</code></a>
+		<a href="../files/lib_p5.play.js.html#l1121"><code>lib&#x2F;p5.play.js:1121</code></a>
 		</p>
 
 
@@ -1927,7 +1931,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1006"><code>lib&#x2F;p5.play.js:1006</code></a>
+		<a href="../files/lib_p5.play.js.html#l1046"><code>lib&#x2F;p5.play.js:1046</code></a>
 		</p>
 
 
@@ -1979,7 +1983,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l558"><code>lib&#x2F;p5.play.js:558</code></a>
+		<a href="../files/lib_p5.play.js.html#l598"><code>lib&#x2F;p5.play.js:598</code></a>
 		</p>
 
 
@@ -2012,7 +2016,7 @@ Called automatically at the beginning of the draw cycle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l515"><code>lib&#x2F;p5.play.js:515</code></a>
+        <a href="../files/lib_p5.play.js.html#l555"><code>lib&#x2F;p5.play.js:555</code></a>
         </p>
 
 
@@ -2523,6 +2527,166 @@ Read only.</p>
 
 
 
+</div>
+<div id="prop-onBounce" class="property item ">
+    <h3 class="name"><code>onBounce</code></h3>
+    <span class="type">Function</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l545"><code>lib&#x2F;p5.play.js:545</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Called if the sprite bounced another sprite when checked with
+the bounce function.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">other</code>
+                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
+
+                <div class="param-description">
+                    <p>Receives the sprite that this sprite bounced.</p>
+
+                </div>
+
+            </li>
+        </ul>
+</div>
+<div id="prop-onCollide" class="property item ">
+    <h3 class="name"><code>onCollide</code></h3>
+    <span class="type">Function</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l525"><code>lib&#x2F;p5.play.js:525</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Called if the sprite collided with another sprite when checked with
+the collide function.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">other</code>
+                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
+
+                <div class="param-description">
+                    <p>Receives the sprite that this sprite collided with.</p>
+
+                </div>
+
+            </li>
+        </ul>
+</div>
+<div id="prop-onDisplace" class="property item ">
+    <h3 class="name"><code>onDisplace</code></h3>
+    <span class="type">Function</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l535"><code>lib&#x2F;p5.play.js:535</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Called if the sprite displaces another sprite when checked with
+the displace function.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">other</code>
+                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
+
+                <div class="param-description">
+                    <p>Receives the sprite that this sprite displaces.</p>
+
+                </div>
+
+            </li>
+        </ul>
+</div>
+<div id="prop-onOverlap" class="property item ">
+    <h3 class="name"><code>onOverlap</code></h3>
+    <span class="type">Function</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/lib_p5.play.js.html#l515"><code>lib&#x2F;p5.play.js:515</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Called if the sprite overlaps with another sprite when checked with
+the overlap function.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">other</code>
+                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
+
+                <div class="param-description">
+                    <p>Receives the sprite that this sprite overlaps with.</p>
+
+                </div>
+
+            </li>
+        </ul>
 </div>
 <div id="prop-originalHeight" class="property item ">
     <h3 class="name"><code>originalHeight</code></h3>
