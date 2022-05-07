@@ -15,19 +15,19 @@
 <div class="navbar navbar-fixed-top">
     <div class="navbar-inner">
         <h1 class="brand" style="padding: 10px 16px 10px; height: 20px; line-height: 20px; margin-left: 0;">
-	    <img alt="p5.play" src="../../asterisk.png" style="max-height: 65%;" title="p5.play">
+	    <img alt="p5.play" src="../../favicon.ico" style="max-height: 65%;" title="p5.play">
             p5.play
         </h1>
 	<div class="nav">
             <li class="divider-vertical"></li>
             <li>
                 <p class="navbar-text">
-                    API Docs for Version: <b>1.0.0</b>
+                    API Docs for Version: <b>2.2.9</b>
                 </p>
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.js", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
         </form>
     </div>
 </div>
@@ -40,8 +40,7 @@
         <ul id="api-classes" class="nav nav-list">
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
-                <li><a href="../classes/p5.play.html">p5.play</a></li>
-                <li><a href="../classes/Quadtree.html">Quadtree</a></li>
+                <li><a href="../classes/p5.js.html">p5.js</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
                 <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
@@ -84,21 +83,21 @@
 
 
 	<div class="well well-small">
-            Module: <a href="../modules/p5.play.html">p5.play</a><br>
-            Parent Module: <a href="../modules/p5.play.html">p5.play</a>
+            Module: <a href="../modules/p5.play.html">p5.play</a>
     </div>
 
 
 
 <div class="yuidoc-class-description">
 <p>In p5.play groups are collections of sprites with similar behavior.
-For example a group may contain all the sprites in the background
-or all the sprites that "kill" the player.</p>
-<p>Groups are "extended" arrays and inherit all their properties
-e.g. group.length</p>
+For example a group may contain all the coin sprites that the
+player can collect.</p>
+<p>Group extends Array. You can use them in for loops just like arrays
+since they inherit all the properties of standard arrays such as
+group.length</p>
 <p>Since groups contain only references, a sprite can be in multiple
 groups and deleting a group doesn't affect the sprites themselves.</p>
-<p>Sprite.remove() will also remove the sprite from all the groups
+<p>Sprite.remove() removes the sprite from all the groups
 it belongs to.</p>
 
 </div>
@@ -131,7 +130,7 @@ it belongs to.</p>
 				<li class=""><a href="#method-remove"><span class="im">remove</span>(<span class="ia">item</span>)</a></li>
 				<li class=""><a href="#method-removeSprites"><span class="im">removeSprites</span>()</a></li>
 				<li class=""><a href="#method-size"><span class="im">size</span>()</a></li>
-				<li class=""><a href="#method-toArray"><span class="im">toArray</span>()</a></li>
+				<li class="deprectated"><a href="#method-toArray"><span class="im">toArray</span>()</a></li>
 			</ul>
 		</li>
 
@@ -166,7 +165,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1851"><code>lib&#x2F;p5.play.js:1851</code></a>
+		<a href="../files/lib_p5.play.js.html#l1831"><code>lib&#x2F;p5.play.js:1831</code></a>
 		</p>
 
 
@@ -214,7 +213,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2347"><code>lib&#x2F;p5.play.js:2347</code></a>
+		<a href="../files/lib_p5.play.js.html#l2333"><code>lib&#x2F;p5.play.js:2333</code></a>
 		</p>
 
 
@@ -287,7 +286,7 @@ Internal use</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2129"><code>lib&#x2F;p5.play.js:2129</code></a>
+		<a href="../files/lib_p5.play.js.html#l2110"><code>lib&#x2F;p5.play.js:2110</code></a>
 		</p>
 
 
@@ -322,7 +321,7 @@ should only be called on the allSprites group.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2036"><code>lib&#x2F;p5.play.js:2036</code></a>
+		<a href="../files/lib_p5.play.js.html#l2017"><code>lib&#x2F;p5.play.js:2017</code></a>
 		</p>
 
 
@@ -375,7 +374,7 @@ because it was not already in the group.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2270"><code>lib&#x2F;p5.play.js:2270</code></a>
+		<a href="../files/lib_p5.play.js.html#l2256"><code>lib&#x2F;p5.play.js:2256</code></a>
 		</p>
 
 
@@ -450,7 +449,7 @@ until Sprite.changeAnimation(label) is called.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2245"><code>lib&#x2F;p5.play.js:2245</code></a>
+		<a href="../files/lib_p5.play.js.html#l2231"><code>lib&#x2F;p5.play.js:2231</code></a>
 		</p>
 
 
@@ -526,7 +525,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1965"><code>lib&#x2F;p5.play.js:1965</code></a>
+		<a href="../files/lib_p5.play.js.html#l1946"><code>lib&#x2F;p5.play.js:1946</code></a>
 		</p>
 
 
@@ -610,7 +609,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2144"><code>lib&#x2F;p5.play.js:2144</code></a>
+		<a href="../files/lib_p5.play.js.html#l2125"><code>lib&#x2F;p5.play.js:2125</code></a>
 		</p>
 
 
@@ -651,7 +650,7 @@ Does not remove the actual sprites.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1907"><code>lib&#x2F;p5.play.js:1907</code></a>
+		<a href="../files/lib_p5.play.js.html#l1888"><code>lib&#x2F;p5.play.js:1888</code></a>
 		</p>
 
 
@@ -744,7 +743,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2012"><code>lib&#x2F;p5.play.js:2012</code></a>
+		<a href="../files/lib_p5.play.js.html#l1993"><code>lib&#x2F;p5.play.js:1993</code></a>
 		</p>
 
 
@@ -814,7 +813,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2063"><code>lib&#x2F;p5.play.js:2063</code></a>
+		<a href="../files/lib_p5.play.js.html#l2044"><code>lib&#x2F;p5.play.js:2044</code></a>
 		</p>
 
 
@@ -908,7 +907,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1936"><code>lib&#x2F;p5.play.js:1936</code></a>
+		<a href="../files/lib_p5.play.js.html#l1917"><code>lib&#x2F;p5.play.js:1917</code></a>
 		</p>
 
 
@@ -992,7 +991,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2229"><code>lib&#x2F;p5.play.js:2229</code></a>
+		<a href="../files/lib_p5.play.js.html#l2215"><code>lib&#x2F;p5.play.js:2215</code></a>
 		</p>
 
 
@@ -1026,7 +1025,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2002"><code>lib&#x2F;p5.play.js:2002</code></a>
+		<a href="../files/lib_p5.play.js.html#l1983"><code>lib&#x2F;p5.play.js:1983</code></a>
 		</p>
 
 
@@ -1069,7 +1068,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2023"><code>lib&#x2F;p5.play.js:2023</code></a>
+		<a href="../files/lib_p5.play.js.html#l2004"><code>lib&#x2F;p5.play.js:2004</code></a>
 		</p>
 
 
@@ -1100,7 +1099,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2197"><code>lib&#x2F;p5.play.js:2197</code></a>
+		<a href="../files/lib_p5.play.js.html#l2183"><code>lib&#x2F;p5.play.js:2183</code></a>
 		</p>
 
 
@@ -1140,7 +1139,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2213"><code>lib&#x2F;p5.play.js:2213</code></a>
+		<a href="../files/lib_p5.play.js.html#l2199"><code>lib&#x2F;p5.play.js:2199</code></a>
 		</p>
 
 
@@ -1189,7 +1188,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1881"><code>lib&#x2F;p5.play.js:1881</code></a>
+		<a href="../files/lib_p5.play.js.html#l1862"><code>lib&#x2F;p5.play.js:1862</code></a>
 		</p>
 
 
@@ -1280,7 +1279,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2154"><code>lib&#x2F;p5.play.js:2154</code></a>
+		<a href="../files/lib_p5.play.js.html#l2135"><code>lib&#x2F;p5.play.js:2135</code></a>
 		</p>
 
 
@@ -1333,7 +1332,7 @@ Does not remove the actual sprite, only the affiliation (reference).</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2112"><code>lib&#x2F;p5.play.js:2112</code></a>
+		<a href="../files/lib_p5.play.js.html#l2093"><code>lib&#x2F;p5.play.js:2093</code></a>
 		</p>
 
 
@@ -1362,7 +1361,7 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2055"><code>lib&#x2F;p5.play.js:2055</code></a>
+		<a href="../files/lib_p5.play.js.html#l2036"><code>lib&#x2F;p5.play.js:2036</code></a>
 		</p>
 
 
@@ -1375,13 +1374,14 @@ from the scene.</p>
 
 
 </div>
-<div id="method-toArray" class="method item ">
+<div id="method-toArray" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>toArray</code></span>
 
 		<span class="paren">()</span>
 	</div>
 
+		<span class="flag deprecated">deprecated</span>
 
 
 
@@ -1390,16 +1390,18 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l2187"><code>lib&#x2F;p5.play.js:2187</code></a>
+		<a href="../files/lib_p5.play.js.html#l2168"><code>lib&#x2F;p5.play.js:2168</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Returns a copy of the group as standard array.
-Keep for backwards compatibility, not necessary now
-since Group extends Array.</p>
+	<div class="description"><p>This method is deprecated, don't use it! This method is included
+for backwards compatibility only. Deprecated since v2.</p>
+<p>It used to return a copy of the group as standard array but now that Group
+extends Array you can use groups in for loops just like arrays without
+using this method.</p>
 </div>
 
 
@@ -1423,7 +1425,7 @@ since Group extends Array.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l1873"><code>lib&#x2F;p5.play.js:1873</code></a>
+        <a href="../files/lib_p5.play.js.html#l1854"><code>lib&#x2F;p5.play.js:1854</code></a>
         </p>
 
 

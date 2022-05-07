@@ -7,7 +7,7 @@ YUI.add("yuidoc-meta", function(Y) {
         "Sprite",
         "SpriteAnimation",
         "SpriteSheet",
-        "p5.play"
+        "p5.js"
     ],
     "modules": [
         "p5.play"

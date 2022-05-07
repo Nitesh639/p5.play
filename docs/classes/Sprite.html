@@ -15,19 +15,19 @@
 <div class="navbar navbar-fixed-top">
     <div class="navbar-inner">
         <h1 class="brand" style="padding: 10px 16px 10px; height: 20px; line-height: 20px; margin-left: 0;">
-	    <img alt="p5.play" src="../../asterisk.png" style="max-height: 65%;" title="p5.play">
+	    <img alt="p5.play" src="../../favicon.ico" style="max-height: 65%;" title="p5.play">
             p5.play
         </h1>
 	<div class="nav">
             <li class="divider-vertical"></li>
             <li>
                 <p class="navbar-text">
-                    API Docs for Version: <b>1.0.0</b>
+                    API Docs for Version: <b>2.2.9</b>
                 </p>
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.js", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
         </form>
     </div>
 </div>
@@ -40,8 +40,7 @@
         <ul id="api-classes" class="nav nav-list">
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
-                <li><a href="../classes/p5.play.html">p5.play</a></li>
-                <li><a href="../classes/Quadtree.html">Quadtree</a></li>
+                <li><a href="../classes/p5.js.html">p5.js</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
                 <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
@@ -84,8 +83,7 @@
 
 
 	<div class="well well-small">
-            Module: <a href="../modules/p5.play.html">p5.play</a><br>
-            Parent Module: <a href="../modules/p5.play.html">p5.play</a>
+            Module: <a href="../modules/p5.play.html">p5.play</a>
     </div>
 
 
@@ -96,8 +94,8 @@ an element able to store images or animations with a set of
 properties such as position and visibility.
 A Sprite can have a collider that defines the active area to detect
 collisions or overlappings with other sprites and mouse interactions.</p>
-<p>To create a Sprite, use
-p5.play/createSprite:method.</p>
+<p>Sprites are added to the allSprites group and given a depth value that
+puts it in front of all other sprites by default.</p>
 
 </div>
 
@@ -187,6 +185,99 @@ p5.play/createSprite:method.</p>
 
 <!-- details -->
 
+    <div class="constructor yuidoc-class-constructor page-section">
+        <h2>Constructor</h2>
+        <div class="item-list">
+<div id="method-Sprite" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>Sprite</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>x</code>
+				</li>
+				<li class="arg">
+						<code>y</code>
+				</li>
+				<li class="arg">
+						<code class="optional">width|radius</code>
+				</li>
+				<li class="arg">
+						<code class="optional">height</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/lib_p5.play.js.html#l42"><code>lib&#x2F;p5.play.js:42</code></a>
+		</p>
+
+
+
+	</div>
+
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">x</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>Initial x coordinate</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">y</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>Initial y coordinate</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[width|radius]</code>
+						<span class="type">Number</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>Width of the placeholder rectangle and of
+the collider until an image or new collider are set. <em>OR</em> If height is not
+set then this parameter becomes the radius of the placeholder circle.</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[height]</code>
+						<span class="type">Number</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>Height of the placeholder rectangle and of the collider
+until an image or new collider are set createVector</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+        </div>
+    </div>
 
     <div id="methods" class="page-section">
         <h2 class="off-left">Methods</h2>
@@ -215,7 +306,7 @@ p5.play/createSprite:method.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1194"><code>lib&#x2F;p5.play.js:1194</code></a>
+		<a href="../files/lib_p5.play.js.html#l1174"><code>lib&#x2F;p5.play.js:1174</code></a>
 		</p>
 
 
@@ -290,7 +381,7 @@ until Sprite.changeAnimation(label) is called.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1169"><code>lib&#x2F;p5.play.js:1169</code></a>
+		<a href="../files/lib_p5.play.js.html#l1149"><code>lib&#x2F;p5.play.js:1149</code></a>
 		</p>
 
 
@@ -363,7 +454,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1135"><code>lib&#x2F;p5.play.js:1135</code></a>
+		<a href="../files/lib_p5.play.js.html#l1115"><code>lib&#x2F;p5.play.js:1115</code></a>
 		</p>
 
 
@@ -422,7 +513,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1070"><code>lib&#x2F;p5.play.js:1070</code></a>
+		<a href="../files/lib_p5.play.js.html#l1050"><code>lib&#x2F;p5.play.js:1050</code></a>
 		</p>
 
 
@@ -475,7 +566,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1154"><code>lib&#x2F;p5.play.js:1154</code></a>
+		<a href="../files/lib_p5.play.js.html#l1134"><code>lib&#x2F;p5.play.js:1134</code></a>
 		</p>
 
 
@@ -549,7 +640,7 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1463"><code>lib&#x2F;p5.play.js:1463</code></a>
+		<a href="../files/lib_p5.play.js.html#l1443"><code>lib&#x2F;p5.play.js:1443</code></a>
 		</p>
 
 
@@ -639,7 +730,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1281"><code>lib&#x2F;p5.play.js:1281</code></a>
+		<a href="../files/lib_p5.play.js.html#l1261"><code>lib&#x2F;p5.play.js:1261</code></a>
 		</p>
 
 
@@ -692,7 +783,7 @@ has been added to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1260"><code>lib&#x2F;p5.play.js:1260</code></a>
+		<a href="../files/lib_p5.play.js.html#l1240"><code>lib&#x2F;p5.play.js:1240</code></a>
 		</p>
 
 
@@ -748,7 +839,7 @@ Equivalent to changeAnimation</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1400"><code>lib&#x2F;p5.play.js:1400</code></a>
+		<a href="../files/lib_p5.play.js.html#l1380"><code>lib&#x2F;p5.play.js:1380</code></a>
 		</p>
 
 
@@ -844,7 +935,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1432"><code>lib&#x2F;p5.play.js:1432</code></a>
+		<a href="../files/lib_p5.play.js.html#l1412"><code>lib&#x2F;p5.play.js:1412</code></a>
 		</p>
 
 
@@ -930,7 +1021,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l924"><code>lib&#x2F;p5.play.js:924</code></a>
+		<a href="../files/lib_p5.play.js.html#l904"><code>lib&#x2F;p5.play.js:904</code></a>
 		</p>
 
 
@@ -959,7 +1050,7 @@ Called automatically, it should not be overridden</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l982"><code>lib&#x2F;p5.play.js:982</code></a>
+		<a href="../files/lib_p5.play.js.html#l962"><code>lib&#x2F;p5.play.js:962</code></a>
 		</p>
 
 
@@ -995,7 +1086,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1271"><code>lib&#x2F;p5.play.js:1271</code></a>
+		<a href="../files/lib_p5.play.js.html#l1251"><code>lib&#x2F;p5.play.js:1251</code></a>
 		</p>
 
 
@@ -1032,7 +1123,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l858"><code>lib&#x2F;p5.play.js:858</code></a>
+		<a href="../files/lib_p5.play.js.html#l838"><code>lib&#x2F;p5.play.js:838</code></a>
 		</p>
 
 
@@ -1063,7 +1154,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1048"><code>lib&#x2F;p5.play.js:1048</code></a>
+		<a href="../files/lib_p5.play.js.html#l1028"><code>lib&#x2F;p5.play.js:1028</code></a>
 		</p>
 
 
@@ -1103,7 +1194,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1038"><code>lib&#x2F;p5.play.js:1038</code></a>
+		<a href="../files/lib_p5.play.js.html#l1018"><code>lib&#x2F;p5.play.js:1018</code></a>
 		</p>
 
 
@@ -1146,7 +1237,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1083"><code>lib&#x2F;p5.play.js:1083</code></a>
+		<a href="../files/lib_p5.play.js.html#l1063"><code>lib&#x2F;p5.play.js:1063</code></a>
 		</p>
 
 
@@ -1198,7 +1289,7 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l876"><code>lib&#x2F;p5.play.js:876</code></a>
+		<a href="../files/lib_p5.play.js.html#l856"><code>lib&#x2F;p5.play.js:856</code></a>
 		</p>
 
 
@@ -1262,7 +1353,7 @@ If no argument returns the current x mirroring</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l891"><code>lib&#x2F;p5.play.js:891</code></a>
+		<a href="../files/lib_p5.play.js.html#l871"><code>lib&#x2F;p5.play.js:871</code></a>
 		</p>
 
 
@@ -1317,7 +1408,7 @@ If no argument returns the current y mirroring</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l732"><code>lib&#x2F;p5.play.js:732</code></a>
+		<a href="../files/lib_p5.play.js.html#l712"><code>lib&#x2F;p5.play.js:712</code></a>
 		</p>
 
 
@@ -1358,7 +1449,7 @@ onMouseOver, onMouseOut, onMousePressed, onMouseReleased</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1371"><code>lib&#x2F;p5.play.js:1371</code></a>
+		<a href="../files/lib_p5.play.js.html#l1351"><code>lib&#x2F;p5.play.js:1351</code></a>
 		</p>
 
 
@@ -1452,7 +1543,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1310"><code>lib&#x2F;p5.play.js:1310</code></a>
+		<a href="../files/lib_p5.play.js.html#l1290"><code>lib&#x2F;p5.play.js:1290</code></a>
 		</p>
 
 
@@ -1527,7 +1618,7 @@ against only the visible part of the sprite.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1342"><code>lib&#x2F;p5.play.js:1342</code></a>
+		<a href="../files/lib_p5.play.js.html#l1322"><code>lib&#x2F;p5.play.js:1322</code></a>
 		</p>
 
 
@@ -1588,7 +1679,7 @@ against only the visible part of the sprite.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1006"><code>lib&#x2F;p5.play.js:1006</code></a>
+		<a href="../files/lib_p5.play.js.html#l986"><code>lib&#x2F;p5.play.js:986</code></a>
 		</p>
 
 
@@ -1635,7 +1726,7 @@ The removed Sprite won't be drawn or updated anymore.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l791"><code>lib&#x2F;p5.play.js:791</code></a>
+		<a href="../files/lib_p5.play.js.html#l771"><code>lib&#x2F;p5.play.js:771</code></a>
 		</p>
 
 
@@ -1732,7 +1823,7 @@ different dimensions and offset from the sprite's center.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l701"><code>lib&#x2F;p5.play.js:701</code></a>
+		<a href="../files/lib_p5.play.js.html#l681"><code>lib&#x2F;p5.play.js:681</code></a>
 		</p>
 
 
@@ -1770,7 +1861,7 @@ placeholder rectangle or the bounding box of the image.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1101"><code>lib&#x2F;p5.play.js:1101</code></a>
+		<a href="../files/lib_p5.play.js.html#l1081"><code>lib&#x2F;p5.play.js:1081</code></a>
 		</p>
 
 
@@ -1836,7 +1927,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1026"><code>lib&#x2F;p5.play.js:1026</code></a>
+		<a href="../files/lib_p5.play.js.html#l1006"><code>lib&#x2F;p5.play.js:1006</code></a>
 		</p>
 
 
@@ -1888,7 +1979,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l578"><code>lib&#x2F;p5.play.js:578</code></a>
+		<a href="../files/lib_p5.play.js.html#l558"><code>lib&#x2F;p5.play.js:558</code></a>
 		</p>
 
 
@@ -1921,7 +2012,7 @@ Called automatically at the beginning of the draw cycle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l538"><code>lib&#x2F;p5.play.js:538</code></a>
+        <a href="../files/lib_p5.play.js.html#l515"><code>lib&#x2F;p5.play.js:515</code></a>
         </p>
 
 
@@ -1950,7 +2041,7 @@ Used in Sprite.update() to know whether to use camera mouse coordinates.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l242"><code>lib&#x2F;p5.play.js:242</code></a>
+        <a href="../files/lib_p5.play.js.html#l219"><code>lib&#x2F;p5.play.js:219</code></a>
         </p>
 
 
@@ -1977,7 +2068,7 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l518"><code>lib&#x2F;p5.play.js:518</code></a>
+        <a href="../files/lib_p5.play.js.html#l495"><code>lib&#x2F;p5.play.js:495</code></a>
         </p>
 
 
@@ -2002,7 +2093,7 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l502"><code>lib&#x2F;p5.play.js:502</code></a>
+        <a href="../files/lib_p5.play.js.html#l479"><code>lib&#x2F;p5.play.js:479</code></a>
         </p>
 
 
@@ -2027,7 +2118,7 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l526"><code>lib&#x2F;p5.play.js:526</code></a>
+        <a href="../files/lib_p5.play.js.html#l503"><code>lib&#x2F;p5.play.js:503</code></a>
         </p>
 
 
@@ -2056,7 +2147,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l146"><code>lib&#x2F;p5.play.js:146</code></a>
+        <a href="../files/lib_p5.play.js.html#l123"><code>lib&#x2F;p5.play.js:123</code></a>
         </p>
 
 
@@ -2087,7 +2178,7 @@ of the sprite or from the image dimension in case of animate sprites</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l510"><code>lib&#x2F;p5.play.js:510</code></a>
+        <a href="../files/lib_p5.play.js.html#l487"><code>lib&#x2F;p5.play.js:487</code></a>
         </p>
 
 
@@ -2112,7 +2203,7 @@ of the sprite or from the image dimension in case of animate sprites</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l476"><code>lib&#x2F;p5.play.js:476</code></a>
+        <a href="../files/lib_p5.play.js.html#l453"><code>lib&#x2F;p5.play.js:453</code></a>
         </p>
 
 
@@ -2138,7 +2229,7 @@ of the sprite or from the image dimension in case of animate sprites</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l273"><code>lib&#x2F;p5.play.js:273</code></a>
+        <a href="../files/lib_p5.play.js.html#l250"><code>lib&#x2F;p5.play.js:250</code></a>
         </p>
 
 
@@ -2170,7 +2261,7 @@ drawing.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l134"><code>lib&#x2F;p5.play.js:134</code></a>
+        <a href="../files/lib_p5.play.js.html#l111"><code>lib&#x2F;p5.play.js:111</code></a>
         </p>
 
 
@@ -2199,7 +2290,7 @@ The friction should be close to 0 (eg. 0.01)
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l494"><code>lib&#x2F;p5.play.js:494</code></a>
+        <a href="../files/lib_p5.play.js.html#l471"><code>lib&#x2F;p5.play.js:471</code></a>
         </p>
 
 
@@ -2224,7 +2315,7 @@ The friction should be close to 0 (eg. 0.01)
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l411"><code>lib&#x2F;p5.play.js:411</code></a>
+        <a href="../files/lib_p5.play.js.html#l388"><code>lib&#x2F;p5.play.js:388</code></a>
         </p>
 
 
@@ -2252,7 +2343,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l195"><code>lib&#x2F;p5.play.js:195</code></a>
+        <a href="../files/lib_p5.play.js.html#l172"><code>lib&#x2F;p5.play.js:172</code></a>
         </p>
 
 
@@ -2279,7 +2370,7 @@ Simulates an infinite mass or an anchored object.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l464"><code>lib&#x2F;p5.play.js:464</code></a>
+        <a href="../files/lib_p5.play.js.html#l441"><code>lib&#x2F;p5.play.js:441</code></a>
         </p>
 
 
@@ -2308,7 +2399,7 @@ Disabled if set to -1.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l184"><code>lib&#x2F;p5.play.js:184</code></a>
+        <a href="../files/lib_p5.play.js.html#l161"><code>lib&#x2F;p5.play.js:161</code></a>
         </p>
 
 
@@ -2336,7 +2427,7 @@ The higher the mass the least the sprite will be affected by collisions.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l124"><code>lib&#x2F;p5.play.js:124</code></a>
+        <a href="../files/lib_p5.play.js.html#l101"><code>lib&#x2F;p5.play.js:101</code></a>
         </p>
 
 
@@ -2363,7 +2454,7 @@ The value can only be positive. If set to -1, there's no limit.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l312"><code>lib&#x2F;p5.play.js:312</code></a>
+        <a href="../files/lib_p5.play.js.html#l289"><code>lib&#x2F;p5.play.js:289</code></a>
         </p>
 
 
@@ -2392,7 +2483,7 @@ onMouseReleased or onMousePressed are set.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l324"><code>lib&#x2F;p5.play.js:324</code></a>
+        <a href="../files/lib_p5.play.js.html#l301"><code>lib&#x2F;p5.play.js:301</code></a>
         </p>
 
 
@@ -2418,7 +2509,7 @@ Read only.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l333"><code>lib&#x2F;p5.play.js:333</code></a>
+        <a href="../files/lib_p5.play.js.html#l310"><code>lib&#x2F;p5.play.js:310</code></a>
         </p>
 
 
@@ -2444,7 +2535,7 @@ Read only.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l445"><code>lib&#x2F;p5.play.js:445</code></a>
+        <a href="../files/lib_p5.play.js.html#l422"><code>lib&#x2F;p5.play.js:422</code></a>
         </p>
 
 
@@ -2472,7 +2563,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l434"><code>lib&#x2F;p5.play.js:434</code></a>
+        <a href="../files/lib_p5.play.js.html#l411"><code>lib&#x2F;p5.play.js:411</code></a>
         </p>
 
 
@@ -2500,7 +2591,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l90"><code>lib&#x2F;p5.play.js:90</code></a>
+        <a href="../files/lib_p5.play.js.html#l66"><code>lib&#x2F;p5.play.js:66</code></a>
         </p>
 
 
@@ -2525,7 +2616,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l97"><code>lib&#x2F;p5.play.js:97</code></a>
+        <a href="../files/lib_p5.play.js.html#l73"><code>lib&#x2F;p5.play.js:73</code></a>
         </p>
 
 
@@ -2550,7 +2641,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l456"><code>lib&#x2F;p5.play.js:456</code></a>
+        <a href="../files/lib_p5.play.js.html#l433"><code>lib&#x2F;p5.play.js:433</code></a>
         </p>
 
 
@@ -2575,7 +2666,7 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l208"><code>lib&#x2F;p5.play.js:208</code></a>
+        <a href="../files/lib_p5.play.js.html#l185"><code>lib&#x2F;p5.play.js:185</code></a>
         </p>
 
 
@@ -2605,7 +2696,7 @@ greater than 1: hyper elastic, energy is increased like in a pinball bumper</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l263"><code>lib&#x2F;p5.play.js:263</code></a>
+        <a href="../files/lib_p5.play.js.html#l240"><code>lib&#x2F;p5.play.js:240</code></a>
         </p>
 
 
@@ -2632,7 +2723,7 @@ greater than 1: hyper elastic, energy is increased like in a pinball bumper</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l221"><code>lib&#x2F;p5.play.js:221</code></a>
+        <a href="../files/lib_p5.play.js.html#l198"><code>lib&#x2F;p5.play.js:198</code></a>
         </p>
 
 
@@ -2659,7 +2750,7 @@ Note: this is not the movement's direction, see getDirection.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l253"><code>lib&#x2F;p5.play.js:253</code></a>
+        <a href="../files/lib_p5.play.js.html#l230"><code>lib&#x2F;p5.play.js:230</code></a>
         </p>
 
 
@@ -2686,7 +2777,7 @@ Note: this is not the movement's direction, see getDirection.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l289"><code>lib&#x2F;p5.play.js:289</code></a>
+        <a href="../files/lib_p5.play.js.html#l266"><code>lib&#x2F;p5.play.js:266</code></a>
         </p>
 
 
@@ -2714,7 +2805,7 @@ Example: 2 will be twice the native size of the visuals,
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l485"><code>lib&#x2F;p5.play.js:485</code></a>
+        <a href="../files/lib_p5.play.js.html#l462"><code>lib&#x2F;p5.play.js:462</code></a>
         </p>
 
 
@@ -2740,7 +2831,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l167"><code>lib&#x2F;p5.play.js:167</code></a>
+        <a href="../files/lib_p5.play.js.html#l144"><code>lib&#x2F;p5.play.js:144</code></a>
         </p>
 
 
@@ -2770,7 +2861,7 @@ collider.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l115"><code>lib&#x2F;p5.play.js:115</code></a>
+        <a href="../files/lib_p5.play.js.html#l92"><code>lib&#x2F;p5.play.js:92</code></a>
         </p>
 
 
@@ -2796,7 +2887,7 @@ Velocity is speed broken down to its vertical and horizontal components.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l303"><code>lib&#x2F;p5.play.js:303</code></a>
+        <a href="../files/lib_p5.play.js.html#l280"><code>lib&#x2F;p5.play.js:280</code></a>
         </p>
 
 
@@ -2822,7 +2913,7 @@ Velocity is speed broken down to its vertical and horizontal components.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l388"><code>lib&#x2F;p5.play.js:388</code></a>
+        <a href="../files/lib_p5.play.js.html#l365"><code>lib&#x2F;p5.play.js:365</code></a>
         </p>
 
 
