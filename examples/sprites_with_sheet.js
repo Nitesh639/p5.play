@@ -4,6 +4,7 @@ let touch_started = false;
 let explode_sprite_sheet;
 let player_sprite_sheet;
 let tile_sprite_sheet;
+let explode_animation;
 let explode_sprite;
 let player_walk;
 let player_stand;
@@ -101,13 +102,13 @@ function draw() {
 	if (eventX < player_sprite.position.x - 10) {
 		player_sprite.changeAnimation('walk');
 		// flip horizontally
-		player_sprite.mirrorX(-1);
+		player_sprite.mirrorX = true;
 		// move left
 		player_sprite.velocity.x = -2;
 	} else if (eventX > player_sprite.position.x + 10) {
 		player_sprite.changeAnimation('walk');
 		// flip horizontally
-		player_sprite.mirrorX(1);
+		player_sprite.mirrorX = false;
 		// move right
 		player_sprite.velocity.x = 2;
 	} else {
