@@ -12,6 +12,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	// store a reference to the p5 instance that p5play is being added to
 	let pInst = this;
 	const pl = planck;
+	pl.Settings.velocityThreshold = 0;
 	let world;
 	let plScale = 60;
 	this._p5play = {};
@@ -1369,8 +1370,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		_bounce(o, cb) {
 			this.restitution = 1;
 			this.friction = 0;
-			o.restitution = 1;
-			o.friction = 0;
+			// only need to change the one of the objects
+			// o.restitution = 1;
+			// o.friction = 0;
 		}
 
 		// bounce(target, callback) {
@@ -2647,6 +2649,15 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 	}
 
+	/**
+	 * This function is automatically called at the end of the p5.js draw
+	 * loop, unless it was already called in the draw loop.
+	 *
+	 * @method updateSprites
+	 * @param {Number} timeStep
+	 * @param {Number} velocityIterations
+	 * @param {Number} positionIterations
+	 */
 	p5.prototype.updateSprites = function (timeStep, velocityIterations, positionIterations) {
 		if (!world) world = new World();
 		// 2nd and 3rd arguments are velocity and position iterations
@@ -2919,6 +2930,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		return img; // return the p5 graphics object
 	};
 
+	/**
+	 * This function is called automatically at the end of the p5.js draw
+	 * loop unless it was already called in the draw loop.
+	 *
+	 * @method drawSprites
+	 * @param {Group} group of sprites, allSprites by default
+	 */
 	p5.prototype.drawSprites = function (group) {
 		group ??= this.allSprites;
 		this.push();

@@ -19,10 +19,10 @@ function setup() {
 	// ball.density = 0;
 
 	walls = new Group();
-	walls.add(createSprite(centerX, height * 0.25, width, 20, 'static'));
-	walls.add(createSprite(centerX, height * 0.75, width, 20, 'static'));
-	walls.add(createSprite(width * 0.25, centerY, 20, height, 'static'));
-	walls.add(createSprite(width * 0.75, centerY, 20, height, 'static'));
+	walls.add(createSprite(centerX, height * 0.25, width * 0.46, 20, 'static'));
+	walls.add(createSprite(centerX, height * 0.75, width * 0.46, 20, 'static'));
+	walls.add(createSprite(width * 0.25, centerY, 20, height * 0.46, 'static'));
+	walls.add(createSprite(width * 0.75, centerY, 20, height * 0.46, 'static'));
 }
 
 function draw() {
