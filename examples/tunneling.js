@@ -26,10 +26,6 @@ function setup() {
 	walls.add(createSprite(centerX, height * 0.75, width, 2, 'static'));
 	walls.add(createSprite(width * 0.25, centerY, 2, height, 'static'));
 	walls.add(createSprite(width * 0.75, centerY, 2, height, 'static'));
-
-	for (let wall of walls) {
-		wall.immovable = true;
-	}
 }
 
 function draw() {

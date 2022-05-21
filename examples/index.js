@@ -63,6 +63,9 @@ let examples = {
 		asteroids: 'Asteroids',
 		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird'
+	},
+	'Known Bugs': {
+		bug0: 'Slow Bounce'
 	}
 };
 

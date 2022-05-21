@@ -15,7 +15,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	let world;
 	let plScale = 60;
 	this._p5play = {};
-	this._p5play.wasUpdateSpritesCalledByUser = false;
+	this._p5play.autoDrawSprites = true;
+	this._p5play.autoUpdateSprites = true;
 
 	const scaleTo = ({ x, y }) => new pl.Vec2((x * world.tileSize) / plScale, (y * world.tileSize) / plScale);
 	const scaleFrom = ({ x, y }) => new pl.Vec2((x / world.tileSize) * plScale, (y / world.tileSize) * plScale);
@@ -2655,7 +2656,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			s.update();
 		}
 
-		this._p5play.wasUpdateSpritesCalledByUser = true;
+		this._p5play.autoUpdateSprites = false;
 	};
 
 	/**
@@ -2936,6 +2937,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		this.pop();
 		this.resetMatrix();
+		this._p5play.autoDrawSprites = false;
 	};
 
 	p5.prototype.createSprite = function () {
@@ -3067,8 +3069,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	this.allSprites.shouldCull = true;
 });
 
-p5.prototype.registerMethod('pre', function p5playPreDraw() {
-	if (this._p5play.wasUpdateSpritesCalledByUser) return;
-	this.updateSprites();
-	this._p5play.wasUpdateSpritesCalledByUser = false;
+p5.prototype.registerMethod('post', function p5playPostDraw() {
+	if (this._p5play.autoDrawSprites) {
+		this.drawSprites();
+		this._p5play.autoDrawSprites = true;
+	}
+	if (this._p5play.autoUpdateSprites) {
+		this.updateSprites();
+		this._p5play.autoUpdateSprites = true;
+	}
 });
