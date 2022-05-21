@@ -1,3 +1,5 @@
+// diagonal slow bounce error
+
 let ball, walls;
 
 function setup() {
@@ -6,11 +8,11 @@ function setup() {
 	let centerY = height * 0.5;
 
 	ball = new Sprite(centerX + 20, centerY, 20);
-	ball.velocity.x = 1;
-	ball.velocity.y = 1;
+	ball.velocity.x = 1; // if the velocity is less than 1, it doesn't bounce
+	ball.velocity.y = 1; // if the velocity is less than 1, it doesn't bounce
 	ball.restitution = 1;
 	ball.friction = 0;
-	// these changes don't fix it
+	// none of these changes fix it
 	// ball.mass = PI * ball.r * ball.r;
 	// ball.mass = 0;
 	// ball.density = 100;
