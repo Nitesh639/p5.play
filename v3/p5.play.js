@@ -9,10 +9,14 @@ https://molleindustria.org/
 */
 p5.prototype.registerMethod('init', function p5PlayInit() {
 	const log = console.log; // shortcut
+
 	// store a reference to the p5 instance that p5play is being added to
 	let pInst = this;
+	this.angleMode(p5.prototype.DEGREES);
+
 	const pl = planck;
 	pl.Settings.velocityThreshold = 0;
+
 	let world;
 	let plScale = 60;
 	this._p5play = {};
@@ -117,6 +121,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 * @type {SpriteAnimation}
 			 */
 			this.autoResetAnimations = false;
+
+			/**
+			 * True if the sprite was removed from the world
+			 *
+			 * @property removed
+			 * @type {Boolean}
+			 */
+			this.removed = false;
 
 			let ani, path, shape;
 			if (typeof x != 'number') {
@@ -224,8 +236,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			}
 			props.shape = s;
 			props.density ??= 5;
-			props.friction ??= 0.5;
-			props.restitution ??= 0.2;
+			props.friction ??= shape != 'circle' ? 0.5 : 0;
+			props.restitution ??= shape != 'circle' ? 0.2 : 1;
 
 			this.destX = x;
 			this.destY = y;
@@ -337,6 +349,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.scale = 1;
 			this._mirrorX = 1;
 			this._mirrorY = 1;
+			this.fixedRotation = false;
 
 			this.body.sprite = this;
 
@@ -351,10 +364,28 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.body.advance(val);
 		}
 		get angle() {
+			if (this.p._angleMode !== this.p.RADIANS) {
+				return p5.prototype.degrees(this.body.getAngle());
+			}
 			return this.body.getAngle();
 		}
 		set angle(val) {
-			this.body.setAngle(val);
+			if (this.p._angleMode !== this.p.RADIANS) {
+				this.body.setAngle(p5.prototype.radians(val));
+			} else {
+				this.body.setAngle(val);
+			}
+		}
+		get drag() {
+			return this.body.getLinearDamping();
+		}
+		/**
+		 * The amount of resistance a sprite has to being moved.
+		 *
+		 * @property drag
+		 */
+		set drag(val) {
+			this.body.setLinearDamping(val);
 		}
 		get rotation() {
 			return this.angle;
@@ -362,35 +393,30 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set rotation(val) {
 			this.angle = val;
 		}
-		get angularDamping() {
+		get angularDrag() {
 			return this.body.getAngularDamping();
 		}
-		set angularDamping(val) {
+		set angularDrag(val) {
 			this.body.setAngularDamping(val);
 		}
-		set angularImpulse(val) {
-			this.body.applyAngularImpulse(val, true);
-		}
+		// set angularImpulse(val) {
+		// 	this.body.applyAngularImpulse(val, true);
+		// }
 		get angularVelocity() {
 			return this.body.getAngularVelocity();
 		}
 		set angularVelocity(val) {
 			this.body.setAngularVelocity(val);
 		}
-		get awake() {
-			return this.body.isAwake();
+		get bounciness() {
+			return this.body.m_fixtureList.getRestitution();
 		}
-		set awake(val) {
-			this.body.setAwake(val);
-		}
-		get bullet() {
-			return this.body.isBullet();
-		}
-		set bullet(val) {
-			this.body.setBullet(val);
+		set bounciness(val) {
+			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
+				fxt.setRestitution(val);
+			}
 		}
 		get centerOfMass() {
-			// offset from position
 			return scaleFrom(this.body.getWorldCenter());
 		}
 		get density() {
@@ -413,9 +439,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		get fixture() {
 			return this.fixtureList;
 		}
-		set force(val) {
-			this.body.applyForceToCenter(val, true);
-		}
+		// set force(val) {
+		// 	this.body.applyForceToCenter(val, true);
+		// }
 		get friction() {
 			return this.body.m_fixtureList.getFriction();
 		}
@@ -424,27 +450,27 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				fxt.setFriction(val);
 			}
 		}
-		get gravityScale() {
-			return this.body.getGravityScale();
-		}
-		set gravityScale(val) {
-			this.body.setGravityScale(val);
-		}
 		set immovable(val) {
 			if (val) this.body.setStatic();
 		}
-		set impulse(val) {
-			this.body.applyLinearImpulse(val, this.body.getWorldCenter(), true);
+		// set impulse(val) {
+		// 	this.body.applyLinearImpulse(val, this.body.getWorldCenter(), true);
+		// }
+		// get inertia() {
+		// 	return this.body.getInertia();
+		// }
+		get isSuperFast() {
+			return this.body.isBullet();
 		}
-		get inertia() {
-			return this.body.getInertia();
+		set isSuperFast(val) {
+			this.body.setBullet(val);
 		}
-		get joint() {
-			return this.body.getJointList().joint;
-		}
-		get jointList() {
-			return this.body.getJointList();
-		}
+		// get joint() {
+		// 	return this.body.getJointList().joint;
+		// }
+		// get jointList() {
+		// 	return this.body.getJointList();
+		// }
 		get kinematic() {
 			return this.body.isKinematic();
 		}
@@ -452,13 +478,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (val) this.body.setKinematic();
 		}
 		get linearDamping() {
-			return this.body.getLinearDamping();
+			return this.drag;
 		}
 		set linearDamping(val) {
-			this.body.setLinearDamping(val);
-		}
-		get localCenter() {
-			return scaleFrom(this.body.getLocalCenter());
+			this.drag = val;
 		}
 		get mass() {
 			return this.body.getMass();
@@ -474,10 +497,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			t.center = scaleFrom(t.center);
 			return t;
 		}
-		set massData(val) {
-			val.center = scaleTo(val.center);
-			this.body.setMassData(val);
-		}
+		// set massData(val) {
+		// 	val.center = scaleTo(val.center);
+		// 	this.body.setMassData(val);
+		// }
 		get mirrorX() {
 			return this._mirrorX;
 		}
@@ -502,55 +525,46 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set mirrorY(val) {
 			this._mirrorY = val ? -1 : 1;
 		}
-		get next() {
-			return this.body.getNext();
-		}
+		// get next() {
+		// 	return this.body.getNext();
+		// }
 		get restitution() {
-			return this.body.m_fixtureList.getRestitution();
+			return this.bounciness;
 		}
 		set restitution(val) {
-			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
-				fxt.setRestitution(val);
-			}
+			this.bounciness = val;
 		}
-		get sensor() {
-			return this.body.m_fixtureList.isSensor();
-		}
-		set sensor(val) {
-			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
-				fxt.setSensor(val);
-			}
-		}
-		get sleepingAllowed() {
-			return this.body.isSleepingAllowed();
-		}
-		set sleepingAllowed(val) {
-			this.body.setSleepingAllowed(val);
-		}
+		// get sensor() {
+		// 	return this.body.m_fixtureList.isSensor();
+		// }
+		// set sensor(val) {
+		// 	for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
+		// 		fxt.setSensor(val);
+		// 	}
+		// }
 		get speed() {
 			return this.p.createVector(this.velocity.x, this.velocity.y).mag();
 		}
+		/**
+		 * The sprite's speed.
+		 *
+		 * @param {Number} speed that the sprite will move at in the direction of its current rotation
+		 */
 		set speed(val) {
 			this.setSpeed(val);
 		}
-		set torque(val) {
-			this.body.applyTorque(val, true);
-		}
-		get transform() {
-			const t = this.body.getTransform();
-			return { position: scaleFrom(t.p), angle: asin(t.q.s) };
-		}
-		set transform({ position, angle }) {
-			this.body.setTransform(scaleTo(position), angle);
-		}
+		// set torque(val) {
+		// 	this.body.applyTorque(val, true);
+		// }
+		// get transform() {
+		// 	const t = this.body.getTransform();
+		// 	return { position: scaleFrom(t.p), angle: asin(t.q.s) };
+		// }
+		// set transform({ position, angle }) {
+		// 	this.body.setTransform(scaleTo(position), angle);
+		// }
 		get world() {
 			return this.body.getWorld();
-		}
-		get worldCenter() {
-			return scaleFrom(this.body.getWorldCenter());
-		}
-		get worldLocked() {
-			return this.body.isWorldLocked();
 		}
 
 		get x() {
@@ -609,6 +623,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		/**
 		 * Validate convexity. This is a very time consuming operation.
+		 * TODO: This function I copied from planck's source seemingly doesn't work.
+		 *
+		 * @private
 		 * @returns true if valid
 		 */
 		_isConvexPoly(vecs) {
@@ -634,42 +651,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			return true;
 		}
 
-		applyForce(force, position) {
-			this.body.applyForce(force, scaleTo(position), true);
-		}
-
-		applyImpulse(force, position) {
-			this.body.applyLinearImpulse(force, scaleTo(position), true);
-		}
-
-		velocityFromLocalPoint(point) {
-			return this.body.getLinearVelocityFromLocalPoint(scaleTo(point));
-		}
-
-		velocityFromWorldPoint(point) {
-			return this.body.getLinearVelocityFromWorldPoint(scaleTo(point));
-		}
-
-		localPoint(point) {
-			return scaleFrom(this.body.getLocalPoint(scaleTo(point)));
-		}
-
-		localVector(vector) {
-			return scaleFrom(this.body.getLocalVector(scaleTo(vector)));
-		}
-
-		worldPoint(point) {
-			return scaleFrom(this.body.getWorldPoint(scaleTo(point)));
-		}
-
-		worldVector(vector) {
-			return scaleFrom(this.body.getWorldVector(scaleTo(vector)));
-		}
-
-		shouldCollide(body) {
-			return this.body.shouldCollide(body.body);
-		}
-
+		/**
+		 * Updates the sprite. Called automatically at the end of the draw
+		 * cycle.
+		 *
+		 * @method update
+		 */
 		update() {
 			if (this.animation) this.animation.update();
 			// this._syncAnimationSizes();
@@ -680,6 +667,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			// }
 		}
 
+		/**
+		 * Displays the Sprite with rotation and scaling applied before
+		 * the sprite is drawn.
+		 *
+		 * @private
+		 * @method display
+		 */
 		display() {
 			let x = this.p.width * 0.5 - world.origin.x + this.x * world.tileSize;
 			let y = this.p.height * 0.5 - world.origin.y + this.y * world.tileSize;
@@ -696,15 +690,26 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.rotation) this.p.rotate(this.rotation);
 			this.p.scale(this.scale * this.mirrorX, this.scale * this.mirrorY);
 
-			if (this.draw) this.draw();
-			else if (this.animation) this.animation.draw(0, 0, 0);
+			this.draw();
+
+			this.p.pop();
+		}
+
+		/**
+		 * Manages the visuals of the sprite. It can be overridden with a
+		 * custom drawing function. The 0,0 point will be the center of the
+		 * sprite. Example: sprite.draw = function() { ellipse(0,0,20,10) }
+		 * Will display the sprite as an oval.
+		 *
+		 * @method draw
+		 */
+		draw() {
+			if (this.animation) this.animation.draw(0, 0, 0);
 			else {
 				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 					this.drawFixture(fxt);
 				}
 			}
-
-			this.p.pop();
 		}
 
 		/**
@@ -871,37 +876,62 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * Set the speed and direction of the sprite.
+		 * Set the velocity vector.
+		 *
+		 * @param {Number} x horizontal velocity
+		 * @param {Number} y vertical velocity
+		 */
+		setVelocity(x, y) {
+			this.body.setLinearVelocity(new pl.Vec2(x, y));
+		}
+
+		/**
+		 * Set the speed of the sprite.
 		 * The action overwrites the current velocity.
 		 * If direction is not supplied, the current direction is maintained.
 		 * If direction is not supplied and there is no current velocity, the current
 		 * rotation angle used for the direction.
 		 *
 		 * @method setSpeed
-		 * @param {Number}  speed Scalar speed
-		 * @param {Number}  [angle] Direction in degrees
+		 * @param {Number} speed Scalar speed
+		 * @param {Number} [angle] Direction in degrees
 		 */
 		setSpeed(speed, angle) {
-			var a;
-			if (typeof angle === 'undefined') {
-				if (this.velocity.x !== 0 || this.velocity.y !== 0) {
-					a = this.p.atan2(this.velocity.y, this.velocity.x);
-				} else {
-					if (this.p._angleMode === this.p.RADIANS) {
-						a = p5.prototype.radians(this._rotation);
-					} else {
-						a = this._rotation;
-					}
-				}
+			angle ??= this.getDirection();
+
+			this.velocity.x = this.p.cos(angle) * speed;
+			this.velocity.y = this.p.sin(angle) * speed;
+		}
+
+		/**
+		 * Add to the speed of the sprite.
+		 * If direction is not supplied, the current direction is maintained.
+		 * If direction is not supplied and there is no current velocity, the current
+		 * rotation angle used for the direction.
+		 *
+		 * @method addSpeed
+		 * @param {Number} speed Scalar speed
+		 * @param {Number} [angle] Direction in degrees
+		 */
+		addSpeed(speed, angle) {
+			angle ??= this.getDirection();
+
+			this.velocity.x += this.p.cos(angle) * speed;
+			this.velocity.y += this.p.sin(angle) * speed;
+		}
+
+		getDirection() {
+			let a;
+			if (this.velocity.x !== 0 || this.velocity.y !== 0) {
+				a = this.p.atan2(this.velocity.y, this.velocity.x);
 			} else {
 				if (this.p._angleMode === this.p.RADIANS) {
-					a = p5.prototype.radians(angle);
+					a = p5.prototype.radians(this.angle);
 				} else {
-					a = angle;
+					a = this.angle;
 				}
 			}
-			this.velocity.x = this.p.cos(a) * speed;
-			this.velocity.y = this.p.sin(a) * speed;
+			return a;
 		}
 
 		/**
@@ -1326,7 +1356,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		_displace(o, cb) {
-			this.linearDamping = 0;
+			// this.linearDamping = 0;
 			o.linearDamping = o.mass;
 		}
 
@@ -2943,7 +2973,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		this.imageMode(p5.prototype.CENTER);
 		this.rectMode(p5.prototype.CENTER);
 		this.ellipseMode(p5.prototype.CENTER);
-		this.angleMode(p5.prototype.RADIANS);
+		// this.angleMode(p5.prototype.RADIANS);
 		for (let i = 0; i < group.length; i++) {
 			let sprite = group[i];
 			if (sprite.life-- < 0) {
@@ -3085,13 +3115,27 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	this.allSprites = new Group();
 	this.allSprites._isAllSpritesGroup = true;
 	this.allSprites.shouldCull = true;
+
+	// const _resizeCanvas = p5.prototype.resizeCanvas;
+
+	// p5.prototype.resizeCanvas = (w, h, noRedraw) => {
+	// 	_resizeCanvas.call(this, ...arguments);
+	// 	this.centerX = w * 0.5;
+	// 	this.centerY = h * 0.5;
+	// };
 });
 
 p5.prototype.registerMethod('post', function p5playPostDraw() {
+	this.centerX ??= this.width * 0.5;
+	this.centerY ??= this.height * 0.5;
+
+	if (!allSprites.length) return;
+
 	if (this._p5play.autoDrawSprites) {
 		this.drawSprites();
 		this._p5play.autoDrawSprites = true;
 	}
+
 	if (this._p5play.autoUpdateSprites) {
 		this.updateSprites();
 		this._p5play.autoUpdateSprites = true;

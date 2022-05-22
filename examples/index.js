@@ -64,7 +64,7 @@ let examples = {
 		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird'
 	},
-	'Known Bugs': {
+	Fixed: {
 		bug0: 'Slow Bounce'
 	}
 };
