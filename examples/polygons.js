@@ -2,8 +2,6 @@ let sides;
 
 function setup() {
 	createCanvas(800, 400);
-	new World();
-
 	sides = 3;
 	makePoly();
 }
@@ -11,7 +9,6 @@ function setup() {
 function draw() {
 	background(100);
 	text('Click to see how other polygons are drawn', 20, 20);
-	drawSprites();
 }
 
 function makePoly() {

@@ -12,13 +12,12 @@ function setup() {
 
 	let s = [len, angle, len, -angle, len, angle, sides];
 	let tumbler = new Sprite(x, y, s, 'kinematic');
-	tumbler.angularVelocity = 0.5;
+	tumbler.rotationSpeed = 0.5;
 }
 
 function draw() {
 	background(100);
 	text('Click to add items to the tumbler', 20, 20);
-	drawSprites();
 }
 
 function mousePressed() {

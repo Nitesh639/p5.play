@@ -170,7 +170,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			let dimensions;
 			if (shape == 'box' || shape == 'circle') {
-				dimensions = scaleTo({ x: w - 0.05, y: h - 0.05 });
+				dimensions = scaleTo({ x: w - 0.08, y: h - 0.08 });
 			}
 
 			let s;
@@ -1266,168 +1266,28 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
+		 * Checks if the the sprite is touching or overlapping another sprite or a group.
+		 * The check is performed using the sprite's physics body (colliders).
 		 *
 		 * A callback function can be specified to perform additional operations
-		 * when the overlap occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite overlapping. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
+		 * when contact occurs. If the target is a group the function will be called
+		 * for each single sprite overlapping. The parameter of the function are
+		 * respectively the current sprite and the colliding sprite.
 		 *
 		 * @example
-		 *     group.overlap(otherSprite, explosion);
+		 *     group.collides(otherSprite, explosion);
 		 *
 		 *     function explosion(spriteA, spriteB) {
 		 *       spriteA.remove();
 		 *       spriteB.score++;
 		 *     }
 		 *
-		 * @method overlap
+		 * @method collides
 		 * @param {Sprite|Group} target Sprite or group to check against the current one
 		 * @param {Function} [callback] The function to be called if overlap is positive
 		 * @return {Boolean} True if overlapping
 		 */
-		overlap(target, callback) {
-			// return this.AABBops('overlap', target, callback);
-		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the current sprite will be displace by
-		 * the colliding one in the closest non-overlapping position.
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     group.collide(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method collide
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		collide(target, callback) {
-			// return this.AABBops('collide', target, callback);
-		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the current sprite will displace
-		 * the colliding one to the closest non-overlapping position.
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     group.displace(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method displace
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		displace(target, callback) {
-			if (target instanceof Group) {
-				for (let s of target) {
-					this._displace(s, callback);
-				}
-				return;
-			}
-			this._displace(target, callback);
-		}
-
-		_displace(o, cb) {
-			// this.linearDamping = 0;
-			o.linearDamping = o.mass;
-		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the sprites will bounce affecting each
-		 * other's trajectories depending on their .velocity, .mass and .restitution
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     sprite.bounce(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method bounce
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		bounce(target, callback) {
-			if (target instanceof Group) {
-				for (let s of target) {
-					this._bounce(s, callback);
-				}
-				return;
-			}
-			this._bounce(target, callback);
-		}
-
-		_bounce(o, cb) {
-			this.restitution = 1;
-			this.friction = 0;
-			// only need to change the one of the objects
-			// o.restitution = 1;
-			// o.friction = 0;
-		}
-
-		// bounce(target, callback) {
-		// 	world.on('begin-contact', (contact) => {
-		// 		const a = contact.m_fixtureA.m_body.sprite;
-		// 		const b = contact.m_fixtureB.m_body.sprite;
-
-		// 		if (a == this && b == target) {
-		// 			a.velocity.x = -a.velocity.x;
-		// 		}
-		// 	});
-		// }
-
-		// bounce(target, callback) {
-		// 	this._bounce = (o) => {
-		// 		o.velocity.x = -o.velocity.x;
-		// 		if (callback) callback();
-		// 	};
-		// }
+		collides(target, callback) {}
 	}
 
 	/**
@@ -2214,7 +2074,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} [callback] The function to be called if overlap is positive
 		 * @return {Boolean} True if overlapping
 		 */
-		overlap(target, callback) {
+		overlaps(target, callback) {
 			for (let s of this) {
 				s.overlap(target, callback);
 			}
@@ -2235,100 +2095,23 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * current sprite and the colliding sprite.
 		 *
 		 * @example
-		 *     group.collide(otherSprite, explosion);
+		 *     group.collides(otherSprite, explosion);
 		 *
 		 *     function explosion(spriteA, spriteB) {
 		 *       spriteA.remove();
 		 *       spriteB.score++;
 		 *     }
 		 *
-		 * @method collide
+		 * @method collides
 		 * @param {Sprite|Group} target Sprite or group to check against the current one
 		 * @param {Function} [callback] The function to be called if overlap is positive
 		 * @return {Boolean} True if overlapping
 		 */
-		collide(target, callback) {
+		collides(target, callback) {
 			for (let s of this) {
 				s.collide(target, callback);
 			}
 		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the current sprite will displace
-		 * the colliding one to the closest non-overlapping position.
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     group.displace(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method displace
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		displace(target, callback) {
-			for (let s of this) {
-				s.displace(target, callback);
-			}
-		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the sprites will bounce affecting each
-		 * other's trajectories depending on their .velocity, .mass and .restitution
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     group.bounce(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method bounce
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		bounce(target, callback) {
-			for (let s of this) {
-				s.bounce(target, callback);
-			}
-		}
-
-		// bounce(target, callback) {
-		// 	world.on('begin-contact', (contact) => {
-		// 		const a = contact.m_fixtureA.m_body.sprite;
-		// 		const b = contact.m_fixtureB.m_body.sprite;
-
-		// 		if ((this.indexOf(a) && b == target) || target.indexOf(b)) {
-		// 			log('hi');
-		// 		}
-		// 	});
-		// }
 
 		/**
 		 * Gets the member at index i.
@@ -2603,6 +2386,24 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 				return anim;
 			}
+		}
+
+		draw() {
+			this.p.push();
+			this.p.imageMode(p5.prototype.CENTER);
+			this.p.rectMode(p5.prototype.CENTER);
+			this.p.ellipseMode(p5.prototype.CENTER);
+			for (let i = 0; i < this.length; i++) {
+				let sprite = this[i];
+				if (sprite.life-- < 0) {
+					sprite.remove();
+					i--;
+					continue;
+				}
+				if (sprite.visible) sprite.display();
+			}
+			this.p.pop();
+			this.p.resetMatrix();
 		}
 	}
 
@@ -2953,22 +2754,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	 */
 	p5.prototype.drawSprites = function (group) {
 		group ??= this.allSprites;
-		this.push();
-		this.imageMode(p5.prototype.CENTER);
-		this.rectMode(p5.prototype.CENTER);
-		this.ellipseMode(p5.prototype.CENTER);
-		// this.angleMode(p5.prototype.RADIANS);
-		for (let i = 0; i < group.length; i++) {
-			let sprite = group[i];
-			if (sprite.life-- < 0) {
-				sprite.remove();
-				continue;
-			}
-			if (!sprite.visible) continue;
-			sprite.display();
-		}
-		this.pop();
-		this.resetMatrix();
+		group.draw();
 		this._p5play.autoDrawSprites = false;
 	};
 

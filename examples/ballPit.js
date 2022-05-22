@@ -7,15 +7,11 @@ function setup() {
 
 	circles = new Group();
 
-	// radius and speed of large circles
 	for (let i = 0; i < numOfBigCircles; i++) {
-		// big circle(s)
 		circles.add(makeCircle(50, 2));
 	}
 
-	// radius and speed of small circles
 	for (let i = 0; i < numOfLittleCircles; i++) {
-		// lots of little circles
 		circles.add(makeCircle(5, random(0, 1)));
 	}
 
@@ -41,11 +37,10 @@ function draw() {
 }
 
 function status() {
-	textSize(12);
-	let s = 0;
+	let tm = 0;
 	for (let c of circles) {
-		s += c.speed * c.mass;
+		tm += c.speed * c.mass;
 	}
-	s = s.toFixed(0);
-	text('Momentum ' + s, 30, 30);
+	textSize(12);
+	text('Momentum ' + tm.toFixed(0), 30, 30);
 }

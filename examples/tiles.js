@@ -28,10 +28,6 @@ function draw() {
 			rect(i * tileSize, j * tileSize, tileSize, tileSize);
 		}
 	}
-
-	player.displace(allSprites.slice(1));
-
-	drawSprites();
 }
 
 function keyPressed() {

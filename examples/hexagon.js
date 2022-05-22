@@ -1,8 +1,8 @@
 function setup() {
 	createCanvas(800, 200);
-	new World(0, 0);
+	background(100);
 
-	// draws a hexagon
+	// create a hexagon sprite
 	let x = width * 0.5;
 	let y = height * 0.5;
 	//            [length, angle, repeat]
@@ -11,5 +11,4 @@ function setup() {
 
 function draw() {
 	background(100);
-	drawSprites();
 }

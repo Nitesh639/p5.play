@@ -1,6 +1,5 @@
 function setup() {
 	createCanvas(800, 400);
-	new World();
 
 	// 12 is the maximum number of sides a polygon
 	// can have in planck.js
@@ -29,5 +28,4 @@ function setup() {
 
 function draw() {
 	background(100);
-	drawSprites();
 }

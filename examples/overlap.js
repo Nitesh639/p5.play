@@ -11,9 +11,9 @@ function setup() {
 function draw() {
 	background(240);
 
-	player.overlap(items, (p, item) => {
-		e1.remove();
-	});
+	// player.overlaps(items, (p, item) => {
+	// 	e1.remove();
+	// });
 
 	if (count >= 80) {
 		let item = createSprite(random(10, 190), -10, 20, 20);
