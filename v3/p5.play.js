@@ -376,23 +376,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				this.body.setAngle(val);
 			}
 		}
-		get drag() {
-			return this.body.getLinearDamping();
-		}
-		/**
-		 * The amount of resistance a sprite has to being moved.
-		 *
-		 * @property drag
-		 */
-		set drag(val) {
-			this.body.setLinearDamping(val);
-		}
-		get rotation() {
-			return this.angle;
-		}
-		set rotation(val) {
-			this.angle = val;
-		}
 		get angularDrag() {
 			return this.body.getAngularDamping();
 		}
@@ -426,6 +409,17 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 				fxt.setDensity(val);
 			}
+		}
+		get drag() {
+			return this.body.getLinearDamping();
+		}
+		/**
+		 * The amount of resistance a sprite has to being moved.
+		 *
+		 * @property drag
+		 */
+		set drag(val) {
+			this.body.setLinearDamping(val);
 		}
 		get fixedRotation() {
 			return this.body.isFixedRotation();
@@ -533,6 +527,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		set restitution(val) {
 			this.bounciness = val;
+		}
+		get rotation() {
+			return this.angle;
+		}
+		set rotation(val) {
+			this.angle = val;
+		}
+		get rotationSpeed() {
+			return this.angularVelocity;
+		}
+		set rotationSpeed(val) {
+			this.angularVelocity = val;
 		}
 		// get sensor() {
 		// 	return this.body.m_fixtureList.isSensor();
@@ -2327,6 +2333,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		/**
 		 * Gets the member at index i.
 		 *
+		 * @deprecated
 		 * @method get
 		 * @param {Number} i The index of the object to retrieve
 		 */
@@ -2346,18 +2353,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * Same as Group.contains
-		 * @method indexOf
+		 * Adds a sprite to the group. Returns true if the sprite was added
+		 * because it was not already in the group.
+		 *
+		 * @method push
+		 * @param {Sprite} s The sprite to be added
 		 */
-		indexOf(item) {
-			for (var i = 0, len = this.length; i < len; ++i) {
-				if (this._virtEquals(item, this[i])) {
-					return i;
-				}
-			}
-			return -1;
-		}
-
 		push(s) {
 			if (!(s instanceof Sprite)) {
 				throw new Error('you can only add sprites to a group');
@@ -2383,6 +2384,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		/**
 		 * Same as group.length
+		 *
 		 * @method size
 		 */
 		size() {
@@ -2391,6 +2393,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		/**
 		 * Remove sprites that go outside the culling boundary
+		 *
 		 * @method cull
 		 * @param {Number} top|size The distance that sprites can move below the p5.js canvas before they are removed. *OR* The distance sprites can travel outside the screen on all sides before they get removed.
 		 * @param {Number} bottom|cb The distance that sprites can move below the p5.js canvas before they are removed.
@@ -2444,7 +2447,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * Removes all the sprites in the group
 		 * from the scene.
 		 *
-		 * @method removeSprites
+		 * @method removeAll
 		 */
 		removeAll() {
 			while (this.length > 0) {
@@ -2454,11 +2457,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		/**
 		 * Removes a sprite from the group.
-		 * Does not remove the actual sprite, only the affiliation (reference).
+		 * Does not remove the actual sprite, only the reference.
 		 *
 		 * @method remove
 		 * @param {Sprite} item The sprite to be removed
-		 * @return {Boolean} True if sprite was found and removed
+		 * @return {Boolean} true if sprite was found and removed
 		 */
 		remove(item) {
 			if (!(item instanceof Sprite)) {
@@ -2601,23 +2604,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				return anim;
 			}
 		}
-
-		//internal use
-		_virtEquals(obj, other) {
-			if (obj === null || other === null) {
-				return obj === null && other === null;
-			}
-			if (typeof obj === 'string') {
-				return obj === other;
-			}
-			if (typeof obj !== 'object') {
-				return obj === other;
-			}
-			if (obj.equals instanceof Function) {
-				return obj.equals(other);
-			}
-			return obj === other;
-		}
 	}
 
 	/**
@@ -2702,6 +2688,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 	/**
 	 * Returns the sprite at
+	 *
+	 * @method getSpriteAt
 	 * @param {Number} x
 	 * @param {Number} y
 	 * @returns
@@ -2733,74 +2721,70 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		return null;
 	};
 
-	// -----------------------------------------------------------------------------
-	// Draw Methods
-	// -----------------------------------------------------------------------------
+	// const debugDraw = (canvas, scale, world) => {
+	// 	const context = canvas.getContext('2d');
+	// 	//context.fillStyle = '#DDD';
+	// 	//context.fillRect(0, 0, canvas.width, canvas.height);
 
-	const debugDraw = (canvas, scale, world) => {
-		const context = canvas.getContext('2d');
-		//context.fillStyle = '#DDD';
-		//context.fillRect(0, 0, canvas.width, canvas.height);
+	// 	// Draw joints
+	// 	for (let j = world.m_jointList; j; j = j.m_next) {
+	// 		context.lineWidth = 0.25;
+	// 		context.strokeStyle = '#00F';
+	// 		drawJoint(context, scale, world, j);
+	// 	}
+	// };
 
-		// Draw joints
-		for (let j = world.m_jointList; j; j = j.m_next) {
-			context.lineWidth = 0.25;
-			context.strokeStyle = '#00F';
-			drawJoint(context, scale, world, j);
-		}
-	};
+	// const drawJoint = (context, scale, world, joint) => {
+	// 	context.save();
+	// 	context.scale(scale, scale);
+	// 	context.lineWidth /= scale;
 
-	const drawJoint = (context, scale, world, joint) => {
-		context.save();
-		context.scale(scale, scale);
-		context.lineWidth /= scale;
-
-		const b1 = joint.m_bodyA;
-		const b2 = joint.m_bodyB;
-		const x1 = b1.getPosition();
-		const x2 = b2.getPosition();
-		let p1;
-		let p2;
-		context.beginPath();
-		switch (joint.m_type) {
-			case 'distance-joint':
-			case 'rope-joint':
-				context.moveTo(x1.x, x1.y);
-				context.lineTo(x2.x, x2.y);
-				break;
-			case 'wheel-joint':
-			case 'revolute-joint':
-				p1 = joint.m_localAnchorA;
-				p2 = joint.m_localAnchorB;
-				const a = b2.getAngle();
-				const v = new pl.Vec2(cos(a), sin(a));
-				context.moveTo(x2.x, x2.y);
-				context.lineTo(x2.x + v.x, x2.y + v.y);
-				break;
-			case 'mouse-joint':
-			case 'weld-joint':
-				p1 = joint.getAnchorA();
-				p2 = joint.getAnchorB();
-				context.moveTo(p1.x, p1.y);
-				context.lineTo(p2.x, p2.y);
-				break;
-			case 'pulley-joint':
-				p1 = joint.m_groundAnchorA;
-				p2 = joint.m_groundAnchorB;
-				context.moveTo(p1.x, p1.y);
-				context.lineTo(x1.x, x1.y);
-				context.moveTo(p2.x, p2.y);
-				context.lineTo(x2.x, x2.y);
-				context.moveTo(p1.x, p1.y);
-				context.lineTo(p2.x, p2.y);
-				break;
-			default:
-				break;
-		}
-		context.closePath();
-		context.stroke();
-		context.restore();
-	};
+	// 	const b1 = joint.m_bodyA;
+	// 	const b2 = joint.m_bodyB;
+	// 	const x1 = b1.getPosition();
+	// 	const x2 = b2.getPosition();
+	// 	let p1;
+	// 	let p2;
+	// 	context.beginPath();
+	// 	switch (joint.m_type) {
+	// 		case 'distance-joint':
+	// 		case 'rope-joint':
+	// 			context.moveTo(x1.x, x1.y);
+	// 			context.lineTo(x2.x, x2.y);
+	// 			break;
+	// 		case 'wheel-joint':
+	// 		case 'revolute-joint':
+	// 			p1 = joint.m_localAnchorA;
+	// 			p2 = joint.m_localAnchorB;
+	// 			const a = b2.getAngle();
+	// 			const v = new pl.Vec2(cos(a), sin(a));
+	// 			context.moveTo(x2.x, x2.y);
+	// 			context.lineTo(x2.x + v.x, x2.y + v.y);
+	// 			break;
+	// 		case 'mouse-joint':
+	// 		case 'weld-joint':
+	// 			p1 = joint.getAnchorA();
+	// 			p2 = joint.getAnchorB();
+	// 			context.moveTo(p1.x, p1.y);
+	// 			context.lineTo(p2.x, p2.y);
+	// 			break;
+	// 		case 'pulley-joint':
+	// 			p1 = joint.m_groundAnchorA;
+	// 			p2 = joint.m_groundAnchorB;
+	// 			context.moveTo(p1.x, p1.y);
+	// 			context.lineTo(x1.x, x1.y);
+	// 			context.moveTo(p2.x, p2.y);
+	// 			context.lineTo(x2.x, x2.y);
+	// 			context.moveTo(p1.x, p1.y);
+	// 			context.lineTo(p2.x, p2.y);
+	// 			break;
+	// 		default:
+	// 			break;
+	// 	}
+	// 	context.closePath();
+	// 	context.stroke();
+	// 	context.restore();
+	// };
 
 	function getAABB(body) {
 		const aabb = new pl.AABB();
@@ -3129,7 +3113,7 @@ p5.prototype.registerMethod('post', function p5playPostDraw() {
 	this.centerX ??= this.width * 0.5;
 	this.centerY ??= this.height * 0.5;
 
-	if (!allSprites.length) return;
+	if (!this.allSprites.length) return;
 
 	if (this._p5play.autoDrawSprites) {
 		this.drawSprites();

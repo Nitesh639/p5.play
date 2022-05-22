@@ -37,11 +37,6 @@ function makeCircle(r, s) {
 
 function draw() {
 	background(220);
-
-	circles.bounce(walls);
-	circles.bounce(circles);
-
-	drawSprites();
 	status();
 }
 
