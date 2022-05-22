@@ -4,16 +4,16 @@ function setup() {
 	createCanvas(400, 400);
 	new World(0, 9.8);
 
-	let x = width * 0.5;
-	let y = height * 0.5;
-	hourglass = new Sprite(x, y, [200, 60, 200, 60, 212, -120, 200, -120, 200, 60, 212, -120], 'kinematic');
+	let centerX = width * 0.5;
+	let centerY = height * 0.5;
+	hourglass = new Sprite(centerX, centerY, [200, 60, 200, 60, 212, -120, 200, -120, 200, 60, 212, -120], 'kinematic');
 	hourglass.angularDamping = 1000;
 
 	for (let i = 0; i < 100; i++) {
-		// sand on top
-		new Sprite(x + ((i % 12) - 6) * 6, y - 64 - (i / 12) * 6, 6);
-		// sand on bottom
-		new Sprite(x + ((i % 12) - 6) * 6, y + 64 + (i / 12) * 6, 6);
+		let x = centerX + ((i % 12) - 6) * 6;
+		let y = centerY + (64 + (i / 12) * 6) * (i % 2 ? 1 : -1);
+
+		new Sprite(x, y, 6).bounciness = 0.2;
 	}
 }
 function draw() {

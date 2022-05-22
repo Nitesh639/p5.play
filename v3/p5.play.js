@@ -27,21 +27,42 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	const scaleFrom = ({ x, y }) => new pl.Vec2((x / world.tileSize) * plScale, (y / world.tileSize) * plScale);
 	const fixRound = (val) => (Math.abs(val - Math.round(val)) <= pl.Settings.linearSlop ? Math.round(val) : val);
 
-	// let contacts = [];
+	let spriteCount = -1;
+	let groupCount = -1;
 
-	// let c = [
-	// 	'bounce',
-	// 	'collide',
-	// 	'displace'
-	// ];
+	function _findOverlapCB(s0, s1) {
+		let cb = s0.overlaps[s1];
+		if (cb) return cb;
 
-	// let sc0 = [1, 5];
-	// let sc1 = [2, 5];
+		for (let group of s1.groups) {
+			cb = s0.overlaps[group];
+			if (cb) return cb;
+			for (let g2 of s0.groups) {
+				cb = group.overlaps[g2];
+				if (cb) return cb;
+			}
+		}
+		return;
+	}
 
-	// pl.Fixture.prototype.shouldCollide = function (that) {
-	// 	// should this and that collide?
-	// 	return false;
-	// };
+	pl.Fixture.prototype.shouldCollide = function (that) {
+		// should this and that collide?
+		const a = this.m_body.sprite;
+		const b = that.m_body.sprite;
+
+		let cb = _findOverlapCB(a, b);
+		if (cb) {
+			cb(a, b);
+			return false;
+		}
+		cb = _findOverlapCB(b, a);
+		if (cb) {
+			cb(b, a);
+			return false;
+		}
+
+		return true;
+	};
 
 	/**
 	 * A Sprite is the main building block of p5.play,
@@ -163,12 +184,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				if (shape == 'circle') this.radius = w;
 			}
 
-			// if (props.image) this.m_image = props.image; /*RPC051521*/
-			// if (props.imageResize) this.m_imageResize = props.imageResize;
-
 			let props = {};
 
 			let dimensions;
+
+			// the actual dimensions of the collider for a box or circle are a
+			// little bit smaller so that they can slid past each other
+			// when in a tile grid
 			if (shape == 'box' || shape == 'circle') {
 				dimensions = scaleTo({ x: w - 0.08, y: h - 0.08 });
 			}
@@ -195,8 +217,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 					for (let j = 0; j < path.length - 1; j += 2) {
 						let len = path[j];
 						ang += path[j + 1];
-						vert.x += len * Math.cos(p5.prototype.radians(ang));
-						vert.y += len * Math.sin(p5.prototype.radians(ang));
+						vert.x += len * this.p.cos(ang);
+						vert.y += len * this.p.sin(ang);
 						vecs.push({ x: vert.x, y: vert.y });
 						if (vert.x < min.x) min.x = vert.x;
 						if (vert.y < min.y) min.y = vert.y;
@@ -287,25 +309,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.shapeColor = this.p.color(this.p.random(255), this.p.random(255), this.p.random(255));
 
 			/**
-			 * Called if the sprite overlaps with another sprite when checked with
-			 * the overlap function.
-			 *
-			 * @property onOverlap
-			 * @type {Function}
-			 * @param {Sprite} other Receives the sprite that this sprite overlaps with.
+			 * Contains all the collision callback functions for this sprite
+			 * when it comes in contact with other sprites or groups.
+			 * @property collides
 			 */
-			this.onOverlap;
+			this.collides = {};
 
 			/**
-			 * Called if the sprite
-			 * collided with another sprite when checked with
-			 * the collide function.
-			 *
-			 * @property onCollide
-			 * @type {Function}
-			 * @param {Sprite} other Receives the sprite that this sprite collided with.
+			 * Contains all the overlap callback functions for this sprite
+			 * when it comes in contact with other sprites or groups.
+			 * @property overlaps
 			 */
-			this.onCollide;
+			this.overlaps = {};
 
 			let _this = this;
 			this.position = {
@@ -351,6 +366,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._mirrorY = 1;
 			this.fixedRotation = false;
 
+			this.spriteID = 's' + spriteCount;
+			spriteCount++;
+
 			this.body.sprite = this;
 
 			this.depth = this.p.allSprites.maxDepth() + 1;
@@ -364,13 +382,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.body.advance(val);
 		}
 		get angle() {
-			if (this.p._angleMode !== this.p.RADIANS) {
+			if (this.p._angleMode === p5.prototype.DEGREES) {
 				return p5.prototype.degrees(this.body.getAngle());
 			}
 			return this.body.getAngle();
 		}
 		set angle(val) {
-			if (this.p._angleMode !== this.p.RADIANS) {
+			if (this.p._angleMode === p5.prototype.DEGREES) {
 				this.body.setAngle(p5.prototype.radians(val));
 			} else {
 				this.body.setAngle(val);
@@ -927,17 +945,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		getDirection() {
-			let a;
 			if (this.velocity.x !== 0 || this.velocity.y !== 0) {
-				a = this.p.atan2(this.velocity.y, this.velocity.x);
+				return this.p.atan2(this.velocity.y, this.velocity.x);
 			} else {
-				if (this.p._angleMode === this.p.RADIANS) {
-					a = p5.prototype.radians(this.angle);
-				} else {
-					a = this.angle;
-				}
+				return this.angle;
 			}
-			return a;
 		}
 
 		/**
@@ -1071,8 +1083,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		rotateTowards(angle, tracking) {
 			// tracking ??= 0.1;
-			// let ang = (radians(angle) - this.angle) * tracking;
-			// console.log(radians(angle), this.angle, ang);
+			// let ang = (angle - this.angle) * tracking;
+			// console.log(angle, this.angle, ang);
 			// this.angularVelocity += ang;
 		}
 
@@ -1080,7 +1092,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (!angle) {
 				throw new Error('angle must be a number greater or less than zero');
 			}
-			let ang = this.angle + p5.prototype.radians(angle);
+			let ang = this.angle + angle;
 			let mod = ang - this.angle > 0 ? 1 : -1;
 			this.angularVelocity = speed * mod;
 
@@ -1158,6 +1170,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @method remove
 		 */
 		remove() {
+			this._shouldRemove = true;
+		}
+
+		_remove() {
 			world.destroyBody(this.body);
 			this.removed = true;
 
@@ -1181,10 +1197,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		toString() {
-			const v = this.body.getLinearVelocity();
-			const xy = scaleFrom(this.body.getPosition());
-			const a = p5.prototype.degrees(this.body.getAngle()) % 360;
-			return `xy=(${xy.x.toFixed()}, ${xy.y.toFixed()})\nv=(${v.x.toFixed(2)}, ${v.y.toFixed(2)})\na=${a.toFixed(2)}`;
+			return this.spriteID;
 		}
 
 		createJoint(type, { body }, props, anchor) {
@@ -1266,28 +1279,81 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * Checks if the the sprite is touching or overlapping another sprite or a group.
+		 * Checks if the the sprite is colliding with another sprite or a group.
 		 * The check is performed using the sprite's physics body (colliders).
 		 *
 		 * A callback function can be specified to perform additional operations
 		 * when contact occurs. If the target is a group the function will be called
-		 * for each single sprite overlapping. The parameter of the function are
+		 * for each single sprite colliding. The parameter of the function are
 		 * respectively the current sprite and the colliding sprite.
 		 *
 		 * @example
-		 *     group.collides(otherSprite, explosion);
+		 *     sprite.collide(otherSprite, explosion);
 		 *
 		 *     function explosion(spriteA, spriteB) {
 		 *       spriteA.remove();
 		 *       spriteB.score++;
 		 *     }
 		 *
-		 * @method collides
+		 * @method collide
 		 * @param {Sprite|Group} target Sprite or group to check against the current one
 		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
 		 */
-		collides(target, callback) {}
+		collide(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Deprecated, use sprite.collide instead.
+		 *
+		 * @deprecated
+		 * @method bounce
+		 * @param {Sprite|Group} target
+		 * @param {Function} callback
+		 */
+		bounce(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Deprecated, use sprite.collide instead.
+		 *
+		 * @deprecated
+		 * @method displace
+		 * @param {Sprite|Group} taget
+		 * @param {Function} callback
+		 */
+		displace(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Checks if this sprite is overlapping with another sprite or a group.
+		 * The check is performed using the sprite's physics body (colliders).
+		 *
+		 * A callback function can be specified to perform additional operations
+		 * when contact occurs. If the target is a group the function will be called
+		 * for each single sprite overlapping. The parameters of the callback function
+		 * are the current sprite and the overlapping sprite.
+		 *
+		 * Since v3, this function only needs to be called once, it doesn't need to be
+		 * used in the p5.js draw loop.
+		 *
+		 * @example
+		 *     sprite.overlap(otherSprite, pickup);
+		 *
+		 *     function pickup(spriteA, spriteB) {
+		 *       spriteA.remove();
+		 *       spriteB.itemCount++;
+		 *     }
+		 *
+		 * @method overlap
+		 * @param {Sprite|Group} target Sprite or group to check against the current one
+		 * @param {Function} [callback] The function to be called if an overlap occurs
+		 */
+		overlap(target, callback) {
+			this.overlaps[target] = callback;
+		}
 	}
 
 	/**
@@ -1548,13 +1614,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.p.push();
 			this.p.imageMode(p5.prototype.CENTER);
 			this.p.translate(this.xpos, this.ypos);
-			if (this.rotation) {
-				if (this.p._angleMode === this.p.RADIANS) {
-					this.p.rotate(p5.prototype.radians(this.rotation));
-				} else {
-					this.p.rotate(this.rotation);
-				}
-			}
+			this.p.rotate(this.rotation);
 			if (this.images[this.frame] !== undefined) {
 				if (this.spriteSheet) {
 					let frame_info = this.images[this.frame].frame;
@@ -2005,12 +2065,28 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 */
 			this.animations = {};
 
+			/**
+			 * Contains all the collision callback functions for this sprite
+			 * when it comes in contact with other sprites or groups.
+			 * @property collides
+			 */
+			this.collides = {};
+
+			/**
+			 * Contains all the overlap callback functions for this sprite
+			 * when it comes in contact with other sprites or groups.
+			 * @property overlaps
+			 */
+			this.overlaps = {};
+
 			// mainly for internal use
 			// shouldCull as a property of allSprites only refers to the default allSprites cull
 			// in the post draw function, if the user calls cull on allSprites it should work
 			// for any other group made by users shouldCull affects whether cull removes sprites or not
 			// by default for allSprites it is set to true, for all other groups it is undefined
 			this.shouldCull;
+
+			this.groupID = 'g' + groupCount++;
 
 			if (world) world.groups.push(this);
 		}
@@ -2051,66 +2127,83 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		// 	};
 
 		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
+		 * Checks if a sprite in the group is colliding with another sprite or a group.
+		 * The check is performed using the sprite's physics body (colliders).
 		 *
 		 * A callback function can be specified to perform additional operations
-		 * when the overlap occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite overlapping. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
+		 * when contact occurs. If the target is a group the function will be called
+		 * for each single sprite colliding. The parameter of the function are
+		 * respectively the current sprite and the colliding sprite.
+		 *
+		 * Since v3, this function only needs to be called once, it doesn't need to be
+		 * used in the p5.js draw loop.
 		 *
 		 * @example
-		 *     group.overlap(otherSprite, explosion);
+		 *     group.collide(otherSprite, explosion);
 		 *
 		 *     function explosion(spriteA, spriteB) {
 		 *       spriteA.remove();
 		 *       spriteB.score++;
+		 *     }
+		 *
+		 * @method collide
+		 * @param {Sprite|Group} target Sprite or group to check against the current one
+		 * @param {Function} [callback] The function to be called when a collision occurs
+		 */
+		collide(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Deprecated, use group.collide instead.
+		 *
+		 * @deprecated
+		 * @method bounce
+		 * @param {Sprite|Group} target
+		 * @param {Function} callback
+		 */
+		bounce(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Deprecated, use group.collide instead.
+		 *
+		 * @deprecated
+		 * @method displace
+		 * @param {Sprite|Group} taget
+		 * @param {Function} callback
+		 */
+		displace(target, callback) {
+			this.collides[target] = callback;
+		}
+
+		/**
+		 * Checks if a sprite in the group is overlapping with another sprite or a group.
+		 * The check is performed using the sprite's physics body (colliders).
+		 *
+		 * A callback function can be specified to perform additional operations
+		 * when contact occurs. If the target is a group the function will be called
+		 * for each single sprite overlapping. The parameter of the function are
+		 * respectively the current sprite and the overlapping sprite.
+		 *
+		 * Since v3, this function only needs to be called once, it doesn't need to be
+		 * used in the p5.js draw loop.
+		 *
+		 * @example
+		 *     group.overlap(otherSprite, pickup);
+		 *
+		 *     function pickup(spriteA, spriteB) {
+		 *       spriteA.remove();
+		 *       spriteB.itemCount++;
 		 *     }
 		 *
 		 * @method overlap
 		 * @param {Sprite|Group} target Sprite or group to check against the current one
 		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
 		 */
-		overlaps(target, callback) {
-			for (let s of this) {
-				s.overlap(target, callback);
-			}
-		}
-
-		/**
-		 * Checks if the the sprite is overlapping another sprite or a group.
-		 * If the overlap is positive the current sprite will be displace by
-		 * the colliding one in the closest non-overlapping position.
-		 *
-		 * The check is performed using the colliders. If colliders are not set
-		 * they will be created automatically from the image/animation bounding box.
-		 *
-		 * A callback function can be specified to perform additional operations
-		 * when the collision occours.
-		 * If the target is a group the function will be called for each single
-		 * sprite colliding. The parameter of the function are respectively the
-		 * current sprite and the colliding sprite.
-		 *
-		 * @example
-		 *     group.collides(otherSprite, explosion);
-		 *
-		 *     function explosion(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.score++;
-		 *     }
-		 *
-		 * @method collides
-		 * @param {Sprite|Group} target Sprite or group to check against the current one
-		 * @param {Function} [callback] The function to be called if overlap is positive
-		 * @return {Boolean} True if overlapping
-		 */
-		collides(target, callback) {
-			for (let s of this) {
-				s.collide(target, callback);
-			}
+		overlap(target, callback) {
+			this.overlaps[target] = callback;
 		}
 
 		/**
@@ -2172,6 +2265,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		size() {
 			return this.length;
+		}
+
+		toString() {
+			return this.groupID;
 		}
 
 		/**
@@ -2420,23 +2517,44 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.origin = new pl.Vec2(this.p.width * 0.5, this.p.height * 0.5);
 			this.tileSize = tileSize || 1;
 			this.groups = [this.p.allSprites];
-			// this.on('begin-contact', this.contactListener);
+			this.on('pre-solve', this._contactListener);
 			world = this;
 		}
 
-		// contactListener(contact) {
-		// 	// Get both fixtures
-		// 	const a = contact.m_fixtureA.m_body.sprite;
-		// 	const b = contact.m_fixtureB.m_body.sprite;
-		// 	// Get both bodies
-		// 	// if (!a.body.isActive()) return;
-		// 	// if (!b.body.isActive()) return;
-		// 	// if (a.body.collision == null && b.body.collision == null) return;
-		// 	// contacts.push(a, b);
-		// 	log(a, b);
-		// 	if (a._bounce) a._bounce(b);
-		// 	if (b._bounce) b._bounce(a);
-		// }
+		_findContactCB(s0, s1) {
+			let cb = s0.collides[s1];
+			if (cb) return cb;
+			cb = s0.overlaps[s1];
+			if (cb) return cb;
+
+			for (let group of s1.groups) {
+				cb = s0.collides[group];
+				if (cb) return cb;
+				cb = s0.overlaps[group];
+				if (cb) return cb;
+				for (let g2 of s0.groups) {
+					cb = group.collides[g2];
+					if (cb) return cb;
+					cb = group.overlaps[g2];
+					if (cb) return cb;
+				}
+			}
+			return false;
+		}
+
+		_contactListener(contact) {
+			// Get both fixtures
+			const a = contact.m_fixtureA.m_body.sprite;
+			const b = contact.m_fixtureB.m_body.sprite;
+			// log(a, b);
+			let cb = this._findContactCB(a, b);
+			if (cb) {
+				cb(a, b);
+				return;
+			}
+			cb = this._findContactCB(b, a);
+			if (cb) cb(b, a);
+		}
 
 		get gravity() {
 			return this.m_gravity;
@@ -2481,7 +2599,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		world.step(timeStep || 1 / 60, velocityIterations || 8, positionIterations || 3);
 
 		for (let s of this.allSprites) {
-			s.update();
+			if (s._shouldRemove) s._remove();
+			else s.update();
 		}
 
 		this._p5play.autoUpdateSprites = false;

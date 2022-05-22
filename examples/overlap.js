@@ -1,35 +1,39 @@
-let player, items, count;
+let player, items, score, count;
 
 function setup() {
-	createCanvas(800, 400);
+	createCanvas(800, 200);
+	let centerX = width * 0.5;
 
-	player = createSprite(100, 360, 20, 20);
+	score = 0;
+
 	items = new Group();
+
+	player = createSprite(centerX, height - 30, 50, 20);
+	player.overlap(items, (a, b) => {
+		console.log('hi');
+		b.remove();
+	});
+
 	count = 0;
 }
 
 function draw() {
 	background(240);
 
-	// player.overlaps(items, (p, item) => {
-	// 	e1.remove();
-	// });
-
 	if (count >= 80) {
-		let item = createSprite(random(10, 190), -10, 20, 20);
+		let item = createSprite(random(10, width - 10), -10, 20, 20);
 		item.velocity.y = 2;
 		items.add(item);
 		count = 0;
 	}
 
 	if (keyIsDown('ArrowLeft')) {
-		player.setSpeed(-4, 0);
+		player.velocity.x = -10;
 	} else if (keyIsDown('ArrowRight')) {
-		player.setSpeed(4, 0);
+		player.velocity.x = 10;
 	} else {
-		player.setSpeed(0, 0);
+		player.velocity.x = 0;
 	}
 
-	drawSprites();
 	count++;
 }
