@@ -4,6 +4,7 @@ let numOfLittleCircles = 150;
 
 function setup() {
 	createCanvas(400, 400);
+	planck.Settings.velocityThreshold = 0;
 
 	circles = new Group();
 
