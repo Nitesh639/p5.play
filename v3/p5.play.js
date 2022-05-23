@@ -15,7 +15,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	this.angleMode(p5.prototype.DEGREES);
 
 	const pl = planck;
-	pl.Settings.velocityThreshold = 0;
+	pl.Settings.velocityThreshold = 0.19;
 
 	let world;
 	let plScale = 60;
@@ -27,8 +27,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	const scaleFrom = ({ x, y }) => new pl.Vec2((x / world.tileSize) * plScale, (y / world.tileSize) * plScale);
 	const fixRound = (val) => (Math.abs(val - Math.round(val)) <= pl.Settings.linearSlop ? Math.round(val) : val);
 
-	let spriteCount = -1;
-	let groupCount = -1;
+	let spriteCount = 0;
+	let groupCount = 0;
 
 	function _findOverlapCB(s0, s1) {
 		let cb = s0.overlaps[s1];
@@ -52,12 +52,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		let cb = _findOverlapCB(a, b);
 		if (cb) {
-			cb(a, b);
+			if (typeof cb == 'function') cb(a, b);
 			return false;
 		}
 		cb = _findOverlapCB(b, a);
 		if (cb) {
-			cb(b, a);
+			if (typeof cb == 'function') cb(b, a);
 			return false;
 		}
 
@@ -106,6 +106,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 * @type {Array}
 			 */
 			this.groups = [];
+			this.p.allSprites.add(this);
 
 			/**
 			 * Keys are the animation label, values are SpriteAnimation objects.
@@ -152,7 +153,17 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.removed = false;
 
 			let ani, path, shape;
-			if (typeof x != 'number') {
+
+			if (x !== undefined && x instanceof Group) {
+				let group = x;
+				this.addToGroup(group);
+				x = y;
+				y = w;
+				w = h;
+				h = bodyType;
+				bodyType = arguments[5];
+			}
+			if (x !== undefined && typeof x != 'number') {
 				// ani instanceof p5.Image
 				// shift
 				ani = x;
@@ -163,9 +174,15 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 					y = w;
 					bodyType = h;
 				}
-				w = ani.width;
-				h = ani.height;
-				this.addImage(ani);
+				if (typeof ani == 'string') {
+					this.ani(ani);
+					w = this.animation.width;
+					h = this.animation.height;
+				} else {
+					w = ani.width;
+					h = ani.height;
+					this.addImage(ani);
+				}
 			}
 			if (Array.isArray(w)) {
 				// shift
@@ -261,6 +278,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			props.friction ??= shape != 'circle' ? 0.5 : 0;
 			props.restitution ??= shape != 'circle' ? 0.2 : 1;
 
+			x ??= 0;
+			y ??= 0;
 			this.destX = x;
 			this.destY = y;
 			this.body = world.createBody({
@@ -365,6 +384,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._mirrorX = 1;
 			this._mirrorY = 1;
 			this.fixedRotation = false;
+			this.debug = false;
 
 			this.spriteID = 's' + spriteCount;
 			spriteCount++;
@@ -372,7 +392,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.body.sprite = this;
 
 			this.depth = this.p.allSprites.maxDepth() + 1;
-			this.p.allSprites.add(this);
 		}
 
 		get aabb() {
@@ -728,7 +747,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @method draw
 		 */
 		draw() {
-			if (this.animation) this.animation.draw(0, 0, 0);
+			if (this.animation && !this.debug) this.animation.draw(0, 0, 0);
 			else {
 				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 					this.drawFixture(fxt);
@@ -962,8 +981,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		moveTowards(destX, destY, tracking) {
 			tracking ??= 0.1;
-			this.velocity.x = (destX - this.x) * tracking;
-			this.velocity.y = (destY - this.y) * tracking;
+			this.velocity.x = (destX - this.x) * tracking * world.tileSize;
+			this.velocity.y = (destY - this.y) * tracking * world.tileSize;
 		}
 
 		/**
@@ -1059,6 +1078,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			})();
 		}
 
+		/**
+		 * Same as sprite.move
+		 *
+		 * @method moveTo
+		 */
 		moveTo(destX, destY, speed, cb) {
 			return this.move(destX, destY, speed, cb);
 		}
@@ -1082,12 +1106,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		rotateTowards(angle, tracking) {
-			// tracking ??= 0.1;
-			// let ang = (angle - this.angle) * tracking;
-			// console.log(angle, this.angle, ang);
-			// this.angularVelocity += ang;
+			tracking ??= 0.1;
+			console.log(angle, this.angle, ang);
+			this.angularVelocity = (angle - this.angle) * tracking;
 		}
 
+		/**
+		 * Rotates the sprite to an angle with a specified speed.
+		 *
+		 * @method rotate
+		 * @param {Number} angle
+		 * @param {Number} speed
+		 */
 		rotate(angle, speed) {
 			if (!angle) {
 				throw new Error('angle must be a number greater or less than zero');
@@ -1106,6 +1136,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			})();
 		}
 
+		/**
+		 * Changes the sprite's animation. Use `addAni` to define the
+		 * animation(s) first.
+		 *
+		 * @method ani
+		 * @param {...String} anis the names of one or many animations to be played in sequence
+		 */
 		async ani(...anis) {
 			let count = ++this._aniChanged;
 
@@ -1153,10 +1190,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				atlas = name;
 				name = 'default0';
 			}
-			let { size, pos, line, frames, delay } = atlas;
+			if (Array.isArray(atlas)) {
+				atlas = { pos: atlas };
+			}
+			let { size, pos, line, frames, frameDelay } = atlas;
 			size ??= [this.w / this.scale, this.h / this.scale];
 			pos ??= line || 0;
-			this.addAnimation(name, createAni(this.spriteSheet, size, pos, frames, delay));
+			this.addAnimation(name, createAni(this.spriteSheet, size, pos, frames, frameDelay));
 		}
 
 		addImg(name, atlas) {
@@ -1300,7 +1340,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} [callback] The function to be called if overlap is positive
 		 */
 		collide(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -1312,7 +1352,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		bounce(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -1324,7 +1364,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -1352,7 +1392,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} [callback] The function to be called if an overlap occurs
 		 */
 		overlap(target, callback) {
-			this.overlaps[target] = callback;
+			this.overlaps[target] = callback || true;
 		}
 	}
 
@@ -2091,16 +2131,27 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (world) world.groups.push(this);
 		}
 
+		sprite() {
+			return new Sprite(this, ...arguments);
+		}
+
+		createSprite() {
+			return new Sprite(this, ...arguments);
+		}
+
 		addAni(name, atlas) {
 			// if (typeof name != 'string') {
 			// 	atlas = name;
 			// 	name = 'default' + this.animations.length;
 			// }
-			let { size, pos, line, frames, delay } = atlas;
+			if (Array.isArray(atlas)) {
+				atlas = { pos: atlas };
+			}
+			let { size, pos, line, frames, frameDelay } = atlas;
 			size ??= world.tileSize;
 			pos ??= line || 0;
 			let sheet = this.spriteSheet;
-			this.addAnimation(name, createAni(sheet, size, pos, frames, delay));
+			this.addAnimation(name, createAni(sheet, size, pos, frames, frameDelay));
 		}
 
 		addImg(name, atlas) {
@@ -2151,7 +2202,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} [callback] The function to be called when a collision occurs
 		 */
 		collide(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -2163,7 +2214,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		bounce(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -2175,7 +2226,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
-			this.collides[target] = callback;
+			this.collides[target] = callback || true;
 		}
 
 		/**
@@ -2203,7 +2254,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} [callback] The function to be called if overlap is positive
 		 */
 		overlap(target, callback) {
-			this.overlaps[target] = callback;
+			this.overlaps[target] = callback || true;
 		}
 
 		/**
@@ -2514,13 +2565,23 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.width = this.p.width;
 			this.height = this.p.height;
 			tileSize ??= 0;
-			this.origin = new pl.Vec2(this.p.width * 0.5, this.p.height * 0.5);
+			this.origin = {
+				x: this.p.width * 0.5,
+				y: this.p.height * 0.5
+			};
 			this.tileSize = tileSize || 1;
 			this.groups = [this.p.allSprites];
 			this.on('pre-solve', this._contactListener);
 			world = this;
 		}
 
+		/**
+		 *
+		 * @private
+		 * @param {Sprite} s0
+		 * @param {Sprite} s1
+		 * @returns contact cb if one can be found between the two sprites
+		 */
 		_findContactCB(s0, s1) {
 			let cb = s0.collides[s1];
 			if (cb) return cb;
@@ -2542,6 +2603,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			return false;
 		}
 
+		/**
+		 *
+		 * @private
+		 */
 		_contactListener(contact) {
 			// Get both fixtures
 			const a = contact.m_fixtureA.m_body.sprite;
@@ -2549,38 +2614,42 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			// log(a, b);
 			let cb = this._findContactCB(a, b);
 			if (cb) {
-				cb(a, b);
+				if (typeof cb == 'function') cb(a, b);
 				return;
 			}
 			cb = this._findContactCB(b, a);
-			if (cb) cb(b, a);
+			if (cb) {
+				if (typeof cb == 'function') cb(b, a);
+			}
 		}
 
 		get gravity() {
 			return this.m_gravity;
 		}
+		/**
+		 * Gravity vector
+		 * @property gravity
+		 */
 		set gravity(val) {
 			this.setGravity(val);
-		}
-		set offsetX(val) {
-			this.origin.x = this.p.width * 0.5 - val;
 		}
 		get offsetX() {
 			return -this.origin.x - this.p.width * 0.5;
 		}
-		set offsetY(val) {
-			this.origin.y = this.p.height * 0.5 - val;
+		/**
+		 * @property offsetX
+		 */
+		set offsetX(val) {
+			this.origin.x = this.p.width * 0.5 - val;
 		}
 		get offsetY() {
 			return -this.origin.y - this.p.height * 0.5;
 		}
-
-		createSprite() {
-			return new Sprite(...arguments);
-		}
-
-		createGroup() {
-			return new Group(...arguments);
+		/**
+		 * @property offsetY
+		 */
+		set offsetY(val) {
+			this.origin.y = this.p.height * 0.5 - val;
 		}
 	}
 
@@ -2926,6 +2995,16 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				setTimeout(resolve, millisec);
 			});
 		}
+	};
+
+	// TODO reject if sound not found
+	p5.prototype.play = (sound) => {
+		return new Promise((resolve, reject) => {
+			sound.play();
+			sound.onended(() => {
+				resolve();
+			});
+		});
 	};
 
 	let keyCodes = {

@@ -27,6 +27,8 @@ function drop(x) {
 		sprite = new Sprite(icon, x, 14);
 	} else if (chance < 0.6) {
 		sprite = new Sprite(x, 20, 20);
+		sprite.friction = 0.5;
+		sprite.bounciness = 0.2;
 	} else {
 		sprite = new Sprite(x, 20, 20, 10);
 	}
