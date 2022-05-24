@@ -2630,7 +2630,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			};
 			this.tileSize = tileSize || 1;
 			this.groups = [this.p.allSprites];
-			this.on('post-solve', this._contactListener);
+			this.on('begin-contact', this._contactListener);
 			world = this;
 		}
 
