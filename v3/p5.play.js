@@ -195,8 +195,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				}
 				if (typeof ani == 'string') {
 					this.ani(ani);
-					w = this.animation.width;
-					h = this.animation.height;
+					w = this.animation.images[0].frame.width;
+					h = this.animation.images[0].frame.height;
 				} else {
 					w = ani.width;
 					h = ani.height;
@@ -282,9 +282,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 					);
 				}
 				if (shape == 'polygon') {
-					// if (this._isConvexPoly(vecs)) {
-					s = pl.Polygon(vecs);
-					// } else shape = 'chain';
+					if (this._isConvexPoly(vecs.slice(0, -1))) {
+						s = pl.Polygon(vecs);
+					} else shape = 'chain';
 				}
 				if (shape == 'chain') {
 					s = pl.Chain(vecs, false);
@@ -294,8 +294,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			}
 			props.shape = s;
 			props.density ??= 5;
-			props.friction ??= shape != 'circle' ? 0.5 : 0;
-			props.restitution ??= shape != 'circle' ? 0.2 : 1;
+			props.friction ??= 0.5;
+			props.restitution ??= 0.2;
 
 			x ??= 0;
 			y ??= 0;
@@ -2630,7 +2630,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			};
 			this.tileSize = tileSize || 1;
 			this.groups = [this.p.allSprites];
-			this.on('pre-solve', this._contactListener);
+			this.on('post-solve', this._contactListener);
 			world = this;
 		}
 

@@ -29,6 +29,8 @@ function makeCircle(r, s) {
 	let c = createSprite(x, y, r);
 	c.setSpeed(s, random(0, 360));
 	c.mass = PI * r * r;
+	c.bounciness = 1;
+	c.friction = 0;
 	return c;
 }
 

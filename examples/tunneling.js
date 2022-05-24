@@ -5,6 +5,8 @@ function setup() {
 
 	let circle = createSprite(centerX, centerY, 5);
 	circle.shapeColor = '#fff'; // white
+	circle.bounciness = 1;
+	circle.friction = 0;
 
 	// this test determines whether tunneling is prevented
 	// by the planck.js physics simulation

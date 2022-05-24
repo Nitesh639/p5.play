@@ -9,11 +9,11 @@ function setup() {
 	hourglass = new Sprite(centerX, centerY, [200, 60, 200, 60, 212, -120, 200, -120, 200, 60, 212, -120], 'kinematic');
 	hourglass.angularDamping = 1000;
 
-	for (let i = 0; i < 100; i++) {
+	for (let i = 0; i < 200; i++) {
 		let x = centerX + ((i % 12) - 6) * 6;
 		let y = centerY + (64 + (i / 12) * 6) * (i % 2 ? 1 : -1);
 
-		new Sprite(x, y, 6).bounciness = 0.2;
+		new Sprite(x, y, 6).friction = 0.02;
 	}
 }
 function draw() {

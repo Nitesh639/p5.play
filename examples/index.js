@@ -31,7 +31,6 @@ let examples = {
 		collisions4: 'bouncing',
 		collisions5: 'point and pixel overlap',
 		displace: 'Group Displacement*',
-		overlap: 'Pickup*',
 		culling: 'Culling offscreen sprites'
 	},
 	'User Input': {
@@ -66,6 +65,9 @@ let examples = {
 	},
 	Fixed: {
 		bug0: 'Slow Bounce'
+	},
+	'Known Bugs': {
+		pickup: 'Pickup*'
 	}
 };
 
