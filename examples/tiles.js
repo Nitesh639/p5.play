@@ -6,7 +6,7 @@ function preload() {
 
 function setup() {
 	createCanvas(384, 200);
-	tileSize = 16;
+	tileSize = 32;
 	world = new World(0, 0, tileSize);
 
 	player = new Sprite(1, 1);

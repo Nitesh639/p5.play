@@ -67,16 +67,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		let cb = _findContactCB('overlaps', a, b);
 		if (cb) {
-			if (typeof cb == 'function') {
-				contacts.push([cb, a, b]);
-			}
+			contacts.push([cb, a, b]);
 			return false;
 		}
 		cb = _findContactCB('overlaps', b, a);
 		if (cb) {
-			if (typeof cb == 'function') {
-				contacts.push([cb, b, a]);
-			}
+			contacts.push([cb, b, a]);
 			return false;
 		}
 
@@ -117,7 +113,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	class Sprite {
 		constructor(x, y, w, h, collider) {
 			this.p = pInst;
-			let args = arguments;
+			let args = [...arguments];
 
 			if (!world) world = new World();
 
@@ -166,48 +162,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 */
 			this.removed = false;
 
-			let group;
-
-			if (x !== undefined && x instanceof Group) {
-				group = x;
-				args = [...args].slice(1);
-				this.addToGroup(group);
-				x = y;
-				y = w;
-				w = h;
-				h = collider;
-				collider = args[args.length - 1];
-			}
-			if (x !== undefined && typeof x != 'number') {
-				// ani instanceof p5.Image
-				// shift
-				let ani = x;
-				if (args.length == 2 && typeof args[1] == 'string') {
-					collider = y;
-				} else {
-					x = y;
-					y = w;
-					w = undefined;
-					if (args.length == 3) {
-						collider = h;
-					} else if (args.length > 3) {
-						w = h;
-						h = collider;
-						collider = args[args.length - 1];
-					}
-				}
-				if (ani instanceof p5.Image) {
-					w ??= ani.width;
-					h ??= ani.height;
-					this.addImage(ani);
-				} else {
-					if (typeof ani == 'string') this.ani(ani);
-					else this.animation = ani;
-					w ??= this.animation.images[0].frame.width;
-					h ??= this.animation.images[0].frame.height;
-				}
-			}
-
 			/**
 			 * The kind of shape: 'box', 'circle', 'polygon', or 'chain'
 			 *
@@ -216,6 +170,45 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 * @default box
 			 */
 			this.shape;
+
+			let ani, group;
+
+			if (args[0] !== undefined && args[0] instanceof Group) {
+				group = args[0];
+				args = args.slice(1);
+				this.addToGroup(group);
+				for (let _ani in group.animations) {
+					ani = _ani;
+					break;
+				}
+			}
+			if (args[0] !== undefined && typeof args[0] != 'number') {
+				// ani instanceof p5.Image
+				// shift
+				ani = args[0];
+				args = args.slice(1);
+			}
+
+			if (arguments.length != args.length) {
+				x = args[0];
+				y = args[1];
+				w = args[2];
+				h = args[3];
+				collider = args[4];
+			}
+
+			if (Array.isArray(w) || (!isNaN(w) && typeof h == 'string')) {
+				collider = h;
+				h = undefined;
+			} else if (isNaN(w)) {
+				collider = w;
+				w = undefined;
+			}
+
+			if (group) {
+				collider ??= group.collider;
+				this.shape = group.shape;
+			}
 
 			/**
 			 * Cycles before self removal.
@@ -337,8 +330,34 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				}
 			};
 
-			if (Array.isArray(w)) {
-				collider = h;
+			/**
+			 * Object containing information about the most recent collision/overlapping
+			 * To be typically used in combination with Sprite.overlap or Sprite.collide
+			 * functions.
+			 * The properties are touching.left, touching.right, touching.top,
+			 * touching.bottom and are either true or false depending on the side of the
+			 * collider.
+			 *
+			 * @property touching
+			 * @type {Object}
+			 */
+			this.touching = {};
+			this.touching.left = null;
+			this.touching.right = null;
+			this.touching.top = null;
+			this.touching.bottom = null;
+
+			if (ani) {
+				if (ani instanceof p5.Image) {
+					w ??= ani.width;
+					if (this.shape != 'circle') h ??= ani.height;
+					this.addImage(ani);
+				} else {
+					if (typeof ani == 'string') this.ani(ani);
+					else this.animation = ani;
+					w ??= this.animation.width;
+					if (this.shape != 'circle') h ??= this.animation.height;
+				}
 			}
 
 			if (!group) {
@@ -354,7 +373,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			x ??= 0;
 			y ??= 0;
-			if (collider != 'none') {
+			if (collider != 'none' && collider != 'n') {
 				this.body = world.createBody({
 					position: scaleTo({ x, y }),
 					type: collider
@@ -378,13 +397,17 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._mirrorY = 1;
 			this.debug = false;
 			this._shift = {};
-			this.shape = 'box';
 			this.spriteID = 's' + spriteCount;
 			spriteCount++;
 		}
 
 		addCollider(offsetX, offsetY, w, h) {
 			let path, shape;
+
+			offsetX ??= 0;
+			offsetY ??= 0;
+			w ??= this.w;
+			h ??= this.h;
 
 			if (Array.isArray(w)) {
 				path = w;
@@ -491,7 +514,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @deprecated
 		 * @private
 		 */
-		setDefaultCollider() {}
+		setDefaultCollider() {
+			this.addCollider();
+		}
 
 		/**
 		 * Use sprite.addCollider instead.
@@ -501,6 +526,17 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		setCollider(shape, x, y, w, h) {
 			this.addCollider(x, y, w, h);
+		}
+
+		/**
+		 * Removes the physics body collider from the sprite.
+		 *
+		 * It is more efficient to set the physics body type of the sprite to 'none'
+		 *
+		 * @method removeCollider
+		 */
+		removeCollider() {
+			world.destroyBody(this.body);
 		}
 
 		get aabb() {
@@ -535,10 +571,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		// 	this.body.applyAngularImpulse(val, true);
 		// }
 		get angularVelocity() {
-			return this.body.getAngularVelocity();
+			if (this.body) return this.body.getAngularVelocity();
+			return 0;
 		}
 		set angularVelocity(val) {
-			this.body.setAngularVelocity(val);
+			if (this.body) this.body.setAngularVelocity(val);
 		}
 		get bounciness() {
 			return this.body.m_fixtureList.getRestitution();
@@ -579,6 +616,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set depth(val) {
 			this.layer = val;
 		}
+		get direction() {
+			if (this.vel.x !== 0 || this.vel.y !== 0) {
+				return this.p.atan2(this.vel.y, this.vel.x);
+			}
+			return this.angle;
+		}
 		/**
 		 * The amount of resistance a sprite has to being moved.
 		 *
@@ -586,6 +629,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		set drag(val) {
 			this.body.setLinearDamping(val);
+		}
+		get dynamic() {
+			return this.body.isDynamic();
+		}
+		set dynamic(val) {
+			if (val) this.body.setDynamic();
 		}
 		get fixedRotation() {
 			return this.body.isFixedRotation();
@@ -706,6 +755,26 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set rotationSpeed(val) {
 			this.angularVelocity = val;
 		}
+		get rotationDrag() {
+			return this.angularDrag;
+		}
+		set rotationDrag(val) {
+			this.angularDrag = val;
+		}
+		// get physicsBody() {
+		// 	return this._physicsBody;
+		// }
+		// set physicsBody(val) {
+		// 	if (val == 'none') {
+		// 		this.removeCollider();
+		// 	} else if (val == 'static') {
+		// 		this.static = true;
+		// 	} else if (val == 'kinematic') {
+		// 		this.kinematic = true;
+		// 	} else if (val == 'dynamic') {
+		// 		this.dynamic = true;
+		// 	}
+		// }
 		// get sensor() {
 		// 	return this.body.m_fixtureList.isSensor();
 		// }
@@ -717,6 +786,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		get speed() {
 			return this.p.createVector(this.vel.x, this.vel.y).mag();
 		}
+
+		/**
+		 * @deprecated
+		 */
+		getSpeed() {
+			return this.speed;
+		}
 		/**
 		 * The sprite's speed.
 		 *
@@ -724,6 +800,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		set speed(val) {
 			this.setSpeed(val);
+		}
+
+		get static() {
+			return this.body.isStatic();
+		}
+		set static(val) {
+			if (val) this.body.setStatic();
 		}
 		// set torque(val) {
 		// 	this.body.applyTorque(val, true);
@@ -887,6 +970,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			x = fixRound(x) - (this.w % 2) * 0.5;
 			y = fixRound(y) - (this.h % 2) * 0.5;
 
+			x += world.tileSize * 0.015;
+			y += world.tileSize * 0.015;
+
 			this.p.push();
 
 			this.p.translate(x, y);
@@ -966,10 +1052,15 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {p5.Image} [img] Image
 		 */
 		addImage() {
-			if (typeof arguments[0] === 'string' && arguments[1] instanceof p5.Image)
+			if (typeof arguments[0] === 'string' && arguments[1] instanceof p5.Image) {
 				this.addAnimation(arguments[0], arguments[1]);
-			else if (arguments[0] instanceof p5.Image) this.addAnimation('normal', arguments[0]);
-			else throw new TypeError('only accepts a p5.image or an image label string followed by a p5.image)');
+			} else if (arguments[0] instanceof p5.Image) {
+				this.addAnimation('normal', arguments[0]);
+			} else if (typeof arguments[0] == 'string') {
+				this.addAnimation('normal', loadImage(arguments[0]));
+			} else {
+				throw new TypeError('only accepts a p5.image, file path, or an image label string followed by a p5.image)');
+			}
 		}
 
 		/**
@@ -1019,8 +1110,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			anim.isSpriteAnimation = true;
 
-			this.w = anim.getWidth();
-			this.h = anim.getHeight();
+			this.w ??= anim.width;
+			this.h ??= anim.height;
 
 			return anim;
 		}
@@ -1087,7 +1178,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Number} [angle] Direction in degrees
 		 */
 		setSpeed(speed, angle) {
-			angle ??= this.getDirection();
+			angle ??= this.direction;
 
 			this.vel.x = this.p.cos(angle) * speed;
 			this.vel.y = this.p.sin(angle) * speed;
@@ -1104,18 +1195,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Number} [angle] Direction in degrees
 		 */
 		addSpeed(speed, angle) {
-			angle ??= this.getDirection();
+			angle ??= this.direction;
 
 			this.vel.x += this.p.cos(angle) * speed;
 			this.vel.y += this.p.sin(angle) * speed;
 		}
 
 		getDirection() {
-			if (this.vel.x !== 0 || this.vel.y !== 0) {
-				return this.p.atan2(this.vel.y, this.vel.x);
-			} else {
-				return this.angle;
-			}
+			return this.direction;
 		}
 
 		/**
@@ -1127,6 +1214,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Number} tracking 1 represents 1:1 tracking, the mouse moves to the destination immediately, 0 represents no tracking
 		 */
 		moveTowards(destX, destY, tracking) {
+			if (!destX && !destY) return;
 			tracking ??= 0.1;
 			this.vel.x = (destX - this.x) * tracking * world.tileSize;
 			this.vel.y = (destY - this.y) * tracking * world.tileSize;
@@ -1156,9 +1244,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			// if destY is actually the direction (up, down, left, or right)
 			if (typeof destX == 'string') {
 				// shift input parameters over by one
+				cb = arguments[2];
+				speed = arguments[1];
 				direction = arguments[0];
-				cb = arguments[3];
-				speed = arguments[2];
 				destX = this.dest.x;
 				destY = this.dest.y;
 				if (direction == 'up') destY--;
@@ -1177,6 +1265,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				this.dest.y = destY;
 			}
 
+			if (world.tileSize > 1) speed ??= 0.1;
 			speed ??= 1;
 			if (speed <= 0) {
 				console.warn('sprite.move: speed should be a positive number');
@@ -1186,7 +1275,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			let dist = Math.max(Math.abs(this.x - destX), Math.abs(this.y - destY));
 
-			let perc = Math.max(1, speed / dist);
+			let perc = speed / dist;
 
 			this.vel.x = (destX - this.x) * perc * world.tileSize;
 			this.vel.y = (destY - this.y) * perc * world.tileSize;
@@ -1196,11 +1285,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			let frames = Math.floor(dist / speed) - 5;
 
 			// margin of error
-			let margin = speed * 0.01;
+			let margin = speed - 0.001;
 
 			return (async () => {
-				let distX;
-				let distY;
+				let distX = margin + margin;
+				let distY = margin + margin;
 				do {
 					await p5.prototype.delay();
 
@@ -1365,7 +1454,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @method remove
 		 */
 		remove() {
-			world.destroyBody(this.body);
+			if (this.body) world.destroyBody(this.body);
 			this.removed = true;
 
 			//when removed from the "scene" also remove all the references in all the groups
@@ -1503,7 +1592,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		bounce(target, callback) {
-			this.collides[target] = callback || true;
+			this.collide(target, callback);
 		}
 
 		/**
@@ -1515,7 +1604,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
-			this.collides[target] = callback || true;
+			this.collide(target, callback);
 		}
 
 		/**
@@ -1544,6 +1633,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 */
 		overlap(target, callback) {
 			this.overlaps[target] = callback || true;
+			return world.touching[this + target];
 		}
 
 		/**
@@ -1876,16 +1966,16 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				} else if (this.looping) {
 					//advance frame
 					//if next frame is too high
-					if (this.frame >= this.images.length - 1) this.frame = 0;
+					if (this.frame >= this.lastFrame) this.frame = 0;
 					else this.frame++;
 				} else {
 					//if next frame is too high
-					if (this.frame < this.images.length - 1) this.frame++;
+					if (this.frame < this.lastFrame) this.frame++;
 				}
 			}
 			if (
 				this.onComplete &&
-				((this.targetFrame == -1 && this.frame == this.images.length - 1) || this.frame == this.targetFrame)
+				((this.targetFrame == -1 && this.frame == this.lastFrame) || this.frame == this.targetFrame)
 			) {
 				if (this.looping) this.targetFrame = -1;
 				this.onComplete(); //fire when on last frame
@@ -2009,6 +2099,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @return {Number} Last frame number (starts from 0)
 		 */
 		getLastFrame() {
+			return this.lastFrame;
+		}
+
+		get lastFrame() {
 			return this.images.length - 1;
 		}
 
@@ -2037,45 +2131,53 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * Returns the current frame width in pixels.
 		 * If there is no image loaded, returns 1.
 		 *
+		 * @deprecated
 		 * @method getWidth
 		 * @return {Number} Frame width
 		 */
 		getWidth() {
+			return this.width;
+		}
+
+		get w() {
+			return this.width;
+		}
+
+		get width() {
 			if (this.images[this.frame] instanceof p5.Image) {
 				return this.images[this.frame].width;
 			} else if (this.images[this.frame]) {
 				// Special case: Animation-from-spritesheet treats its images array differently.
 				return this.images[this.frame].frame.width;
-			} else {
-				return 1;
 			}
+			return 1;
 		}
-
-		// get width() {
-		// 	return this.getWidth();
-		// }
 
 		/**
 		 * Returns the current frame height in pixels.
 		 * If there is no image loaded, returns 1.
 		 *
+		 * @deprecated
 		 * @method getHeight
 		 * @return {Number} Frame height
 		 */
 		getHeight() {
+			return this.height;
+		}
+
+		get h() {
+			return this.height;
+		}
+
+		get height() {
 			if (this.images[this.frame] instanceof p5.Image) {
 				return this.images[this.frame].height;
 			} else if (this.images[this.frame]) {
 				// Special case: Animation-from-spritesheet treats its images array differently.
 				return this.images[this.frame].frame.height;
-			} else {
-				return 1;
 			}
+			return 1;
 		}
-
-		// get height() {
-		// 	return this.getHeight();
-		// }
 	}
 
 	/**
@@ -2289,13 +2391,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 */
 			this.overlaps = {};
 
-			/**
-			 * The default layer for sprites in the group.
-			 *
-			 * @property layer
-			 */
-			this.layer;
-
 			// mainly for internal use
 			// shouldCull as a property of allSprites only refers to the default allSprites cull
 			// in the post draw function, if the user calls cull on allSprites it should work
@@ -2306,6 +2401,33 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.groupID = 'g' + groupCount++;
 
 			if (world) world.groups.push(this);
+		}
+
+		get debug() {
+			return this._debug;
+		}
+
+		set debug(val) {
+			for (let s of this) {
+				s.debug = val;
+			}
+			this._debug = val;
+		}
+
+		/**
+		 * The default layer for sprites in the group.
+		 *
+		 * @property layer
+		 */
+		get layer() {
+			return this._layer;
+		}
+
+		set layer(val) {
+			for (let s of this) {
+				s.layer = val;
+			}
+			this._layer = val;
 		}
 
 		sprite() {
@@ -2398,7 +2520,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		bounce(target, callback) {
-			this.collides[target] = callback || true;
+			this.collide(target, callback);
 		}
 
 		/**
@@ -2410,7 +2532,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
-			this.collides[target] = callback || true;
+			this.collide(target, callback);
 		}
 
 		/**
@@ -2610,9 +2732,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @return {Number} The depth of the sprite drawn on the top
 		 */
 		maxDepth() {
-			if (this.length === 0) {
-				return 0;
-			}
+			if (this.length == 0) return 0;
+			if (this.length == 1 && this[0].depth === undefined) return 0;
 
 			return this.reduce(function (maxDepth, sprite) {
 				return Math.max(maxDepth, sprite.depth);
@@ -2707,9 +2828,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			anim.isSpriteAnimation = true;
 
-			this.w = anim.getWidth();
-			this.h = anim.getHeight();
-
 			return anim;
 		}
 
@@ -2718,10 +2836,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.p.imageMode(p5.prototype.CENTER);
 			this.p.rectMode(p5.prototype.CENTER);
 			this.p.ellipseMode(p5.prototype.CENTER);
-			for (let i = 0; i < this.length; i++) {
-				let sprite = this[i];
+			let g = [...this];
+			g.sort((a, b) => a.layer - b.layer);
+			for (let i = 0; i < g.length; i++) {
+				let sprite = g[i];
 				if (sprite.life-- < 0) {
 					sprite.remove();
+					g.splice(i, 1);
 					i--;
 					continue;
 				}
@@ -2742,6 +2863,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.width = this.p.width;
 			this.height = this.p.height;
 			this.tileSize = tileSize || 1;
+			this.touching = {};
 			this._offset = { x: 0, y: 0 };
 			let _this = this;
 			this.offset = {
@@ -2795,13 +2917,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			// log(a, b);
 			let cb = _findContactCB('collides', a, b);
 			if (cb) {
-				if (typeof cb == 'function') {
-					contacts.push([cb, a, b]);
-				}
+				contacts.push([cb, a, b]);
 				return;
 			}
 			cb = _findContactCB('collides', b, a);
-			if (typeof cb == 'function') {
+			if (cb) {
 				contacts.push([cb, b, a]);
 			}
 		}
@@ -2863,8 +2983,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		// 2nd and 3rd arguments are velocity and position iterations
 		world.step(timeStep || 1 / 60, velocityIterations || 8, positionIterations || 3);
 
+		world.touching = {};
+
 		for (let c of contacts) {
-			c[0](c[1], c[2]);
+			world.touching[c[1] + c[2]] = true;
+			if (typeof c[0] == 'function') {
+				c[0](c[1], c[2]);
+			}
 		}
 		contacts = [];
 
@@ -3304,10 +3429,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	 * @returns {number} keyCode
 	 */
 	function getKeyCode(keyName) {
+		if (typeof keyName != 'string') return keyName;
 		let code = keyCodes[keyName];
 		if (code) return code;
 		return keyName.toUpperCase().charCodeAt(0);
 	}
+
+	let userDisabledP5Errors = p5.disableFriendlyErrors;
+	p5.disableFriendlyErrors = true;
 
 	// keyIsDown is a p5.js function
 	let _keyIsDown = this.keyIsDown;
@@ -3330,6 +3459,23 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		return pInst.keyIsDown(keyName);
 	};
 
+	const _createCanvas = this.createCanvas;
+
+	this.createCanvas = function () {
+		_createCanvas.call(pInst, ...arguments);
+		if (world) world.resize();
+		if (!userDisabledP5Errors) p5.disableFriendlyErrors = false;
+	};
+
+	const _resizeCanvas = this.resizeCanvas;
+
+	this.resizeCanvas = (w, h, noRedraw) => {
+		_resizeCanvas.call(this, ...arguments);
+		if (world) world.resize();
+		this.centerX = w * 0.5;
+		this.centerY = h * 0.5;
+	};
+
 	this.Sprite = Sprite;
 	this.SpriteAnimation = SpriteAnimation;
 	this.SpriteSheet = SpriteSheet;
@@ -3339,14 +3485,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	this.allSprites = new Group();
 	this.allSprites._isAllSpritesGroup = true;
 	this.allSprites.shouldCull = true;
-
-	// const _resizeCanvas = p5.prototype.resizeCanvas;
-
-	// p5.prototype.resizeCanvas = (w, h, noRedraw) => {
-	// 	_resizeCanvas.call(this, ...arguments);
-	// 	this.centerX = w * 0.5;
-	// 	this.centerY = h * 0.5;
-	// };
 });
 
 p5.prototype.registerMethod('post', function p5playPostDraw() {

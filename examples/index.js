@@ -30,7 +30,6 @@ let examples = {
 		collisions3: 'custom colliders',
 		collisions4: 'bouncing',
 		collisions5: 'point and pixel overlap',
-		displace: 'Group Displacement*',
 		culling: 'Culling offscreen sprites'
 	},
 	'User Input': {
@@ -42,32 +41,11 @@ let examples = {
 		mouseCamera: 'Mouse events on sprites with camera',
 		extends: 'Extending the Sprite class'
 	},
-	Physics: {
-		ballPit: 'Ball Pit*',
-		drop: 'Drop*',
-		hourglass: 'Hourglass*',
-		star: 'Star*',
-		tumbler: 'Tumbler*',
-		tunneling: 'Tunneling*'
-	},
-	Shapes: {
-		hexagon: 'Hexagon*',
-		polygons: 'Polygons*'
-	},
-	Tiles: {
-		tiles: 'Tiles*'
-	},
 	Games: {
 		pong: 'Pong',
 		asteroids: 'Asteroids',
 		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird'
-	},
-	Fixed: {
-		bug0: 'Slow Bounce'
-	},
-	'Known Bugs': {
-		pickup: 'Pickup*'
 	}
 };
 
