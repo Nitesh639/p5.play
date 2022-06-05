@@ -1083,21 +1083,22 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {SpriteAnimation} animation The preloaded animation
 		 */
 		addAnimation(label) {
+			let args = [...arguments];
 			let anim;
 
 			if (typeof label !== 'string') {
 				this.p.print('sprite.addAnimation error: the first argument must be a label (String)');
 				return -1;
-			} else if (arguments.length < 2) {
+			} else if (args.length < 2) {
 				this.p.print('sprite.addAnimation error: you must specify a label and n frame images');
 				return -1;
-			} else if (arguments[1] instanceof SpriteAnimation) {
-				let sourceAnimation = arguments[1];
+			} else if (args[1] instanceof SpriteAnimation) {
+				let sourceAnimation = args[1];
 				anim = sourceAnimation.clone();
 			} else {
 				let animFrames = [];
-				for (var i = 1; i < arguments.length; i++) {
-					animFrames.push(arguments[i]);
+				for (var i = 1; i < args.length; i++) {
+					animFrames.push(args[i]);
 				}
 				anim = new SpriteAnimation(...animFrames);
 			}
@@ -1717,8 +1718,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.cycles = 0;
 			this.targetFrame = -1;
 
-			this.offX = 0;
-			this.offY = 0;
+			this.offsetX = 0;
+			this.offsetY = 0;
 
 			/**
 			 * Delay between frames in number of draw cycles.
@@ -1868,6 +1869,29 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
+		 * Use offsetX
+		 *
+		 * @deprecated
+		 */
+		get offX() {
+			return this.offsetX;
+		}
+		set offX(val) {
+			this.offsetX = val;
+		}
+		/**
+		 * Use offsetY
+		 *
+		 * @deprecated
+		 */
+		get offY() {
+			return this.offsetY;
+		}
+		set offY(val) {
+			this.offsetY = val;
+		}
+
+		/**
 		 * Objects are passed by reference so to have different sprites
 		 * using the same animation you need to clone it.
 		 *
@@ -1883,8 +1907,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			}
 			myClone.images = this.images.slice();
 
-			myClone.offX = this.offX;
-			myClone.offY = this.offY;
+			myClone.offsetX = this.offsetX;
+			myClone.offsetY = this.offsetY;
 			myClone.frameDelay = this.frameDelay;
 			myClone.playing = this.playing;
 			myClone.looping = this.looping;
@@ -1921,8 +1945,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 					this.p.image(
 						this.spriteSheet.image,
-						this.offX,
-						this.offY,
+						this.offsetX,
+						this.offsetY,
 						frame_info.width,
 						frame_info.height,
 						frame_info.x,
@@ -1931,7 +1955,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 						frame_info.height
 					);
 				} else {
-					this.p.image(this.images[this.frame], this.offX, this.offY);
+					this.p.image(this.images[this.frame], this.offsetX, this.offsetY);
 				}
 			} else {
 				this.p.print('Warning undefined frame ' + this.frame);
@@ -2398,6 +2422,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			// by default for allSprites it is set to true, for all other groups it is undefined
 			this.shouldCull;
 
+			this.shape;
+
 			this.groupID = 'g' + groupCount++;
 
 			if (world) world.groups.push(this);
@@ -2430,12 +2456,49 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._layer = val;
 		}
 
+		group() {
+			return this.subGroup();
+		}
+
+		subGroup() {
+			let g = new Group();
+			let traits = Object.assign({}, this);
+			let deletes = ['groupID', 'p', 'length', 'collides', 'overlaps'];
+			for (let d of deletes) {
+				delete traits[d];
+			}
+			for (let prop in traits) {
+				if (!isNaN(prop)) continue;
+				if (typeof traits[prop] == 'object') {
+					g[prop] = Object.assign({}, traits[prop]);
+				} else {
+					g[prop] = traits[prop];
+				}
+			}
+			return g;
+		}
+
 		sprite() {
-			return new Sprite(this, ...arguments);
+			let s = new Sprite(this, ...arguments);
+			let traits = Object.assign({}, this);
+
+			let deletes = ['groupID', 'p', 'length', 'collides', 'overlaps', 'animation', 'animations'];
+			for (let d of deletes) {
+				delete traits[d];
+			}
+			for (let prop in traits) {
+				if (!isNaN(prop)) continue;
+				if (typeof traits[prop] == 'object') {
+					s[prop] = Object.assign({}, traits[prop]);
+				} else {
+					s[prop] = traits[prop];
+				}
+			}
+			return s;
 		}
 
 		createSprite() {
-			return new Sprite(this, ...arguments);
+			return this.sprite();
 		}
 
 		addAni(name, atlas) {
@@ -2636,7 +2699,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {Number} bottom|cb The distance that sprites can move below the p5.js canvas before they are removed.
 		 * @param {Number} [left] The distance that sprites can move beyond the left side of the p5.js canvas before they are removed.
 		 * @param {Number} [right] The distance that sprites can move beyond the right side of the p5.js canvas before they are removed.
-		 * @param {Function} [cb] Given the sprite that passed the cull boundary, if no callback is given the sprite is removed by default
+		 * @param {Function} [cb(sprite)] The callback is given the sprite that
+		 * passed the cull boundary, if no callback is given the sprite is
+		 * removed by default
 		 */
 		cull(top, bottom, left, right, cb) {
 			if (this.shouldCull === false && !this._isAllSpritesGroup) return;
@@ -2801,21 +2866,22 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @param {SpriteAnimation} animation The preloaded animation
 		 */
 		addAnimation(label) {
+			let args = [...arguments];
 			let anim;
 
 			if (typeof label !== 'string') {
 				this.p.print('group.addAnimation error: the first argument must be a label (String)');
 				return -1;
-			} else if (arguments.length < 2) {
+			} else if (args.length < 2) {
 				this.p.print('group.addAnimation error: you must specify a label and n frame images');
 				return -1;
-			} else if (arguments[1] instanceof SpriteAnimation) {
-				let sourceAnimation = arguments[1];
+			} else if (args[1] instanceof SpriteAnimation) {
+				let sourceAnimation = args[1];
 				anim = sourceAnimation.clone();
 			} else {
 				let animFrames = [];
-				for (var i = 1; i < arguments.length; i++) {
-					animFrames.push(arguments[i]);
+				for (var i = 1; i < args.length; i++) {
+					animFrames.push(args[i]);
 				}
 				anim = new SpriteAnimation(...animFrames);
 			}
@@ -2849,7 +2915,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				if (sprite.visible) sprite.display();
 			}
 			this.p.pop();
-			this.p.resetMatrix();
 		}
 	}
 
@@ -3275,6 +3340,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		return new Sprite(...arguments);
 	};
 
+	p5.prototype.createGroup = function () {
+		return new Group(...arguments);
+	};
+
 	/**
 	 * Loads a Sprite Sheet.
 	 * To be typically used in the preload() function of the sketch.
@@ -3451,11 +3520,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	};
 
 	/**
-	 * Use keyIsDown
+	 * Alternate for keyIsDown
+	 */
+	this.isKeyDown = function (keyName) {
+		return pInst.keyIsDown(keyName);
+	};
+
+	/**
+	 * Use keyIsDown instead
 	 *
 	 * @deprecated
 	 */
-	this.isKeyDown = function (keyName) {
+	this.keyDown = function (keyName) {
 		return pInst.keyIsDown(keyName);
 	};
 

@@ -18,7 +18,6 @@ let examples = {
 		changeAni: 'change animation',
 		spritesheets: 'Sprite Sheets',
 		movements: 'movements',
-		removal: 'access and deletion',
 		life: 'lifespan and visibility',
 		layer: 'layer and drawing order',
 		groups: 'groups',
@@ -34,12 +33,12 @@ let examples = {
 		culling: 'Culling offscreen sprites'
 	},
 	'User Input': {
-		mouseEvents: 'Mouse events on sprites',
+		mouseEvents: 'Mouse events on sprites [TODO]',
 		keyPresses: 'Keyboard and mouse input'
 	},
 	Advanced: {
-		camera: 'Using the virtual camera',
-		mouseCamera: 'Mouse events on sprites with camera',
+		camera: 'Using the virtual camera [TODO]',
+		mouseCamera: 'Mouse events with camera [TODO]',
 		extends: 'Extending the Sprite class'
 	},
 	Physics: {

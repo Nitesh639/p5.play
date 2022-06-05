@@ -7,18 +7,22 @@ let showGreenRect = 0;
 function preload() {
 	walls = new Group();
 	walls.addAnimation('box', 'assets/box0001.png', 'assets/box0003.png');
+	walls.animations.box.frameDelay = 16;
 	walls.addAnimation('small_platform', 'assets/small_platform0001.png', 'assets/small_platform0003.png');
+	walls.animations.small_platform.frameDelay = 16;
 	walls.collider = 'static';
 
-	pinkDots = new Group();
-	pinkDots.shape = 'circle';
-	pinkDots.addAnimation('default', 'assets/small_circle0001.png', 'assets/small_circle0003.png');
-	pinkDots.animations.default.frameDelay = 16;
+	dots = new Group();
+	dots.shape = 'circle';
+	dots.bounciness = 1;
 
-	greenDots = new Group();
-	greenDots.shape = 'circle';
+	pinkDots = dots.subGroup();
+	pinkDots.addAnimation('default', 'assets/small_circle0001.png', 'assets/small_circle0003.png');
+	pinkDots.animations.default.frameDelay = 30;
+
+	greenDots = dots.subGroup();
 	greenDots.addAnimation('default', 'assets/small_circle0004.png', 'assets/small_circle0006.png');
-	greenDots.animations.default.frameDelay = 16;
+	greenDots.animations.default.frameDelay = 30;
 }
 
 function setup() {
@@ -31,6 +35,10 @@ function setup() {
 	walls.sprite('box', 200, height / 2);
 	walls.sprite('box', width - 200, height / 2);
 
+	makeDots();
+}
+
+function makeDots() {
 	// half width
 	let hw = width / 2;
 
@@ -62,8 +70,9 @@ function draw() {
 	// cull pink dots when they are -100 pixels beyond the edge of the screen
 	// (aka 100 pixels before the edge)
 	// the callback function sets the showPinkRect value to 10 frames
-	pinkDots.cull(-100, () => {
+	pinkDots.cull(-100, (dot) => {
 		showPinkRect = 10;
+		dot.remove();
 	});
 
 	if (showGreenRect > 0) {
@@ -74,8 +83,9 @@ function draw() {
 
 	// cull green dots when they are 0 pixels beyond the edge of the screen
 	// the callback function sets the showPinkRect value to 10 frames
-	greenDots.cull(0, () => {
+	greenDots.cull(0, (dot) => {
 		showGreenRect = 10;
+		dot.remove();
 	});
 
 	// For most games you should set the cull value higher so the entire
@@ -96,8 +106,6 @@ function draw() {
 	if (!pinkDots.length && !greenDots.length) {
 		makeDots();
 	}
-
-	allSprites.debug = mouseIsPressed;
 }
 
 function mousePressed() {

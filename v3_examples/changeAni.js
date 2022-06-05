@@ -12,11 +12,10 @@ function preload() {
 	// label, first frame, last frame
 	// the addAnimation method returns the added animation
 	// that can be store in a temporary variable to change parameters
-	let myAnimation = ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
+	ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
 	// offX and offY is the distance of animation from the center of the sprite
-	// in this case since the animations have different heights i want to adjust
-	// the vertical offset to make the transition between floating and moving look better
-	myAnimation.offY = 18;
+	// in this case since the animations have different heights
+	ghost.animation.offY = 18;
 
 	ghost.addAnimation('moving', 'assets/ghost_walk0001.png', 'assets/ghost_walk0004.png');
 
@@ -33,17 +32,15 @@ function draw() {
 	// if mouse is to the left
 	if (mouseX < ghost.x - 10) {
 		ghost.changeAnimation('moving');
-		// flip horizontally
-		ghost.mirrorX = true;
-		// negative x velocity: move left
+		ghost.mirrorX = true; // flip horizontally
 		ghost.velocity.x = -2;
 	} else if (mouseX > ghost.x + 10) {
+		// if mouse is to the right
 		ghost.changeAnimation('moving');
-		// unflip
-		ghost.mirrorX = false;
+		ghost.mirrorX = false; // unflip
 		ghost.velocity.x = 2;
 	} else {
-		// if close to the mouse, don't move
+		// else when close to the mouse, don't move
 		ghost.changeAnimation('floating');
 		ghost.velocity.x = 0;
 	}
