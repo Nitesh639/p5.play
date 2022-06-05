@@ -3,14 +3,14 @@
 let circle, explode, sleep, glitch;
 
 function preload() {
-	sleep = loadAnimation('assets/asterisk_stretching0001.png', 'assets/asterisk_stretching0008.png');
+	sleep = loadAnimation('assets/asterisk_stretching0001.png', 8);
 
-	circle = loadAnimation('assets/asterisk_circle0000.png', 'assets/asterisk_circle0008.png');
+	circle = loadAnimation('assets/asterisk_circle0000.png', 8);
 
 	// by default animations loop but it can be changed
 	circle.looping = false;
 
-	explode = loadAnimation('assets/asterisk_explode0001.png', 'assets/asterisk_explode0011.png');
+	explode = loadAnimation('assets/asterisk_explode0001.png', 11);
 
 	glitch = loadAnimation(
 		'assets/asterisk.png',
@@ -30,7 +30,7 @@ function setup() {
 }
 
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
 	//playing an pausing an animation
 	if (mouseIsPressed) {
@@ -40,7 +40,7 @@ function draw() {
 	}
 
 	//reading and changing the current frame
-	if (explode.getFrame() == explode.getLastFrame()) {
+	if (explode.frame == explode.lastFrame) {
 		explode.changeFrame(7);
 	}
 
@@ -49,7 +49,7 @@ function draw() {
 	if (mouseIsPressed) {
 		circle.goToFrame(0);
 	} else {
-		circle.goToFrame(circle.getLastFrame());
+		circle.goToFrame(circle.lastFrame);
 	}
 
 	animation(sleep, 100, 150);

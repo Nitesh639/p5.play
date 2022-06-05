@@ -26,7 +26,7 @@ function preload() {
 	// create an animation from a sequence of numbered images
 	// pass the first and the last file name and the function
 	// will find the ones in between (if they exist)
-	ghostAni = loadAnimation('assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
+	ghostAni = loadAnimation('assets/ghost_standing0001.png', 7);
 }
 
 function setup() {

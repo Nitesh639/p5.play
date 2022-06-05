@@ -110,9 +110,11 @@ function draw() {
 
 function mousePressed() {
 	for (let pinkDot of pinkDots) {
-		pinkDot.setSpeed(2, random(0, 360));
+		pinkDot.direction = random(0, 360);
+		pinkDot.speed = 2;
 	}
 	for (let greenDot of greenDots) {
-		greenDot.setSpeed(4, random(0, 360));
+		greenDot.direction = random(0, 360);
+		greenDot.speed = 4;
 	}
 }

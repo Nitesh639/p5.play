@@ -12,14 +12,14 @@ function preload() {
 	// label, first frame, last frame
 	// the addAnimation method returns the added animation
 	// that can be store in a temporary variable to change parameters
-	ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
+	ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 7);
 	// offX and offY is the distance of animation from the center of the sprite
 	// in this case since the animations have different heights
 	ghost.animation.offY = 18;
 
-	ghost.addAnimation('moving', 'assets/ghost_walk0001.png', 'assets/ghost_walk0004.png');
+	ghost.addAnimation('moving', 'assets/ghost_walk0001.png', 4);
 
-	ghost.addAnimation('spinning', 'assets/ghost_spin0001.png', 'assets/ghost_spin0003.png');
+	ghost.addAnimation('spinning', 'assets/ghost_spin0001.png', 3);
 }
 
 function setup() {
@@ -31,24 +31,24 @@ function draw() {
 
 	// if mouse is to the left
 	if (mouseX < ghost.x - 10) {
-		ghost.changeAnimation('moving');
+		ghost.ani('moving');
 		ghost.mirrorX = true; // flip horizontally
 		ghost.velocity.x = -2;
 	} else if (mouseX > ghost.x + 10) {
 		// if mouse is to the right
-		ghost.changeAnimation('moving');
+		ghost.ani('moving');
 		ghost.mirrorX = false; // unflip
 		ghost.velocity.x = 2;
 	} else {
 		// else when close to the mouse, don't move
-		ghost.changeAnimation('floating');
+		ghost.ani('floating');
 		ghost.velocity.x = 0;
 	}
 
 	if (mouseIsPressed) {
 		// the rotation is not part of the spinning animation
 		ghost.rotation -= 10;
-		ghost.changeAnimation('spinning');
+		ghost.ani('spinning');
 	} else {
 		ghost.rotation = 0;
 	}

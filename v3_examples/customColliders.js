@@ -19,14 +19,14 @@ function preload() {
 	shapeShifter.animation.frameDelay = 8; // slow down
 
 	sun = createSprite(400, 200, 110, 'static');
-	sun.addAnimation('normal', 'assets/sun1.png', 'assets/sun3.png');
+	sun.addAnimation('assets/sun1.png', 3);
 
 	bubbly = createSprite(650, 180, 75, 75, 'static');
-	bubbly.addAnimation('normal', 'assets/bubbly0001.png', 'assets/bubbly0004.png');
+	bubbly.addAnimation('assets/bubbly0001.png', 4);
 	bubbly.animation.offsetY = -26;
 
 	circle = createSprite(400, 350, 110);
-	circle.addAnimation('normal', 'assets/asterisk_circle0006.png', 'assets/asterisk_circle0008.png');
+	circle.addAnimation('assets/asterisk_circle0006.png', 8);
 	circle.angularDrag = 2;
 }
 function setup() {

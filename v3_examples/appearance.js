@@ -12,7 +12,7 @@ function preload() {
 	// all images and animations should be preloaded in the
 	// p5.js preload() function to avoid visual delays
 	asteriskImg = loadImage('assets/asterisk.png');
-	ghostAni = loadAnimation('assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
+	ghostAni = loadAnimation('assets/ghost_standing0001.png', 7);
 
 	// create a sprite with a placeholder rectangle as visual component
 	box = createSprite(100, 150, 50, 100);
@@ -34,7 +34,7 @@ function preload() {
 	// create a sprite and associate a non existing animation to it
 	// the first parameter must be a label
 	cloud = createSprite(700, 150, 50, 100);
-	cloud.addAnimation('breathing', 'assets/cloud_breathing0001.png', 'assets/cloud_breathing0005.png');
+	cloud.addAnimation('breathing', 'assets/cloud_breathing0001.png', 5);
 }
 
 function setup() {
@@ -42,7 +42,7 @@ function setup() {
 }
 
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
 	// all the methods and properties of the current animation will be
 	// accessible from the .animation property of the sprite
@@ -55,7 +55,7 @@ function draw() {
 	}
 
 	// change the frame in relation to the mouse x position
-	let frame = round(map(mouseX, 0, width, 0, cloud.animation.getLastFrame(), true));
+	let frame = round(map(mouseX, 0, width, 0, cloud.animation.lastFrame, true));
 	// note: frames must be integer numbers so I have to round the result of map
 
 	cloud.animation.changeFrame(frame);
