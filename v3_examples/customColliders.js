@@ -10,7 +10,6 @@ function preload() {
 	shapeShifter = createSprite(150, 200, 'static');
 	// an animation with frames of different sizes
 	shapeShifter.addAnimation(
-		'default',
 		'assets/asterisk_normal0001.png',
 		'assets/small_triangle.png',
 		'assets/asterisk_circle0006.png',

@@ -1,3 +1,8 @@
+// Culling
+
+// Culling prevents unnecessary collision calculations from being done
+// on sprites outside the boundaries of your game.
+
 let instructions = 'Click to make the dots move in a random direction';
 
 let pinkDots, greenDots, walls;
@@ -6,9 +11,9 @@ let showGreenRect = 0;
 
 function preload() {
 	walls = new Group();
-	walls.addAnimation('box', 'assets/box0001.png', 'assets/box0003.png');
+	walls.addAnimation('box', 'assets/box0001.png', 3);
 	walls.animations.box.frameDelay = 16;
-	walls.addAnimation('small_platform', 'assets/small_platform0001.png', 'assets/small_platform0003.png');
+	walls.addAnimation('small_platform', 'assets/small_platform0001.png', 3);
 	walls.animations.small_platform.frameDelay = 16;
 	walls.collider = 'static';
 
@@ -17,12 +22,12 @@ function preload() {
 	dots.bounciness = 1;
 
 	pinkDots = dots.subGroup();
-	pinkDots.addAnimation('default', 'assets/small_circle0001.png', 'assets/small_circle0003.png');
-	pinkDots.animations.default.frameDelay = 30;
+	pinkDots.addAnimation('assets/small_circle0001.png', 3);
+	pinkDots.animation.frameDelay = 30;
 
 	greenDots = dots.subGroup();
-	greenDots.addAnimation('default', 'assets/small_circle0004.png', 'assets/small_circle0006.png');
-	greenDots.animations.default.frameDelay = 30;
+	greenDots.addAnimation('assets/small_circle0004.png', 6);
+	greenDots.animation.frameDelay = 30;
 }
 
 function setup() {
@@ -90,8 +95,6 @@ function draw() {
 
 	// For most games you should set the cull value higher so the entire
 	// sprite exits the screen visually before it is removed.
-	// Culling prevents unnecessary collision calculations from being done
-	// on sprites outside the boundaries of your game.
 
 	// The default cull value for all sprites is 10,000 pixels
 	// from the edge of the screen. This runs at the end of every draw.
