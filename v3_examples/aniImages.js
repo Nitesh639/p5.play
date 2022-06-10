@@ -1,11 +1,10 @@
 // Create animations from multiple images
 
-// SpriteAnimations like p5 images should be stored in variables
-// in order to be displayed during the draw cycle
+// SpriteAnimations should be stored in file level variables
+// in order to be displayed during the draw cycle.
 let ghostAni, shapeShifterAni;
 
-// images and animations should be loaded in the
-// preload p5.js function
+// Images and animations should be loaded in the preload p5.js function.
 function preload() {
 	// create an animation from a list of images
 	// each image will be uses as one frame in the animation
@@ -19,13 +18,12 @@ function preload() {
 		'assets/monster.png'
 	);
 
-	// change the animation frame after 10 draw loops
-	// the default is 4
+	// When the animation is played a frame delay of 10 will change
+	// the animation frame after 10 draw loops. The default is 4.
 	shapeShifterAni.frameDelay = 10;
 
-	// create an animation from a sequence of numbered images
-	// pass the first and the last file name and the function
-	// will find the ones in between (if they exist)
+	// Create an animation from a sequence of numbered images using the
+	// path to the first image and the index of the last image.
 	ghostAni = loadAnimation('assets/ghost_standing0001.png', 7);
 }
 
@@ -36,10 +34,9 @@ function setup() {
 function draw() {
 	background(255);
 
-	// the animation function is similar to the p5.js image function
-	// specify the SpriteAnimation instance and its x, y position
-	// calling the animation function changes the animation's frame
-	// according to its frameDelay rate
+	// The animation function is similar to the p5.js image function.
+	// Specify the SpriteAnimation instance and the x, y position
+	// you want to display the animation at.
 	animation(ghostAni, 300, 150);
 	animation(shapeShifterAni, 500, 150);
 }

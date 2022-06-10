@@ -1,20 +1,21 @@
 // Collision detection and resolution
-// move the mouse, the sprite responds to overlapings, collision,
-// and displaces another sprite
+
+// Move the mouse, the asterisk responds to overlaps with the gray circle
+// it collides with the box and displaces the cloud
 
 let box, asterisk, cloud, circle;
 
-function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	circle = createSprite(400, 200, 100, 'static');
 	circle.addImage('assets/plain_circle.png');
+	circle.overlap(allSprites);
 
 	box = createSprite(200, 200, 75, 120, 'static');
-	box.addAnimation('normal', 'assets/box0001.png', 'assets/box0003.png');
+	box.addAnimation('assets/box0001.png', 3);
 
 	cloud = createSprite(600, 200, 100);
-	cloud.addAnimation('normal', 'assets/cloud_breathing0001.png', 'assets/cloud_breathing0009.png');
+	cloud.addAnimation('assets/cloud_breathing0001.png', 9);
+	cloud.animation.frameDelay = 10;
 	// higher drag increases the force required to displace a sprite
 	cloud.drag = 100;
 	// increasing rotationDrag or angularDrag increases the force
@@ -22,11 +23,14 @@ function setup() {
 	cloud.rotationDrag = 100;
 
 	asterisk = createSprite(400, 200, 120);
-	asterisk.addAnimation('normal', 'assets/asterisk_normal0001.png', 'assets/asterisk_normal0003.png');
-	asterisk.addAnimation('round', 'assets/asterisk_circle0006.png', 'assets/asterisk_circle0008.png');
-	asterisk.fixedRotation = true;
+	// if you don't give the animation a name, the name "default" will be used
+	asterisk.addAnimation('assets/asterisk_normal0001.png', 3);
+	asterisk.addAnimation('round', 'assets/asterisk_circle0006.png', 8);
+	asterisk.rotationDrag = 2;
+}
 
-	circle.overlap(allSprites);
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {
@@ -35,9 +39,9 @@ function draw() {
 	asterisk.moveTowards(mouseX, mouseY);
 
 	if (asterisk.overlap(circle)) {
-		asterisk.changeAnimation('round');
+		asterisk.ani('round');
 	} else {
-		asterisk.changeAnimation('normal');
+		asterisk.ani('default');
 	}
 
 	// if debug is set to true the sprite's physic's body, center,

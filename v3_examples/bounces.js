@@ -5,13 +5,13 @@ let boxes;
 
 function preload() {
 	circles = new Group();
-	circles.addAnimation('normal', 'assets/asterisk_circle0006.png', 'assets/asterisk_circle0008.png');
-	circles.animations.normal.frameDelay = floor(random(120, 240));
+	circles.addAnimation('assets/asterisk_circle0006.png', 8);
+	circles.animation.frameDelay = floor(random(120, 240));
 	circles.shape = 'circle';
 
 	boxes = new Group();
-	boxes.addAnimation('normal', 'assets/box0001.png', 'assets/box0003.png');
-	boxes.animations.normal.frameDelay = 60;
+	boxes.addAnimation('assets/box0001.png', 3);
+	boxes.animation.frameDelay = 60;
 	boxes.collider = 'static';
 }
 
@@ -19,8 +19,8 @@ function setup() {
 	createCanvas(800, 400);
 
 	for (let i = 0; i < 20; i++) {
-		let circle = circles.sprite(random(0, width), random(0, height));
-		circle.setSpeed(random(2, 3), random(0, 360));
+		let circle = circles.sprite(random(0, width), random(0, height), 100);
+		circle.setSpeed(random(7, 20), random(0, 360));
 
 		// scale affects the size of the collider
 		circle.scale = random(0.2, 1);

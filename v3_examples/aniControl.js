@@ -1,5 +1,6 @@
 // Controlling animations
-// click, press and hold to see different behaviors
+
+let instructions = 'Click, press and hold to see different behaviors';
 let circle, explode, sleep, glitch;
 
 function preload() {
@@ -7,7 +8,7 @@ function preload() {
 
 	circle = loadAnimation('assets/asterisk_circle0000.png', 8);
 
-	// by default animations loop but it can be changed
+	// by default animations loop
 	circle.looping = false;
 
 	explode = loadAnimation('assets/asterisk_explode0001.png', 11);
@@ -21,7 +22,7 @@ function preload() {
 		'assets/mess.png',
 		'assets/monster.png'
 	);
-	//by default an animation plays but you may not want that
+	// by default an animation plays
 	glitch.playing = false;
 }
 
@@ -31,21 +32,23 @@ function setup() {
 
 function draw() {
 	background(255);
+	text(instructions, 20, 20);
 
-	//playing an pausing an animation
+	// playing an pausing an animation
 	if (mouseIsPressed) {
 		sleep.play();
 	} else {
 		sleep.stop();
 	}
 
-	//reading and changing the current frame
+	// makes a loop between the last few frames of the animation
+	// goes from 7 to 11 and then back to 7
 	if (explode.frame == explode.lastFrame) {
-		explode.changeFrame(7);
+		explode.frame = 7;
 	}
 
-	//playing backward or forward toward a specific frame
-	//returns to the initial frame if click and hold
+	// playing backward or forward toward a specific frame
+	// returns to the initial frame if click and hold
 	if (mouseIsPressed) {
 		circle.goToFrame(0);
 	} else {
@@ -59,10 +62,8 @@ function draw() {
 }
 
 function mousePressed() {
-	//rewind on mouse pressed - change frame to 0
-	explode.rewind();
+	explode.frame = 0;
 
-	//move ahead one frame
+	// move ahead one frame
 	glitch.nextFrame();
-	//glitch.previousFrame();
 }

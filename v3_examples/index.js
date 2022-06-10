@@ -24,49 +24,44 @@ let examples = {
 		customDraw: 'custom draw function'
 	},
 	Collisions: {
-		collisions: 'overlap, collide, displace [BUG]',
+		collisions: 'collide, overlap, displace',
 		groupCollisions: 'group collisions and events',
 		customColliders: 'custom colliders',
 		bounces: 'bounces [BUG]',
 		collisions5: 'point and pixel overlap [TODO]',
-		displace: 'Group Displacement*',
+		displace: 'Group Displacement',
 		culling: 'Culling offscreen sprites'
 	},
 	'User Input': {
 		mouseEvents: 'Mouse events on sprites [TODO]',
-		keyPresses: 'Keyboard and mouse input'
+		keyPresses: 'Keyboard and mouse input [TODO]'
 	},
 	Advanced: {
 		camera: 'Using the virtual camera [TODO]',
-		mouseCamera: 'Mouse events with camera [TODO]',
-		extends: 'Extending the Sprite class'
+		mouseCamera: 'Mouse events with camera [TODO]'
 	},
 	Physics: {
-		ballPit: 'Ball Pit*',
-		drop: 'Drop*',
-		hourglass: 'Hourglass*',
-		star: 'Star*',
-		tumbler: 'Tumbler*',
-		tunneling: 'Tunneling*'
+		ballPit: 'Ball Pit',
+		drop: 'Drop',
+		hourglass: 'Hourglass',
+		star: 'Star',
+		tumbler: 'Tumbler',
+		tunneling: 'Tunneling',
+		slowBounce: 'Slow Bounce',
+		pickup: 'Pickup'
 	},
 	Shapes: {
-		hexagon: 'Hexagon*',
-		polygons: 'Polygons*'
+		hexagon: 'Hexagon',
+		polygons: 'Polygons'
 	},
 	Tiles: {
-		tiles: 'Tiles*'
+		tiles: 'Tiles [TODO]'
 	},
 	Games: {
 		pong: 'Pong',
 		asteroids: 'Asteroids',
 		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird'
-	},
-	Fixed: {
-		bug0: 'Slow Bounce'
-	},
-	'Known Bugs': {
-		pickup: 'Pickup*'
 	}
 };
 

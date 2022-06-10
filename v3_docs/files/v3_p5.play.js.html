@@ -80,17 +80,14 @@
 
 <div class="file">
     <pre class="prettyprint linenums">
-const p5 = require(&#x27;p5&#x27;);
-
-/*
-p5.play v3
-
-Upgraded and maintained by Quinton Ashley @quinton-ashley, 2022
-https://quintos.org
-
-p5.play was founded by Paolo Pedercini @molleindustria, 2015
-https://molleindustria.org/
-*/
+/**
+ * p5.play v3
+ * Upgraded and maintained by Quinton Ashley @quinton-ashley, 2022
+ * https://quintos.org
+ *
+ * p5.play was founded by Paolo Pedercini @molleindustria, 2015
+ * https://molleindustria.org/
+ */
 p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	const log = console.log; // shortcut
 
@@ -117,61 +114,15 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	let contacts = [];
 
 	/**
-	 *
-	 * @private
-	 * @param {String} type &quot;collides&quot; or &quot;overlaps&quot;
-	 * @param {Sprite} s0
-	 * @param {Sprite} s1
-	 * @returns contact cb if one can be found between the two sprites
-	 */
-	function _findContactCB(type, s0, s1) {
-		let cb = s0[type][s1];
-		if (cb) return cb;
-
-		for (let g1 of s1.groups) {
-			cb = s0[type][g1];
-			if (cb) return cb;
-		}
-
-		for (let g0 of s0.groups) {
-			cb = g0[type][s1];
-			if (cb) return cb;
-			for (let g1 of s1.groups) {
-				cb = g0[type][g1];
-				if (cb) return cb;
-			}
-		}
-		return false;
-	}
-
-	pl.Fixture.prototype.shouldCollide = function (that) {
-		// should this and that collide?
-		const a = this.m_body.sprite;
-		const b = that.m_body.sprite;
-
-		let cb = _findContactCB(&#x27;overlaps&#x27;, a, b);
-		if (cb) {
-			contacts.push([cb, a, b]);
-			return false;
-		}
-		cb = _findContactCB(&#x27;overlaps&#x27;, b, a);
-		if (cb) {
-			contacts.push([cb, b, a]);
-			return false;
-		}
-
-		return true;
-	};
-
-	/**
 	 * What is a sprite? Sprites are ghosts!
 	 *
 	 * Video game developers use the word sprite to refer to
 	 * characters, items, enemies, or any other objects that
-	 * move above the background.
+	 * move above a background.
 	 *
 	 * In p5.play a sprite can be anything. Sprites have
 	 * properties such as: position, width, height, and speed.
+	 * They can be displayed using a simple shape, image, or animation.
 	 *
 	 * By default sprites have a dynamic physics collider.
 	 * Colliders are used to resolve overlaps or collisions
@@ -181,7 +132,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 * group and put on the top layer, in front of all other
 	 * previously created sprites.
 	 *
-	 * Look at the examples to learn how to create many different
+	 * Look at all the examples to learn how to create many different
 	 * kinds of sprites.
 	 *
 	 * @example
@@ -192,16 +143,18 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 *
 	 *   let line = new Sprite(x, y, [length, angle]);
 	 *
+	 *   let chain = new Sprite(x, y, [length0, angle0, length1, angle1]);
+	 *
 	 * @class Sprite
 	 * @constructor
 	 * @param {String|SpriteAnimation|p5.Image} [aniName|ani|image]
-	 * @param {Number} x Initial x coordinate
-	 * @param {Number} y Initial y coordinate
+	 * @param {Number} x Horizontal position of the sprite
+	 * @param {Number} y Vertical position of the sprite
 	 * @param {Number} [width|radius] Width of the placeholder rectangle and of
 	 * the collider until an image or new collider are set. *OR* If height is not
 	 * set then this parameter becomes the radius of the placeholder circle.
 	 * @param {Number} [height] Height of the placeholder rectangle and of the collider
-	 * until an image or new collider are set createVector
+	 * until an image or new collider are set
 	 * @param {String} [physics] collider type is &#x27;dynamic&#x27; by default, can be
 	 * &#x27;static&#x27;, &#x27;kinematic&#x27;, or &#x27;none&#x27;
 	 */
@@ -230,7 +183,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.animations = {};
 
 			/**
-			 * Reference to the current animation.
+			 * Reference to the sprite&#x27;s current animation.
 			 *
 			 * @property animation
 			 * @type {SpriteAnimation}
@@ -241,11 +194,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 * If false, animations that are stopped before they are completed,
 			 * typically by a call to sprite.changeAnimation, will start at the frame
 			 * they were stopped at. If true, animations will always start playing from
-			 * frame 0 unless specified by the user in a seperate anim.changeFrame
+			 * frame 0 unless specified by the user in a separate anim.changeFrame
 			 * call.
 			 *
 			 * @property autoResetAnimations
 			 * @type {SpriteAnimation}
+			 * @default false
 			 */
 			this.autoResetAnimations = false;
 
@@ -254,6 +208,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 *
 			 * @property removed
 			 * @type {Boolean}
+			 * @default false
 			 */
 			this.removed = false;
 
@@ -331,25 +286,29 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 *
 			 * @property shapeColor
 			 * @type {color}
+			 * @default a randomly generated color
 			 */
 			this.shapeColor = this.p.color(this.p.random(255), this.p.random(255), this.p.random(255));
 
 			/**
 			 * Contains all the collision callback functions for this sprite
 			 * when it comes in contact with other sprites or groups.
-			 * @property collides
 			 */
 			this.collides = {};
 
 			/**
 			 * Contains all the overlap callback functions for this sprite
 			 * when it comes in contact with other sprites or groups.
-			 * @property overlaps
 			 */
 			this.overlaps = {};
 
 			let _this = this;
 
+			/**
+			 * Set position using .x and .y instead.
+			 *
+			 * @deprecated
+			 */
 			this.position = {
 				get x() {
 					return _this.x;
@@ -408,6 +367,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			/**
 			 * Verbose/legacy version of sprite.vel
+			 *
 			 * @property velocity
 			 */
 			this.velocity = {
@@ -492,10 +452,18 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this._mirrorY = 1;
 			this.debug = false;
 			this._shift = {};
-			this.spriteID = &#x27;s&#x27; + spriteCount;
+			this.idNum = spriteCount;
 			spriteCount++;
 		}
 
+		/**
+		 * Similar to createSprite and the Sprite constructor except
+		 * offset is the distance the collider is from the center of the
+		 * sprite.
+		 *
+		 * @param {Number} offsetX distance from the center of the sprite
+		 * @param {Number} offsetY distance from the center of the sprite
+		 */
 		addCollider(offsetX, offsetY, w, h) {
 			let path, shape;
 
@@ -592,9 +560,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				}
 			}
 			props.shape = s;
-			props.density ??= 5;
-			props.friction ??= 0.5;
-			props.restitution ??= 0.2;
+			props.density ??= this.density || 5;
+			props.friction ??= this.friction || 0.5;
+			props.restitution ??= this.bounciness || 0.2;
 			this.body.createFixture(props); /*RPC051521*/ /*RPC052521*/
 			if (!this.shape) {
 				this.shape = shape;
@@ -604,10 +572,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * In p5.play version 3 there is no need to use this method.
+		 * In p5.play v3 there is no need for users to use this method.
 		 *
 		 * @deprecated
-		 * @private
 		 */
 		setDefaultCollider() {
 			this.addCollider();
@@ -617,7 +584,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * Use sprite.addCollider instead.
 		 *
 		 * @deprecated
-		 * @private
 		 */
 		setCollider(shape, x, y, w, h) {
 			this.addCollider(x, y, w, h);
@@ -626,7 +592,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * Removes the physics body collider from the sprite.
 		 *
-		 * It is more efficient to set the physics body type of the sprite to &#x27;none&#x27;
+		 * Avoid using this method. It is more efficient to set the physics
+		 * body type of the sprite to &#x27;none&#x27;.
 		 *
 		 * @method removeCollider
 		 */
@@ -634,128 +601,179 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			world.destroyBody(this.body);
 		}
 
+		/**
+		 * The Angle Aligned Bounding Box of the sprite&#x27;s physics body.
+		 *
+		 * @private
+		 * @type {Object}
+		 */
 		get aabb() {
 			return getAABB(this);
 		}
-		set advance(val) {
-			this.body.advance(val);
-		}
-		get angle() {
-			if (!this.body) return 0;
-			if (this.p._angleMode === p5.prototype.DEGREES) {
-				return p5.prototype.degrees(this.body.getAngle());
-			}
-			return this.body.getAngle();
-		}
-		set angle(val) {
-			if (this.body) {
-				if (this.p._angleMode === p5.prototype.DEGREES) {
-					this.body.setAngle(p5.prototype.radians(val));
-				} else {
-					this.body.setAngle(val);
-				}
-			}
-		}
-		get angularDrag() {
-			return this.body.getAngularDamping();
-		}
-		set angularDrag(val) {
-			this.body.setAngularDamping(val);
-		}
+
+		// set advance(val) {
+		// 	this.body.advance(val);
+		// }
 		// set angularImpulse(val) {
 		// 	this.body.applyAngularImpulse(val, true);
 		// }
-		get angularVelocity() {
-			if (this.body) return this.body.getAngularVelocity();
-			return 0;
-		}
-		set angularVelocity(val) {
-			if (this.body) this.body.setAngularVelocity(val);
-		}
+
+		/**
+		 * The bounciness of the sprite&#x27;s physics body.
+		 *
+		 * @property bounciness
+		 * @type {Number}
+		 */
 		get bounciness() {
-			return this.body.m_fixtureList.getRestitution();
+			if (!this.fixture) return;
+			return this.fixture.getRestitution();
 		}
 		set bounciness(val) {
 			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 				fxt.setRestitution(val);
 			}
 		}
+
+		/**
+		 * The center of mass of the sprite&#x27;s physics body.
+		 *
+		 * @property centerOfMass
+		 * @type {Number}
+		 */
 		get centerOfMass() {
 			return scaleFrom(this.body.getWorldCenter());
 		}
 		/**
 		 * Use sprite.animation.name instead.
 		 *
-		 * @private
 		 * @deprecated
-		 * @property currentAnimation
 		 * @type {String}
 		 */
 		get currentAnimation() {
 			return this.animation.name;
 		}
+
+		/**
+		 * The density of the sprite&#x27;s physics body.
+		 *
+		 * @property density
+		 * @type {Number}
+		 */
 		get density() {
-			return this.body.m_fixtureList.getDensity();
+			if (!this.fixture) return;
+			return this.fixture.getDensity();
 		}
 		set density(val) {
 			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 				fxt.setDensity(val);
 			}
 		}
-		get drag() {
-			return this.body.getLinearDamping();
-		}
+
+		/**
+		 * Use .layer instead.
+		 *
+		 * @deprecated
+		 * @property depth
+		 */
 		get depth() {
 			return this.layer;
 		}
 		set depth(val) {
 			this.layer = val;
 		}
+
+		/**
+		 * The angle of the sprite&#x27;s movement or it&#x27;s rotation angle if the
+		 * sprite is not moving.
+		 *
+		 * @property drag
+		 * @type {Number}
+		 */
 		get direction() {
 			if (this.vel.x !== 0 || this.vel.y !== 0) {
 				return this.p.atan2(this.vel.y, this.vel.x);
 			}
-			return this.angle;
+			return this.rotation;
 		}
 		set direction(val) {
 			this._direction = val;
 		}
+
 		/**
 		 * The amount of resistance a sprite has to being moved.
 		 *
 		 * @property drag
+		 * @type {Number}
 		 */
+		get drag() {
+			return this.body.getLinearDamping();
+		}
 		set drag(val) {
 			this.body.setLinearDamping(val);
 		}
+
+		/**
+		 * True if the sprite&#x27;s physics body is dynamic.
+		 *
+		 * @property dynamic
+		 * @type {Boolean}
+		 */
 		get dynamic() {
 			return this.body.isDynamic();
 		}
 		set dynamic(val) {
 			if (val) this.body.setDynamic();
 		}
-		get fixedRotation() {
+
+		/**
+		 * If true the sprite can not rotate.
+		 *
+		 * @property rotationLocked
+		 * @type {Boolean}
+		 */
+		get rotationLocked() {
 			return this.body.isFixedRotation();
 		}
-		set fixedRotation(val) {
+		set rotationLocked(val) {
 			this.body.setFixedRotation(val);
+		}
+
+		get fixture() {
+			return this.fixtureList;
 		}
 		get fixtureList() {
 			return this.body.getFixtureList();
 		}
-		get fixture() {
-			return this.fixtureList;
-		}
+
 		// set force(val) {
 		// 	this.body.applyForceToCenter(val, true);
 		// }
+
+		/**
+		 * The amount the sprite&#x27;s physics body resists moving
+		 * when rubbing against another physics body.
+		 *
+		 * @property friction
+		 * @type {Number}
+		 */
 		get friction() {
-			return this.body.m_fixtureList.getFriction();
+			if (!this.fixture) return;
+			return this.fixture.getFriction();
 		}
 		set friction(val) {
 			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 				fxt.setFriction(val);
 			}
+		}
+
+		/**
+		 * Use .static instead.
+		 *
+		 * @deprecated
+		 * @property immovable
+		 */
+		get immovable() {
+			return this.body.isStatic();
 		}
 		set immovable(val) {
 			if (val) this.body.setStatic();
@@ -766,30 +784,46 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// get inertia() {
 		// 	return this.body.getInertia();
 		// }
+
+		/**
+		 * Set this to true if the sprite goes really fast to prevent
+		 * inaccurate physics simulation.
+		 *
+		 * @property isSuperFast
+		 * @type {Boolean}
+		 */
 		get isSuperFast() {
 			return this.body.isBullet();
 		}
 		set isSuperFast(val) {
 			this.body.setBullet(val);
 		}
+
 		// get joint() {
 		// 	return this.body.getJointList().joint;
 		// }
 		// get jointList() {
 		// 	return this.body.getJointList();
 		// }
+
+		/**
+		 * True if the sprite&#x27;s physics body is kinematic.
+		 *
+		 * @property kinematic
+		 * @type {Boolean}
+		 */
 		get kinematic() {
 			return this.body.isKinematic();
 		}
 		set kinematic(val) {
 			if (val) this.body.setKinematic();
 		}
-		get linearDamping() {
-			return this.drag;
-		}
-		set linearDamping(val) {
-			this.drag = val;
-		}
+		/**
+		 * The mass of the sprite&#x27;s physics body.
+		 *
+		 * @property mass
+		 * @type {Number}
+		 */
 		get mass() {
 			return this.body.getMass();
 		}
@@ -798,6 +832,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			t.mass = val;
 			this.body.setMassData(t);
 		}
+		/**
+		 * @private
+		 */
 		get massData() {
 			const t = { I: 0, center: new pl.Vec2(0, 0), mass: 0 };
 			this.body.getMassData(t);
@@ -808,56 +845,85 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// 	val.center = scaleTo(val.center);
 		// 	this.body.setMassData(val);
 		// }
+
+		/**
+		 * Setting mirrorX to true will mirror the sprite horizontally.
+		 *
+		 * @property mirrorX
+		 * @type {Boolean}
+		 */
 		get mirrorX() {
 			return this._mirrorX;
 		}
-		/**
-		 * The sprite&#x27;s horizontal mirroring.
-		 *
-		 * @property mirrorX
-		 * @param {Boolean} true if the sprite should be mirrored
-		 */
 		set mirrorX(val) {
 			this._mirrorX = val ? -1 : 1;
 		}
+		/**
+		 * Setting mirrorY to true will mirror the sprite vertically.
+		 *
+		 * @property mirrorY
+		 * @type {Boolean}
+		 */
 		get mirrorY() {
 			return this._mirrorY;
 		}
-		/**
-		 * The sprite&#x27;s vertical mirroring.
-		 *
-		 * @property mirrorY
-		 * @param {Boolean} true if the sprite should be mirrored
-		 */
 		set mirrorY(val) {
 			this._mirrorY = val ? -1 : 1;
 		}
+
 		// get next() {
 		// 	return this.body.getNext();
 		// }
-		get restitution() {
-			return this.bounciness;
-		}
-		set restitution(val) {
-			this.bounciness = val;
-		}
+
+		/**
+		 * The angle of the sprite&#x27;s rotation, not the direction it is moving.
+		 *
+		 * @property rotation
+		 * @type {Number}
+		 */
 		get rotation() {
-			return this.angle;
+			if (!this.body) return this._angle || 0;
+			if (this.p._angleMode === p5.prototype.DEGREES) {
+				return p5.prototype.degrees(this.body.getAngle());
+			}
+			return this.body.getAngle();
 		}
 		set rotation(val) {
-			this.angle = val;
+			if (this.body) {
+				if (this.p._angleMode === p5.prototype.DEGREES) {
+					this.body.setAngle(p5.prototype.radians(val));
+				} else {
+					this.body.setAngle(val);
+				}
+			} else {
+				this._angle = val;
+			}
 		}
-		get rotationSpeed() {
-			return this.angularVelocity;
-		}
-		set rotationSpeed(val) {
-			this.angularVelocity = val;
-		}
+		/**
+		 * The amount of the sprite resists rotating.
+		 *
+		 * @property rotationDrag
+		 * @type {Number}
+		 */
 		get rotationDrag() {
-			return this.angularDrag;
+			return this.body.getAngularDamping();
 		}
 		set rotationDrag(val) {
-			this.angularDrag = val;
+			this.body.setAngularDamping(val);
+		}
+		/**
+		 * The speed of the sprite&#x27;s rotation.
+		 *
+		 * @property rotationSpeed
+		 * @type {Number}
+		 */
+		get rotationSpeed() {
+			if (this.body) return this.body.getAngularVelocity();
+			return this._rotationSpeed || 0;
+		}
+		set rotationSpeed(val) {
+			if (this.body) this.body.setAngularVelocity(val);
+			else this._rotationSpeed = val;
 		}
 		// get physicsBody() {
 		// 	return this._physicsBody;
@@ -881,6 +947,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// 		fxt.setSensor(val);
 		// 	}
 		// }
+		/**
+		 * The sprite&#x27;s speed.
+		 *
+		 * @property speed
+		 * @type {Number}
+		 */
 		get speed() {
 			return this.p.createVector(this.vel.x, this.vel.y).mag();
 		}
@@ -894,6 +966,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * The sprite&#x27;s speed.
 		 *
+		 * @property speed
+		 * @type {Number}
 		 * @param {Number} speed that the sprite will move at in the direction of its current rotation
 		 */
 		set speed(val) {
@@ -905,6 +979,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this._direction = null;
 		}
 
+		/**
+		 * Is the sprite&#x27;s physics collider static?
+		 *
+		 * @property static
+		 * @type {Boolean}
+		 */
 		get static() {
 			return this.body.isStatic();
 		}
@@ -921,10 +1001,15 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// set transform({ position, angle }) {
 		// 	this.body.setTransform(scaleTo(position), angle);
 		// }
-		get world() {
-			return this.body.getWorld();
-		}
+		// get world() {
+		// 	return this.body.getWorld();
+		// }
 
+		/**
+		 * The horizontal position of the sprite.
+		 * @property x
+		 * @type {Number}
+		 */
 		get x() {
 			if (!this.body) return this._pos.x;
 			let x = (this.body.getPosition().x / world.tileSize) * plScale;
@@ -938,6 +1023,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				this._pos.x = val;
 			}
 		}
+		/**
+		 * The vertical position of the sprite.
+		 * @property y
+		 * @type {Number}
+		 */
 		get y() {
 			if (!this.body) return this._pos.y;
 			let y = (this.body.getPosition().y / world.tileSize) * plScale;
@@ -952,15 +1042,20 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			}
 		}
 		/**
-		 * Set the position vector
-		 * sprite.position can not be set directly
+		 * Set the position vector {x, y}
 		 *
 		 * @property pos
+		 * @type {Object}
 		 */
 		set pos(val) {
 			let pos = new pl.Vec2((val.x * world.tileSize) / plScale, (val.y * world.tileSize) / plScale);
 			_this.body.setPosition(pos);
 		}
+		/**
+		 * The width of the sprite.
+		 * @property w
+		 * @type {Number}
+		 */
 		get w() {
 			return this._w;
 		}
@@ -968,12 +1063,22 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this._w = val;
 			this._hw = val * 0.5;
 		}
+		/**
+		 * The width of the sprite.
+		 * @property width
+		 * @type {Number}
+		 */
 		get width() {
 			return this.w;
 		}
 		set width(val) {
 			this.w = val;
 		}
+		/**
+		 * The height of the sprite.
+		 * @property h
+		 * @type {Number}
+		 */
 		get h() {
 			return this._h;
 		}
@@ -981,12 +1086,22 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this._h = val;
 			this._hh = val * 0.5;
 		}
+		/**
+		 * The height of the sprite.
+		 * @property height
+		 * @type {Number}
+		 */
 		get height() {
 			return this.h;
 		}
 		set height(val) {
 			this.h = val;
 		}
+		/**
+		 * The radius of a circular sprite.
+		 * @property r
+		 * @type {Number}
+		 */
 		get r() {
 			this._radius ??= this.w;
 			return this._radius;
@@ -996,6 +1111,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.w = val;
 			this.h = val;
 		}
+		/**
+		 * The radius of a circular sprite.
+		 * @property radius
+		 * @type {Number}
+		 */
 		get radius() {
 			return this.r;
 		}
@@ -1005,9 +1125,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		/**
 		 * Validate convexity. This is a very time consuming operation.
-		 * TODO: This function I copied from planck&#x27;s source seemingly doesn&#x27;t work.
 		 *
 		 * @private
+		 * @param vecs {Array} an array of planck.Vec2 vertices
 		 * @returns true if valid
 		 */
 		_isConvexPoly(vecs) {
@@ -1037,7 +1157,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * Updates the sprite. Called automatically at the end of the draw
 		 * cycle.
 		 *
-		 * @method update
+		 * @private
 		 */
 		update() {
 			// if (this._shift.x || this._shift.y) {
@@ -1049,11 +1169,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			// }
 			if (this.animation) this.animation.update();
 			// this._syncAnimationSizes();
-			//patch for unpreloaded single image sprites
+			//patch for un-preloaded single image sprites
 			// if (this.width == 1 &amp;&amp; this.height == 1) {
 			// 	this.width = this.animation.getWidth();
 			// 	this.height = this.animation.getHeight();
 			// }
+			if (this._rotationSpeed) this.rotation += this._rotationSpeed;
 		}
 
 		/**
@@ -1061,7 +1182,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * the sprite is drawn.
 		 *
 		 * @private
-		 * @method display
 		 */
 		display() {
 			let x = this.p.width * 0.5 - world.origin.x + this.x * world.tileSize;
@@ -1089,9 +1209,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		/**
 		 * Manages the visuals of the sprite. It can be overridden with a
-		 * custom drawing function. The 0,0 point will be the center of the
-		 * sprite. Example: sprite.draw = function() { ellipse(0,0,20,10) }
-		 * Will display the sprite as an oval.
+		 * custom drawing function. The center of the sprite is (0, 0).
+		 *
+		 * @example
+		 * sprite.draw = function() {
+		 *   // an oval
+		 *   ellipse(0,0,20,10);
+		 * }
 		 *
 		 * @method draw
 		 */
@@ -1107,8 +1231,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 *
 		 * @private
-		 * @method drawFixture
-		 * @param {*} param0
 		 */
 		drawFixture({ m_shape }) {
 			this.p.fill(this.shapeColor);
@@ -1242,7 +1364,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.animation = anim;
 			this.animation.name = label;
 			// reset to frame 0 of that animation
-			if (this.autoResetAnimations) this.animation.changeFrame(0);
+			if (this.autoResetAnimations) this.animation.frame = 0;
 		}
 
 		changeAnimation() {
@@ -1260,7 +1382,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * Deprecated: set direction and speed seperately
+		 * Deprecated: set direction and speed separately
 		 *
 		 * Set the speed of the sprite.
 		 * The action overwrites the current velocity.
@@ -1369,10 +1491,10 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			let dist = Math.max(Math.abs(this.x - destX), Math.abs(this.y - destY));
 
-			let perc = speed / dist;
+			let percent = speed / dist;
 
-			this.vel.x = (destX - this.x) * perc * world.tileSize;
-			this.vel.y = (destY - this.y) * perc * world.tileSize;
+			this.vel.x = (destX - this.x) * percent * world.tileSize;
+			this.vel.y = (destY - this.y) * percent * world.tileSize;
 
 			// estimate how many frames it will take for the sprite
 			// to reach its destination
@@ -1422,9 +1544,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 *
 		 * Legacy method, use move or moveTowards instead.
 		 *
-		 * @private
 		 * @deprecated
-		 * @method attractionPoint
 		 * @param {Number}  magnitude Scalar speed to add
 		 * @param {Number}  x Direction x coordinate
 		 * @param {Number}  y Direction y coordinate
@@ -1435,10 +1555,17 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.vel.y += this.p.sin(angle) * magnitude;
 		}
 
-		rotateTowards(angle, tracking) {
-			tracking ??= 0.1;
-			console.log(angle, this.angle, ang);
-			this.angularVelocity = (angle - this.angle) * tracking;
+		/**
+		 * Rotates the sprite towards a position or angle.
+		 *
+		 * @method rotateTowards
+		 * @param {*} angle
+		 * @param {*} tracking
+		 */
+		rotateTowards(x, y, tracking) {
+			// tracking ??= 0.1;
+			// console.log(angle, this.rotation, ang);
+			// this.angularVelocity = (angle - this.rotation) * tracking;
 		}
 
 		/**
@@ -1452,17 +1579,17 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			if (!angle) {
 				throw new Error(&#x27;angle must be a number greater or less than zero&#x27;);
 			}
-			let ang = this.angle + angle;
-			let mod = ang - this.angle &gt; 0 ? 1 : -1;
-			this.angularVelocity = speed * mod;
+			let ang = this.rotation + angle;
+			let mod = ang - this.rotation &gt; 0 ? 1 : -1;
+			this.rotationSpeed = speed * mod;
 
 			return (async () =&gt; {
-				let cw = ang &gt; this.angle;
-				while ((cw &amp;&amp; this.angle &lt; ang) || (!cw &amp;&amp; this.angle &gt; ang)) {
+				let cw = ang &gt; this.rotation;
+				while ((cw &amp;&amp; this.rotation &lt; ang) || (!cw &amp;&amp; this.rotation &gt; ang)) {
 					await p5.prototype.delay();
 				}
-				this.angularVelocity = 0;
-				this.angle = ang;
+				this.rotationSpeed = 0;
+				this.rotation = ang;
 			})();
 		}
 
@@ -1471,7 +1598,10 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * animation(s) first.
 		 *
 		 * @method ani
-		 * @param {...String} anis the names of one or many animations to be played in sequence
+		 * @param {...String} anis the names of one or many animations to be played in
+		 * sequence
+		 * @returns A promise that fulfills when the animation or sequence of animations
+		 * completes
 		 */
 		async ani(...anis) {
 			let count = ++this._aniChanged;
@@ -1492,7 +1622,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 					if (start &lt; 0) {
 						start = this.animation.images.length + start;
 					}
-					if (start) this.animation.changeFrame(start);
+					if (start) this.animation.frame = start;
 					if (end != undefined) this.animation.goToFrame(end);
 					this.animation.onComplete = () =&gt; {
 						resolve();
@@ -1511,14 +1641,26 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			}
 		}
 
+		/**
+		 * Change the sprite&#x27;s image
+		 *
+		 * @param {String} img The name of the image
+		 * @returns A promise that returns when the sequence is complete
+		 */
 		img(img) {
 			return this.ani(img);
 		}
 
+		/**
+		 * Add an animation.
+		 *
+		 * @param {String} name
+		 * @param {Object} atlas
+		 */
 		addAni(name, atlas) {
 			if (typeof name != &#x27;string&#x27;) {
 				atlas = name;
-				name = &#x27;default0&#x27;;
+				name = &#x27;default&#x27;;
 			}
 			if (Array.isArray(atlas)) {
 				atlas = { pos: atlas };
@@ -1534,6 +1676,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.addAni(name, atlas);
 		}
 
+		/**
+		 * Add multiple animations
+		 *
+		 * @method addAnis
+		 * @param {Object} atlases
+		 */
 		addAnis(atlases) {
 			for (let name in atlases) {
 				let atlas = atlases[name];
@@ -1543,7 +1691,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		/**
 		 * Removes the Sprite from the sketch.
-		 * The removed Sprite won&#x27;t be drawn or updated anymore.
+		 * The removed Sprite will not be drawn or updated anymore.
 		 *
 		 * @method remove
 		 */
@@ -1570,8 +1718,14 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			} else this.p.print(&#x27;addToGroup error: &#x27; + group + &#x27; is not a group&#x27;);
 		}
 
+		/**
+		 * Returns the sprite&#x27;s unique identifier
+		 *
+		 * @method toString
+		 * @returns the sprite&#x27;s id
+		 */
 		toString() {
-			return this.spriteID;
+			return &#x27;s&#x27; + this.idNum;
 		}
 
 		createJoint(type, { body }, props, anchor) {
@@ -1694,7 +1848,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 *
 		 * @deprecated
 		 * @method displace
-		 * @param {Sprite|Group} taget
+		 * @param {Sprite|Group} target
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
@@ -1714,26 +1868,38 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * used in the p5.js draw loop.
 		 *
 		 * @example
-		 *     sprite.overlap(otherSprite, pickup);
+		 *   sprite.overlap(otherSprite, pickup);
 		 *
-		 *     function pickup(spriteA, spriteB) {
-		 *       spriteA.remove();
-		 *       spriteB.itemCount++;
-		 *     }
+		 *   function pickup(spriteA, spriteB) {
+		 *     spriteA.remove();
+		 *     spriteB.itemCount++;
+		 *   }
 		 *
 		 * @method overlap
 		 * @param {Sprite|Group} target Sprite or group to check against the current one
 		 * @param {Function} [callback] The function to be called if an overlap occurs
 		 */
 		overlap(target, callback) {
+			if (!this.sensor) {
+				let shape;
+				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
+					shape = fxt.m_shape;
+					break;
+				}
+
+				this.sensor = this.body.createFixture({
+					shape: shape,
+					isSensor: true
+				});
+			}
+
 			this.overlaps[target] = callback || true;
-			return world.touching[this + target];
+			return this.touching[target];
 		}
 
 		/**
 		 * Use sprite.animation.name instead.
 		 *
-		 * @private
 		 * @deprecated
 		 * @returns the name of the sprite&#x27;s current animation
 		 */
@@ -1775,7 +1941,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 * @property name
 			 * @type {String}
 			 */
-			this.name = &#x27;&#x27;;
+			this.name = &#x27;default&#x27;;
 
 			if (typeof args[0] == &#x27;string&#x27; &amp;&amp; !args[0].includes(&#x27;.&#x27;)) {
 				this.name = args[0];
@@ -1790,11 +1956,33 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 */
 			this.images = [];
 
+			/**
+			 * The index of the current frame that the animation is on.
+			 *
+			 * @property frame
+			 * @type {Number}
+			 */
 			this.frame = 0;
+
 			this.cycles = 0;
+
 			this.targetFrame = -1;
 
+			/**
+			 * The offset is how far the animation should be placed from
+			 * the location it is played at.
+			 *
+			 * @property offsetX
+			 * @type {Number}
+			 */
 			this.offsetX = 0;
+			/**
+			 * The offset is how far the animation should be placed from
+			 * the location it is played at.
+			 *
+			 * @property offsetY
+			 * @type {Number}
+			 */
 			this.offsetY = 0;
 
 			/**
@@ -1882,7 +2070,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				if (to) prefix2 = to.slice(0, -4 - digits2);
 
 				// images don&#x27;t belong to the same sequence
-				// they are just two seperate images with numbers
+				// they are just two separate images with numbers
 				if (to &amp;&amp; prefix1 != prefix2) {
 					this.images.push(this.p.loadImage(from));
 					this.images.push(this.p.loadImage(to));
@@ -1961,7 +2149,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * Objects are passed by reference so to have different sprites
 		 * using the same animation you need to clone it.
 		 *
-		 * @method clone
+		 * @private
 		 * @return {SpriteAnimation} A clone of the current animation
 		 */
 		clone() {
@@ -1992,8 +2180,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * @param {Number} [r=0] rotation
 		 */
 		draw(x, y, r) {
-			this.xpos = x;
-			this.ypos = y;
+			this.x = x;
+			this.y = y;
 			this.rotation = r || 0;
 
 			if (!this.visible) return;
@@ -2003,7 +2191,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			this.p.push();
 			this.p.imageMode(p5.prototype.CENTER);
-			this.p.translate(this.xpos, this.ypos);
+			this.p.translate(this.x, this.y);
 			this.p.rotate(this.rotation);
 			if (this.images[this.frame] !== undefined) {
 				if (this.spriteSheet) {
@@ -2031,7 +2219,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.p.pop();
 		}
 
-		//called by draw
+		/**
+		 * @private
+		 */
 		update() {
 			this.cycles++;
 			var previousFrame = this.frame;
@@ -2048,7 +2238,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				if (this.targetFrame &gt; this.frame &amp;&amp; this.targetFrame !== -1) {
 					this.frame++;
 				}
-				//going to taget frame down
+				//going to target frame down
 				else if (this.targetFrame &lt; this.frame &amp;&amp; this.targetFrame !== -1) {
 					this.frame--;
 				} else if (this.targetFrame === this.frame &amp;&amp; this.targetFrame !== -1) {
@@ -2094,12 +2284,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * Rewinds the animation to the first frame.
+		 * Plays the animation backwards.
+		 * Equivalent to ani.goToFrame(0)
 		 *
 		 * @method rewind
 		 */
 		rewind() {
-			this.frame = 0;
+			this.goToFrame(0);
 		}
 
 		/**
@@ -2113,9 +2304,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
+		 * Deprecated, change the frame property directly.
+		 *
 		 * Changes the current frame.
 		 *
-		 * @method changeFrame
+		 * @deprecated
 		 * @param {Number} frame Frame number (starts from 0).
 		 */
 		changeFrame(f) {
@@ -2173,9 +2366,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
+		 * Use .frame instead.
+		 *
 		 * Returns the current frame number.
 		 *
-		 * @method getFrame
+		 * @deprecated
 		 * @return {Number} Current frame (starts from 0)
 		 */
 		getFrame() {
@@ -2183,9 +2378,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
+		 * Use .lastFrame instead.
+		 *
 		 * Returns the last frame number.
 		 *
-		 * @method getLastFrame
+		 * @deprecated
 		 * @return {Number} Last frame number (starts from 0)
 		 */
 		getLastFrame() {
@@ -2218,6 +2415,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
+		 * Use .w or .width instead.
+		 *
 		 * Returns the current frame width in pixels.
 		 * If there is no image loaded, returns 1.
 		 *
@@ -2244,11 +2443,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
+		 * Use .h or .height instead.
+		 *
 		 * Returns the current frame height in pixels.
 		 * If there is no image loaded, returns 1.
 		 *
 		 * @deprecated
-		 * @method getHeight
 		 * @return {Number} Frame height
 		 */
 		getHeight() {
@@ -2336,9 +2536,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * Generate the frames data for this sprite sheet baesd on user params
+		 * Generate the frames data for this sprite sheet based on user params
+		 *
 		 * @private
-		 * @method _generateSheetFrames
 		 */
 		_generateSheetFrames() {
 			var sX = 0,
@@ -2366,12 +2566,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		/**
 		 * Draws a specific frame to the canvas.
+		 *
+		 * @method drawFrame
 		 * @param frame_name  Can either be a string name, or a numeric index.
 		 * @param x   x position to draw the frame at
 		 * @param y   y position to draw the frame at
 		 * @param [width]   optional width to draw the frame
 		 * @param [height]  optional height to draw the frame
-		 * @method drawFrame
 		 */
 		drawFrame(frame_name, x, y, width, height) {
 			var frameToDraw;
@@ -2405,7 +2606,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * Objects are passed by reference so to have different sprites
 		 * using the same animation you need to clone it.
 		 *
-		 * @method clone
 		 * @return {SpriteSheet} A clone of the current SpriteSheet
 		 */
 		clone() {
@@ -2490,7 +2690,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			this.shape;
 
-			this.groupID = &#x27;g&#x27; + groupCount++;
+			this.idNum = groupCount++;
 
 			if (world) world.groups.push(this);
 		}
@@ -2657,7 +2857,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 *
 		 * @deprecated
 		 * @method displace
-		 * @param {Sprite|Group} taget
+		 * @param {Sprite|Group} target
 		 * @param {Function} callback
 		 */
 		displace(target, callback) {
@@ -2753,8 +2953,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			return this.length;
 		}
 
+		/**
+		 * Returns the group&#x27;s unique identifier.
+		 *
+		 * @returns {String} groupID
+		 */
 		toString() {
-			return this.groupID;
+			return &#x27;g&#x27; + this.idNum;
 		}
 
 		/**
@@ -2985,7 +3190,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.width = this.p.width;
 			this.height = this.p.height;
 			this.tileSize = tileSize || 1;
-			this.touching = {};
 			this._offset = { x: 0, y: 0 };
 			let _this = this;
 			this.offset = {
@@ -3013,7 +3217,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.resize();
 			this.spriteSheet;
 			this.groups = [this.p.allSprites];
-			this.on(&#x27;post-solve&#x27;, this._contactListener);
+			this.on(&#x27;begin-contact&#x27;, this._beginContact);
+			this.on(&#x27;end-contact&#x27;, this._endContact);
 			world = this;
 		}
 
@@ -3028,24 +3233,32 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			}
 		}
 
-		/**
-		 *
-		 * @private
-		 */
-		_contactListener(contact) {
+		_beginContact(contact) {
 			// Get both fixtures
-			const a = contact.m_fixtureA.m_body.sprite;
-			const b = contact.m_fixtureB.m_body.sprite;
+			let a = contact.m_fixtureA;
+			let b = contact.m_fixtureB;
+
+			let contactType = &#x27;collides&#x27;;
+			if (a.isSensor() || b.isSensor()) contactType = &#x27;overlaps&#x27;;
+
+			a = a.m_body.sprite;
+			b = b.m_body.sprite;
+
+			a.touching[b] = true;
+			b.touching[a] = true;
+
 			// log(a, b);
-			let cb = _findContactCB(&#x27;collides&#x27;, a, b);
-			if (cb) {
-				contacts.push([cb, a, b]);
-				return;
-			}
-			cb = _findContactCB(&#x27;collides&#x27;, b, a);
-			if (cb) {
-				contacts.push([cb, b, a]);
-			}
+			let cb = _findContactCB(contactType, a, b);
+			if (!cb) cb = _findContactCB(contactType, b, a);
+			if (!cb) return;
+			contacts.push([cb, b, a]);
+		}
+
+		_endContact(contact) {
+			let a = contact.m_fixtureA.m_body.sprite;
+			let b = contact.m_fixtureB.m_body.sprite;
+			a.touching[b] = false;
+			b.touching[a] = false;
 		}
 
 		get gravity() {
@@ -3081,6 +3294,54 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 	}
 
+	/**
+	 *
+	 * @private
+	 * @param {String} type &quot;collides&quot; or &quot;overlaps&quot;
+	 * @param {Sprite} s0
+	 * @param {Sprite} s1
+	 * @returns contact cb if one can be found between the two sprites
+	 */
+	function _findContactCB(type, s0, s1) {
+		let cb = s0[type][s1];
+		if (cb) return cb;
+
+		for (let g1 of s1.groups) {
+			cb = s0[type][g1];
+			if (cb) return cb;
+		}
+
+		for (let g0 of s0.groups) {
+			cb = g0[type][s1];
+			if (cb) return cb;
+			for (let g1 of s1.groups) {
+				cb = g0[type][g1];
+				if (cb) return cb;
+			}
+		}
+		return false;
+	}
+
+	pl.Fixture.prototype.shouldCollide = function (that) {
+		// should this and that collide?
+		let a = this;
+		let b = that;
+
+		if (a.isSensor() || b.isSensor()) return true;
+
+		a = a.m_body.sprite;
+		b = b.m_body.sprite;
+
+		let cb = _findContactCB(&#x27;overlaps&#x27;, a, b);
+		if (!cb) cb = _findContactCB(&#x27;overlaps&#x27;, b, a);
+		if (cb) return false;
+		return true;
+	};
+
+	/**
+	 * @method createTiles
+	 * @param {String|Array} tiles String or array of strings
+	 */
 	p5.prototype.createTiles = function (tiles) {
 		world.createTiles(tiles);
 	};
@@ -3105,10 +3366,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// 2nd and 3rd arguments are velocity and position iterations
 		world.step(timeStep || 1 / 60, velocityIterations || 8, positionIterations || 3);
 
-		world.touching = {};
-
 		for (let c of contacts) {
-			world.touching[c[1] + c[2]] = true;
 			if (typeof c[0] == &#x27;function&#x27;) {
 				c[0](c[1], c[2]);
 			}
@@ -3339,13 +3597,26 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	};
 
 	/**
-	 *
+	 * Create pixel art images from a string. Each character in the
+	 * input string represents a color value defined in the palette
+	 * object.
 	 *
 	 * @method spriteArt
 	 * @param {String} txt Each character represents a pixel color value
 	 * @param {Number} scale The scale of the image
 	 * @param {Number|Object} palette Color palette
 	 * @returns A p5.js Image
+	 *
+	 * @example
+	 * let str = &#x60;
+	 * ...yyyy
+	 * .yybyybyy
+	 * yyyyyyyyyy
+	 * yybyyyybyy
+	 * .yybbbbyy
+	 * ...yyyy&#x60;;
+	 *
+	 * let img = spriteArt(str);
 	 */
 	p5.prototype.spriteArt = (txt, scale, palette) =&gt; {
 		scale ??= 1;
@@ -3393,19 +3664,30 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		this._p5play.autoDrawSprites = false;
 	};
 
+	/**
+	 * Creates a new sprite.
+	 *
+	 * @returns {Sprite}
+	 */
 	p5.prototype.createSprite = function () {
 		return new Sprite(...arguments);
 	};
 
+	/**
+	 * Creates a new group of sprites.
+	 *
+	 * @returns {Group}
+	 */
 	p5.prototype.createGroup = function () {
 		return new Group(...arguments);
 	};
 
 	/**
 	 * Loads a Sprite Sheet.
-	 * To be typically used in the preload() function of the sketch.
+	 * Use this in the preload p5.js function.
 	 *
 	 * @method loadSpriteSheet
+	 * @returns {SpriteSheet}
 	 */
 	p5.prototype.loadSpriteSheet = function () {
 		return new SpriteSheet(...arguments);
@@ -3413,20 +3695,18 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 	/**
 	 * Loads an animation.
-	 * To be typically used in the preload() function of the sketch.
+	 * Use this in the preload p5.js function.
 	 *
 	 * @method loadAnimation
-	 * @param {Sprite} sprite Sprite to be displayed
+	 * @returns {SpriteAnimation}
 	 */
 	p5.prototype.loadAnimation = function () {
 		return new SpriteAnimation(...arguments);
 	};
 
 	/**
-	 * Used internally
+	 * TODO fix this function
 	 *
-	 * @private
-	 * @method createAni
 	 * @param {p5.Image} spriteSheetImg
 	 * @param {Number|Array} size
 	 * @param {Array} pos
@@ -3474,7 +3754,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	};
 
 	/**
-	 * Displays an animation.
+	 * Displays an animation. Similar to the p5.js image function.
 	 *
 	 * @method animation
 	 * @param {SpriteAnimation} anim Animation to be displayed
@@ -3486,21 +3766,53 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		anim.draw(x, y);
 	};
 
-	// promise based delay function
-	p5.prototype.delay = (millisec) =&gt; {
+	/**
+	 * Delay
+	 *
+	 * @param {Number} millisecond
+	 * @returns {Promise} A Promise that fulfills after the specified time.
+	 *
+	 * @example
+	 * async function startGame() {
+	 *   await delay(3000);
+	 * }
+	 */
+	p5.prototype.delay = (millisecond) =&gt; {
 		// if no input arg given, delay waits for the next possible animation frame
-		if (!millisec) {
+		if (!millisecond) {
 			return new Promise(requestAnimationFrame);
 		} else {
 			// else it wraps setTimeout in a Promise
 			return new Promise((resolve) =&gt; {
-				setTimeout(resolve, millisec);
+				setTimeout(resolve, millisecond);
 			});
 		}
 	};
 
-	// TODO reject if sound not found
+	/**
+	 * Delay
+	 *
+	 * @param {Number} millisecond
+	 * @returns {Promise} A Promise that fulfills after the specified time.
+	 *
+	 * @example
+	 * async function startGame() {
+	 *   await sleep(3000);
+	 * }
+	 */
+	p5.prototype.sleep = (millisecond) =&gt; {
+		return this.delay(millisecond);
+	};
+
+	/**
+	 * Awaitable function for playing sounds.
+	 *
+	 * @method play
+	 * @param {p5.Sound} sound
+	 * @returns {Promise}
+	 */
 	p5.prototype.play = (sound) =&gt; {
+		// TODO reject if sound not found
 		return new Promise((resolve, reject) =&gt; {
 			sound.play();
 			sound.onended(() =&gt; {
@@ -3551,6 +3863,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 	/**
 	 * Get the keyCode of a key
+	 *
+	 * @method getKeyCode
 	 * @param {string} keyName
 	 * @returns {number} keyCode
 	 */
@@ -3569,6 +3883,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 	/**
 	 * Check if key is down
+	 *
+	 * @method keyIsDown
 	 * @param {string} keyName
 	 * @returns {boolean} true if key is down
 	 */
@@ -3578,6 +3894,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 	/**
 	 * Alternate for keyIsDown
+	 *
+	 * @method isKeyDown
 	 */
 	this.isKeyDown = function (keyName) {
 		return pInst.keyIsDown(keyName);
@@ -3587,6 +3905,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 * Use keyIsDown instead
 	 *
 	 * @deprecated
+	 * @method keyDown
 	 */
 	this.keyDown = function (keyName) {
 		return pInst.keyIsDown(keyName);
@@ -3615,6 +3934,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	this.Group = Group;
 	this.World = World;
 
+	/**
+	 * A group of all the sprites.
+	 *
+	 * @property allSprites
+	 */
 	this.allSprites = new Group();
 	this.allSprites._isAllSpritesGroup = true;
 	this.allSprites.shouldCull = true;
