@@ -6,8 +6,8 @@ function preload() {
 
 function setup() {
 	createCanvas(384, 200);
-	tileSize = 32;
-	world = new World(0, 0, tileSize);
+	gridSize = 32;
+	world = new World(0, 0, gridSize);
 
 	player = new Sprite(1, 1);
 
@@ -23,9 +23,9 @@ function setup() {
 function draw() {
 	background(100);
 	fill(100);
-	for (let i = 0; i < width / tileSize; i++) {
-		for (let j = 0; j < height / tileSize; j++) {
-			rect(i * tileSize, j * tileSize, tileSize, tileSize);
+	for (let i = 0; i < width / gridSize; i++) {
+		for (let j = 0; j < height / gridSize; j++) {
+			rect(i * gridSize, j * gridSize, gridSize, gridSize);
 		}
 	}
 }

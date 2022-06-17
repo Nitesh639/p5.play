@@ -48,6 +48,7 @@ let examples = {
 		tumbler: 'Tumbler',
 		tunneling: 'Tunneling',
 		slowBounce: 'Slow Bounce',
+		fullBounce: 'Full Bounce [BUG]',
 		pickup: 'Pickup'
 	},
 	Shapes: {
