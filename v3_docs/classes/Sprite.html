@@ -143,8 +143,10 @@ kinds of sprites.</p>
 				<li class=""><a href="#prop-autoResetAnimations"><span class="ip">autoResetAnimations</span></a></li>
 				<li class=""><a href="#prop-bounciness"><span class="ip">bounciness</span></a></li>
 				<li class=""><a href="#prop-centerOfMass"><span class="ip">centerOfMass</span></a></li>
+				<li class=""><a href="#prop-d"><span class="ip">d</span></a></li>
 				<li class=""><a href="#prop-density"><span class="ip">density</span></a></li>
 				<li class="deprectated"><a href="#prop-depth"><span class="ip">depth</span></a></li>
+				<li class=""><a href="#prop-diameter"><span class="ip">diameter</span></a></li>
 				<li class=""><a href="#prop-drag"><span class="ip">drag</span></a></li>
 				<li class=""><a href="#prop-drag"><span class="ip">drag</span></a></li>
 				<li class=""><a href="#prop-dynamic"><span class="ip">dynamic</span></a></li>
@@ -160,8 +162,6 @@ kinds of sprites.</p>
 				<li class=""><a href="#prop-mirrorX"><span class="ip">mirrorX</span></a></li>
 				<li class=""><a href="#prop-mirrorY"><span class="ip">mirrorY</span></a></li>
 				<li class=""><a href="#prop-pos"><span class="ip">pos</span></a></li>
-				<li class=""><a href="#prop-r"><span class="ip">r</span></a></li>
-				<li class=""><a href="#prop-radius"><span class="ip">radius</span></a></li>
 				<li class=""><a href="#prop-removed"><span class="ip">removed</span></a></li>
 				<li class=""><a href="#prop-rotation"><span class="ip">rotation</span></a></li>
 				<li class=""><a href="#prop-rotationDrag"><span class="ip">rotationDrag</span></a></li>
@@ -208,7 +208,7 @@ kinds of sprites.</p>
 						<code>y</code>
 				</li>
 				<li class="arg">
-						<code class="optional">width|radius</code>
+						<code class="optional">width|diameter</code>
 				</li>
 				<li class="arg">
 						<code class="optional">height</code>
@@ -267,14 +267,14 @@ kinds of sprites.</p>
 
 				</li>
 				<li class="param">
-						<code class="param-name optional">[width|radius]</code>
+						<code class="param-name optional">[width|diameter]</code>
 						<span class="type">Number</span>
 						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
 					<div class="param-description"><p>Width of the placeholder rectangle and of
 the collider until an image or new collider are set. <em>OR</em> If height is not
-set then this parameter becomes the radius of the placeholder circle.</p>
+set then this parameter becomes the diameter of the placeholder circle.</p>
 </div>
 
 				</li>
@@ -309,7 +309,7 @@ until an image or new collider are set</p>
 
 			<div class="example-content">
 				<p>let rectangle = new Sprite(x, y, width, height);</p>
-<p>let circle = new Sprite(x, y, radius);</p>
+<p>let circle = new Sprite(x, y, diameter);</p>
 <p>let line = new Sprite(x, y, [length, angle]);</p>
 <p>let chain = new Sprite(x, y, [length0, angle0, length1, angle1]);</p>
 
@@ -346,7 +346,7 @@ until an image or new collider are set</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1209"><code>v3&#x2F;p5.play.js:1209</code></a>
+		<a href="../files/v3_p5.play.js.html#l1212"><code>v3&#x2F;p5.play.js:1212</code></a>
 		</p>
 
 
@@ -412,7 +412,7 @@ use one animation. See SpriteAnimation for more information.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1597"><code>v3&#x2F;p5.play.js:1597</code></a>
+		<a href="../files/v3_p5.play.js.html#l1603"><code>v3&#x2F;p5.play.js:1603</code></a>
 		</p>
 
 
@@ -462,7 +462,7 @@ use one animation. See SpriteAnimation for more information.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1179"><code>v3&#x2F;p5.play.js:1179</code></a>
+		<a href="../files/v3_p5.play.js.html#l1182"><code>v3&#x2F;p5.play.js:1182</code></a>
 		</p>
 
 
@@ -535,7 +535,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1321"><code>v3&#x2F;p5.play.js:1321</code></a>
+		<a href="../files/v3_p5.play.js.html#l1325"><code>v3&#x2F;p5.play.js:1325</code></a>
 		</p>
 
 
@@ -597,7 +597,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1626"><code>v3&#x2F;p5.play.js:1626</code></a>
+		<a href="../files/v3_p5.play.js.html#l1632"><code>v3&#x2F;p5.play.js:1632</code></a>
 		</p>
 
 
@@ -647,7 +647,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1514"><code>v3&#x2F;p5.play.js:1514</code></a>
+		<a href="../files/v3_p5.play.js.html#l1520"><code>v3&#x2F;p5.play.js:1520</code></a>
 		</p>
 
 
@@ -711,7 +711,7 @@ completes</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1752"><code>v3&#x2F;p5.play.js:1752</code></a>
+		<a href="../files/v3_p5.play.js.html#l1758"><code>v3&#x2F;p5.play.js:1758</code></a>
 		</p>
 
 
@@ -765,7 +765,7 @@ completes</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1259"><code>v3&#x2F;p5.play.js:1259</code></a>
+		<a href="../files/v3_p5.play.js.html#l1262"><code>v3&#x2F;p5.play.js:1262</code></a>
 		</p>
 
 
@@ -818,7 +818,7 @@ has been added to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1248"><code>v3&#x2F;p5.play.js:1248</code></a>
+		<a href="../files/v3_p5.play.js.html#l1251"><code>v3&#x2F;p5.play.js:1251</code></a>
 		</p>
 
 
@@ -871,7 +871,7 @@ Equivalent to changeAnimation</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1727"><code>v3&#x2F;p5.play.js:1727</code></a>
+		<a href="../files/v3_p5.play.js.html#l1733"><code>v3&#x2F;p5.play.js:1733</code></a>
 		</p>
 
 
@@ -952,7 +952,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1764"><code>v3&#x2F;p5.play.js:1764</code></a>
+		<a href="../files/v3_p5.play.js.html#l1770"><code>v3&#x2F;p5.play.js:1770</code></a>
 		</p>
 
 
@@ -1000,7 +1000,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1128"><code>v3&#x2F;p5.play.js:1128</code></a>
+		<a href="../files/v3_p5.play.js.html#l1131"><code>v3&#x2F;p5.play.js:1131</code></a>
 		</p>
 
 
@@ -1058,7 +1058,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1357"><code>v3&#x2F;p5.play.js:1357</code></a>
+		<a href="../files/v3_p5.play.js.html#l1361"><code>v3&#x2F;p5.play.js:1361</code></a>
 		</p>
 
 
@@ -1137,7 +1137,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1450"><code>v3&#x2F;p5.play.js:1450</code></a>
+		<a href="../files/v3_p5.play.js.html#l1456"><code>v3&#x2F;p5.play.js:1456</code></a>
 		</p>
 
 
@@ -1177,7 +1177,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1342"><code>v3&#x2F;p5.play.js:1342</code></a>
+		<a href="../files/v3_p5.play.js.html#l1346"><code>v3&#x2F;p5.play.js:1346</code></a>
 		</p>
 
 
@@ -1247,7 +1247,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1776"><code>v3&#x2F;p5.play.js:1776</code></a>
+		<a href="../files/v3_p5.play.js.html#l1782"><code>v3&#x2F;p5.play.js:1782</code></a>
 		</p>
 
 
@@ -1319,7 +1319,7 @@ spriteB.itemCount++;
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1610"><code>v3&#x2F;p5.play.js:1610</code></a>
+		<a href="../files/v3_p5.play.js.html#l1616"><code>v3&#x2F;p5.play.js:1616</code></a>
 		</p>
 
 
@@ -1387,7 +1387,7 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1489"><code>v3&#x2F;p5.play.js:1489</code></a>
+		<a href="../files/v3_p5.play.js.html#l1495"><code>v3&#x2F;p5.play.js:1495</code></a>
 		</p>
 
 
@@ -1444,7 +1444,7 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1476"><code>v3&#x2F;p5.play.js:1476</code></a>
+		<a href="../files/v3_p5.play.js.html#l1482"><code>v3&#x2F;p5.play.js:1482</code></a>
 		</p>
 
 
@@ -1502,7 +1502,7 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1302"><code>v3&#x2F;p5.play.js:1302</code></a>
+		<a href="../files/v3_p5.play.js.html#l1306"><code>v3&#x2F;p5.play.js:1306</code></a>
 		</p>
 
 
@@ -1563,7 +1563,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1639"><code>v3&#x2F;p5.play.js:1639</code></a>
+		<a href="../files/v3_p5.play.js.html#l1645"><code>v3&#x2F;p5.play.js:1645</code></a>
 		</p>
 
 
@@ -1721,6 +1721,31 @@ call.</p>
 
 
 </div>
+<div id="prop-d" class="property item ">
+    <h3 class="name"><code>d</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1019"><code>v3&#x2F;p5.play.js:1019</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The diameter of a circular sprite.</p>
+
+    </div>
+
+
+
+</div>
 <div id="prop-density" class="property item ">
     <h3 class="name"><code>density</code></h3>
     <span class="type">Number</span>
@@ -1772,6 +1797,31 @@ call.</p>
 
 
 </div>
+<div id="prop-diameter" class="property item ">
+    <h3 class="name"><code>diameter</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1033"><code>v3&#x2F;p5.play.js:1033</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The diameter of a circular sprite.</p>
+
+    </div>
+
+
+
+</div>
 <div id="prop-drag" class="property item ">
     <h3 class="name"><code>drag</code></h3>
     <span class="type">Number</span>
@@ -1809,7 +1859,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l620"><code>v3&#x2F;p5.play.js:620</code></a>
+        <a href="../files/v3_p5.play.js.html#l621"><code>v3&#x2F;p5.play.js:621</code></a>
         </p>
 
 
@@ -1834,7 +1884,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l633"><code>v3&#x2F;p5.play.js:633</code></a>
+        <a href="../files/v3_p5.play.js.html#l634"><code>v3&#x2F;p5.play.js:634</code></a>
         </p>
 
 
@@ -1859,7 +1909,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l670"><code>v3&#x2F;p5.play.js:670</code></a>
+        <a href="../files/v3_p5.play.js.html#l671"><code>v3&#x2F;p5.play.js:671</code></a>
         </p>
 
 
@@ -1910,7 +1960,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l995"><code>v3&#x2F;p5.play.js:995</code></a>
+        <a href="../files/v3_p5.play.js.html#l996"><code>v3&#x2F;p5.play.js:996</code></a>
         </p>
 
 
@@ -1935,7 +1985,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1007"><code>v3&#x2F;p5.play.js:1007</code></a>
+        <a href="../files/v3_p5.play.js.html#l1008"><code>v3&#x2F;p5.play.js:1008</code></a>
         </p>
 
 
@@ -1961,7 +2011,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l687"><code>v3&#x2F;p5.play.js:687</code></a>
+        <a href="../files/v3_p5.play.js.html#l688"><code>v3&#x2F;p5.play.js:688</code></a>
         </p>
 
 
@@ -1986,7 +2036,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l706"><code>v3&#x2F;p5.play.js:706</code></a>
+        <a href="../files/v3_p5.play.js.html#l707"><code>v3&#x2F;p5.play.js:707</code></a>
         </p>
 
 
@@ -2012,7 +2062,7 @@ inaccurate physics simulation.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l727"><code>v3&#x2F;p5.play.js:727</code></a>
+        <a href="../files/v3_p5.play.js.html#l728"><code>v3&#x2F;p5.play.js:728</code></a>
         </p>
 
 
@@ -2065,7 +2115,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l739"><code>v3&#x2F;p5.play.js:739</code></a>
+        <a href="../files/v3_p5.play.js.html#l740"><code>v3&#x2F;p5.play.js:740</code></a>
         </p>
 
 
@@ -2090,7 +2140,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l767"><code>v3&#x2F;p5.play.js:767</code></a>
+        <a href="../files/v3_p5.play.js.html#l768"><code>v3&#x2F;p5.play.js:768</code></a>
         </p>
 
 
@@ -2115,7 +2165,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l779"><code>v3&#x2F;p5.play.js:779</code></a>
+        <a href="../files/v3_p5.play.js.html#l780"><code>v3&#x2F;p5.play.js:780</code></a>
         </p>
 
 
@@ -2140,7 +2190,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l962"><code>v3&#x2F;p5.play.js:962</code></a>
+        <a href="../files/v3_p5.play.js.html#l963"><code>v3&#x2F;p5.play.js:963</code></a>
         </p>
 
 
@@ -2148,56 +2198,6 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
 
     <div class="description">
         <p>Set the position vector {x, y}</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-r" class="property item ">
-    <h3 class="name"><code>r</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/v3_p5.play.js.html#l1018"><code>v3&#x2F;p5.play.js:1018</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The radius of a circular sprite.</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-radius" class="property item ">
-    <h3 class="name"><code>radius</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/v3_p5.play.js.html#l1032"><code>v3&#x2F;p5.play.js:1032</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The radius of a circular sprite.</p>
 
     </div>
 
@@ -2241,7 +2241,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l796"><code>v3&#x2F;p5.play.js:796</code></a>
+        <a href="../files/v3_p5.play.js.html#l797"><code>v3&#x2F;p5.play.js:797</code></a>
         </p>
 
 
@@ -2266,7 +2266,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l820"><code>v3&#x2F;p5.play.js:820</code></a>
+        <a href="../files/v3_p5.play.js.html#l821"><code>v3&#x2F;p5.play.js:821</code></a>
         </p>
 
 
@@ -2291,7 +2291,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l646"><code>v3&#x2F;p5.play.js:646</code></a>
+        <a href="../files/v3_p5.play.js.html#l647"><code>v3&#x2F;p5.play.js:647</code></a>
         </p>
 
 
@@ -2316,7 +2316,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l832"><code>v3&#x2F;p5.play.js:832</code></a>
+        <a href="../files/v3_p5.play.js.html#l833"><code>v3&#x2F;p5.play.js:833</code></a>
         </p>
 
 
@@ -2394,7 +2394,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l868"><code>v3&#x2F;p5.play.js:868</code></a>
+        <a href="../files/v3_p5.play.js.html#l869"><code>v3&#x2F;p5.play.js:869</code></a>
         </p>
 
 
@@ -2419,7 +2419,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l884"><code>v3&#x2F;p5.play.js:884</code></a>
+        <a href="../files/v3_p5.play.js.html#l885"><code>v3&#x2F;p5.play.js:885</code></a>
         </p>
 
 
@@ -2458,7 +2458,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l900"><code>v3&#x2F;p5.play.js:900</code></a>
+        <a href="../files/v3_p5.play.js.html#l901"><code>v3&#x2F;p5.play.js:901</code></a>
         </p>
 
 
@@ -2590,7 +2590,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l972"><code>v3&#x2F;p5.play.js:972</code></a>
+        <a href="../files/v3_p5.play.js.html#l973"><code>v3&#x2F;p5.play.js:973</code></a>
         </p>
 
 
@@ -2615,7 +2615,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l984"><code>v3&#x2F;p5.play.js:984</code></a>
+        <a href="../files/v3_p5.play.js.html#l985"><code>v3&#x2F;p5.play.js:985</code></a>
         </p>
 
 
@@ -2640,7 +2640,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l926"><code>v3&#x2F;p5.play.js:926</code></a>
+        <a href="../files/v3_p5.play.js.html#l927"><code>v3&#x2F;p5.play.js:927</code></a>
         </p>
 
 
@@ -2665,7 +2665,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l944"><code>v3&#x2F;p5.play.js:944</code></a>
+        <a href="../files/v3_p5.play.js.html#l945"><code>v3&#x2F;p5.play.js:945</code></a>
         </p>
 
 

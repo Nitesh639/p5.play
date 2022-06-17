@@ -139,7 +139,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 *
 	 *   let rectangle = new Sprite(x, y, width, height);
 	 *
-	 *   let circle = new Sprite(x, y, radius);
+	 *   let circle = new Sprite(x, y, diameter);
 	 *
 	 *   let line = new Sprite(x, y, [length, angle]);
 	 *
@@ -150,9 +150,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 * @param {String|SpriteAnimation|p5.Image} [aniName|ani|image]
 	 * @param {Number} x Horizontal position of the sprite
 	 * @param {Number} y Vertical position of the sprite
-	 * @param {Number} [width|radius] Width of the placeholder rectangle and of
+	 * @param {Number} [width|diameter] Width of the placeholder rectangle and of
 	 * the collider until an image or new collider are set. *OR* If height is not
-	 * set then this parameter becomes the radius of the placeholder circle.
+	 * set then this parameter becomes the diameter of the placeholder circle.
 	 * @param {Number} [height] Height of the placeholder rectangle and of the collider
 	 * until an image or new collider are set
 	 * @param {String} [physics] collider type is &#x27;dynamic&#x27; by default, can be
@@ -484,7 +484,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				this.width = w;
 				h ??= w;
 				this.height = h;
-				if (shape == &#x27;circle&#x27;) this.radius = w;
+				if (shape == &#x27;circle&#x27;) this.diameter = w;
 			}
 
 			let props = {};
@@ -690,6 +690,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * @type {Number}
 		 */
 		get direction() {
+			if (this._direction) return this._direction;
 			if (this.vel.x !== 0 || this.vel.y !== 0) {
 				return this.p.atan2(this.vel.y, this.vel.x);
 			}
@@ -1098,29 +1099,29 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.h = val;
 		}
 		/**
-		 * The radius of a circular sprite.
-		 * @property r
+		 * The diameter of a circular sprite.
+		 * @property d
 		 * @type {Number}
 		 */
-		get r() {
-			this._radius ??= this.w;
-			return this._radius;
+		get d() {
+			this._diameter ??= this.w;
+			return this._diameter;
 		}
-		set r(val) {
-			this._radius = val;
+		set d(val) {
+			this._diameter = val;
 			this.w = val;
 			this.h = val;
 		}
 		/**
-		 * The radius of a circular sprite.
-		 * @property radius
+		 * The diameter of a circular sprite.
+		 * @property diameter
 		 * @type {Number}
 		 */
-		get radius() {
-			return this.r;
+		get diameter() {
+			return this.d;
 		}
-		set radius(val) {
-			this.r = val;
+		set diameter(val) {
+			this.d = val;
 		}
 
 		/**
@@ -1175,6 +1176,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			// 	this.height = this.animation.getHeight();
 			// }
 			if (this._rotationSpeed) this.rotation += this._rotationSpeed;
+			if (this._vel.x) this.x += this._vel.x;
+			if (this._vel.y) this.y += this._vel.y;
 		}
 
 		/**
@@ -1374,6 +1377,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * Set the velocity vector.
 		 *
+		 * @deprecated
 		 * @param {Number} x horizontal velocity
 		 * @param {Number} y vertical velocity
 		 */
@@ -1496,12 +1500,14 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.vel.x = (destX - this.x) * percent * world.tileSize;
 			this.vel.y = (destY - this.y) * percent * world.tileSize;
 
+			let totalSpeed = Math.sqrt(this.vel.x ** 2 + this.vel.y ** 2);
+
 			// estimate how many frames it will take for the sprite
 			// to reach its destination
-			let frames = Math.floor(dist / speed) - 5;
+			let frames = Math.floor(dist / totalSpeed) - 5;
 
 			// margin of error
-			let margin = speed - 0.001;
+			let margin = totalSpeed - 0.001;
 
 			return (async () =&gt; {
 				let distX = margin + margin;
@@ -1972,18 +1978,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 * The offset is how far the animation should be placed from
 			 * the location it is played at.
 			 *
-			 * @property offsetX
-			 * @type {Number}
-			 */
-			this.offsetX = 0;
-			/**
-			 * The offset is how far the animation should be placed from
-			 * the location it is played at.
+			 * @property offset
+			 * @type {Object} x and y keys
 			 *
-			 * @property offsetY
-			 * @type {Number}
+			 * @example
+			 * offset.x = 16;
 			 */
-			this.offsetY = 0;
+			this.offset = { x: 0, y: 0 };
 
 			/**
 			 * Delay between frames in number of draw cycles.
@@ -2123,26 +2124,26 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * Use offsetX
+		 * Use offset.x
 		 *
 		 * @deprecated
 		 */
 		get offX() {
-			return this.offsetX;
+			return this.offset.x;
 		}
 		set offX(val) {
-			this.offsetX = val;
+			this.offset.x = val;
 		}
 		/**
-		 * Use offsetY
+		 * Use offset.y
 		 *
 		 * @deprecated
 		 */
 		get offY() {
-			return this.offsetY;
+			return this.offset.y;
 		}
 		set offY(val) {
-			this.offsetY = val;
+			this.offset.y = val;
 		}
 
 		/**
@@ -2161,8 +2162,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			}
 			myClone.images = this.images.slice();
 
-			myClone.offsetX = this.offsetX;
-			myClone.offsetY = this.offsetY;
+			myClone.offset.x = this.offset.x;
+			myClone.offset.y = this.offset.y;
 			myClone.frameDelay = this.frameDelay;
 			myClone.playing = this.playing;
 			myClone.looping = this.looping;
@@ -2199,8 +2200,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 					this.p.image(
 						this.spriteSheet.image,
-						this.offsetX,
-						this.offsetY,
+						this.offset.x,
+						this.offset.y,
 						frame_info.width,
 						frame_info.height,
 						frame_info.x,
@@ -2209,7 +2210,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 						frame_info.height
 					);
 				} else {
-					this.p.image(this.images[this.frame], this.offsetX, this.offsetY);
+					this.p.image(this.images[this.frame], this.offset.x, this.offset.y);
 				}
 			} else {
 				this.p.print(&#x27;Warning undefined frame &#x27; + this.frame);
@@ -2764,7 +2765,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		createSprite() {
-			return this.sprite();
+			return this.sprite(...arguments);
 		}
 
 		addAni(name, atlas) {
@@ -3197,7 +3198,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 					return -_this._offset.x;
 				},
 				/**
-				 * @property offsetX
+				 * @property offset.x
 				 */
 				set x(val) {
 					_this._offset.x -= val;
@@ -3207,7 +3208,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 					return -_this._offset.y;
 				},
 				/**
-				 * @property offsetY
+				 * @property offset.y
 				 */
 				set y(val) {
 					_this._offset.y -= val;
@@ -3249,9 +3250,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			// log(a, b);
 			let cb = _findContactCB(contactType, a, b);
-			if (!cb) cb = _findContactCB(contactType, b, a);
-			if (!cb) return;
-			contacts.push([cb, b, a]);
+			if (cb) {
+				contacts.push([cb, a, b]);
+				return;
+			}
+			cb = _findContactCB(contactType, b, a);
+			if (cb) contacts.push([cb, b, a]);
 		}
 
 		_endContact(contact) {
@@ -3882,7 +3886,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	let _keyIsDown = this.keyIsDown;
 
 	/**
-	 * Check if key is down
+	 * Check if key is down.
 	 *
 	 * @method keyIsDown
 	 * @param {string} keyName
@@ -3893,19 +3897,18 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	};
 
 	/**
-	 * Alternate for keyIsDown
+	 * Use keyIsDown instead.
 	 *
-	 * @method isKeyDown
+	 * @deprecated
 	 */
 	this.isKeyDown = function (keyName) {
 		return pInst.keyIsDown(keyName);
 	};
 
 	/**
-	 * Use keyIsDown instead
+	 * Use keyIsDown instead.
 	 *
 	 * @deprecated
-	 * @method keyDown
 	 */
 	this.keyDown = function (keyName) {
 		return pInst.keyIsDown(keyName);
@@ -3914,18 +3917,71 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	const _createCanvas = this.createCanvas;
 
 	this.createCanvas = function () {
-		_createCanvas.call(pInst, ...arguments);
+		let args = [...arguments];
+		if (args.length &lt; 2) {
+			args[0] = 100;
+			args[1] = 100;
+		}
+		if (args.length &lt; 3) {
+			args[2] = &#x27;p2d&#x27;;
+		}
+		_createCanvas.call(pInst, ...args);
 		if (world) world.resize();
 		if (!userDisabledP5Errors) p5.disableFriendlyErrors = false;
 	};
 
-	const _resizeCanvas = this.resizeCanvas;
+	const _background = this.background;
 
-	this.resizeCanvas = (w, h, noRedraw) =&gt; {
-		_resizeCanvas.call(this, ...arguments);
-		if (world) world.resize();
-		this.centerX = w * 0.5;
-		this.centerY = h * 0.5;
+	/**
+	 * Just like the p5.js background function except it also accepts
+	 * a color pallette code.
+	 *
+	 * @method background
+	 */
+	this.background = function () {
+		let args = arguments;
+
+		if (typeof args[0] == &#x27;string&#x27; &amp;&amp; args[0].length == 1) {
+			_background.call(this, colorPal(args[0]));
+		} else {
+			_background.call(this, ...args);
+		}
+	};
+
+	const _fill = this.fill;
+
+	/**
+	 * Just like the p5.js fill function except it also accepts
+	 * a color pallette code.
+	 *
+	 * @method fill
+	 */
+	this.fill = function () {
+		let args = arguments;
+
+		if (typeof args[0] == &#x27;string&#x27; &amp;&amp; args[0].length == 1) {
+			_fill.call(this, colorPal(args[0]));
+		} else {
+			_fill.call(this, ...args);
+		}
+	};
+
+	const _stroke = this.stroke;
+
+	/**
+	 * Just like the p5.js stroke function except it also accepts
+	 * a color pallette code.
+	 *
+	 * @method stroke
+	 */
+	this.stroke = function () {
+		let args = arguments;
+
+		if (typeof args[0] == &#x27;string&#x27; &amp;&amp; args[0].length == 1) {
+			_stroke.call(this, colorPal(args[0]));
+		} else {
+			_stroke.call(this, ...args);
+		}
 	};
 
 	this.Sprite = Sprite;

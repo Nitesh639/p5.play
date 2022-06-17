@@ -109,6 +109,7 @@ it belongs to.</p>
 				<li class=""><a href="#method-addAnimation"><span class="im">addAnimation</span>(<span class="ia">label</span><span class="ia">animation</span>)</a></li>
 				<li class=""><a href="#method-addImage"><span class="im">addImage</span>(<span class="ia">label</span><span class="ia">img</span>)</a></li>
 				<li class=""><a href="#method-animation"><span class="im">animation</span>(<span class="ia">anim</span><span class="ia">x</span><span class="ia">y</span>)</a></li>
+				<li class=""><a href="#method-background"><span class="im">background</span>()</a></li>
 				<li class="deprectated"><a href="#method-bounce"><span class="im">bounce</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-collide"><span class="im">collide</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-colorPal"><span class="im">colorPal</span>(<span class="ia">c</span><span class="ia">palette</span>)</a></li>
@@ -117,11 +118,10 @@ it belongs to.</p>
 				<li class=""><a href="#method-cull"><span class="im">cull</span>(<span class="ia">top|size</span><span class="ia">bottom|cb</span><span class="ia">left</span><span class="ia">right</span><span class="ia">cb(sprite)</span>)</a></li>
 				<li class="deprectated"><a href="#method-displace"><span class="im">displace</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-drawSprites"><span class="im">drawSprites</span>(<span class="ia">group</span>)</a></li>
+				<li class=""><a href="#method-fill"><span class="im">fill</span>()</a></li>
 				<li class="deprectated"><a href="#method-get"><span class="im">get</span>(<span class="ia">i</span>)</a></li>
 				<li class=""><a href="#method-getKeyCode"><span class="im">getKeyCode</span>(<span class="ia">keyName</span>)</a></li>
 				<li class=""><a href="#method-getSpriteAt"><span class="im">getSpriteAt</span>(<span class="ia">x</span><span class="ia">y</span>)</a></li>
-				<li class=""><a href="#method-isKeyDown"><span class="im">isKeyDown</span>()</a></li>
-				<li class="deprectated"><a href="#method-keyDown"><span class="im">keyDown</span>()</a></li>
 				<li class=""><a href="#method-keyIsDown"><span class="im">keyIsDown</span>(<span class="ia">keyName</span>)</a></li>
 				<li class=""><a href="#method-loadAnimation"><span class="im">loadAnimation</span>()</a></li>
 				<li class=""><a href="#method-loadSpriteSheet"><span class="im">loadSpriteSheet</span>()</a></li>
@@ -135,6 +135,7 @@ it belongs to.</p>
 				<li class=""><a href="#method-removeSprites"><span class="im">removeSprites</span>()</a></li>
 				<li class=""><a href="#method-size"><span class="im">size</span>()</a></li>
 				<li class=""><a href="#method-spriteArt"><span class="im">spriteArt</span>(<span class="ia">txt</span><span class="ia">scale</span><span class="ia">palette</span>)</a></li>
+				<li class=""><a href="#method-stroke"><span class="im">stroke</span>()</a></li>
 				<li class=""><a href="#method-updateSprites"><span class="im">updateSprites</span>(<span class="ia">timeStep</span><span class="ia">velocityIterations</span><span class="ia">positionIterations</span>)</a></li>
 			</ul>
 		</li>
@@ -147,8 +148,8 @@ it belongs to.</p>
 				<li class=""><a href="#prop-collides"><span class="ip">collides</span></a></li>
 				<li class=""><a href="#prop-gravity"><span class="ip">gravity</span></a></li>
 				<li class=""><a href="#prop-layer"><span class="ip">layer</span></a></li>
-				<li class=""><a href="#prop-offsetX"><span class="ip">offsetX</span></a></li>
-				<li class=""><a href="#prop-offsetY"><span class="ip">offsetY</span></a></li>
+				<li class=""><a href="#prop-offset.x"><span class="ip">offset.x</span></a></li>
+				<li class=""><a href="#prop-offset.y"><span class="ip">offset.y</span></a></li>
 				<li class=""><a href="#prop-overlaps"><span class="ip">overlaps</span></a></li>
 			</ul>
 		</li>
@@ -177,7 +178,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2557"><code>v3&#x2F;p5.play.js:2557</code></a>
+		<a href="../files/v3_p5.play.js.html#l2558"><code>v3&#x2F;p5.play.js:2558</code></a>
 		</p>
 
 
@@ -215,7 +216,7 @@ it belongs to.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2854"><code>v3&#x2F;p5.play.js:2854</code></a>
+		<a href="../files/v3_p5.play.js.html#l2855"><code>v3&#x2F;p5.play.js:2855</code></a>
 		</p>
 
 
@@ -268,7 +269,7 @@ because it was not already in the group.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3042"><code>v3&#x2F;p5.play.js:3042</code></a>
+		<a href="../files/v3_p5.play.js.html#l3043"><code>v3&#x2F;p5.play.js:3043</code></a>
 		</p>
 
 
@@ -338,7 +339,7 @@ for more information.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3013"><code>v3&#x2F;p5.play.js:3013</code></a>
+		<a href="../files/v3_p5.play.js.html#l3014"><code>v3&#x2F;p5.play.js:3014</code></a>
 		</p>
 
 
@@ -414,7 +415,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3674"><code>v3&#x2F;p5.play.js:3674</code></a>
+		<a href="../files/v3_p5.play.js.html#l3678"><code>v3&#x2F;p5.play.js:3678</code></a>
 		</p>
 
 
@@ -460,6 +461,35 @@ until Sprite.changeAnimation(label) is called</p>
 
 
 </div>
+<div id="method-background" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>background</code></span>
+
+		<span class="paren">()</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l3853"><code>v3&#x2F;p5.play.js:3853</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Just like the p5.js background function except it also accepts
+a color pallette code.</p>
+</div>
+
+
+
+</div>
 <div id="method-bounce" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>bounce</code></span>
@@ -485,7 +515,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2761"><code>v3&#x2F;p5.play.js:2761</code></a>
+		<a href="../files/v3_p5.play.js.html#l2762"><code>v3&#x2F;p5.play.js:2762</code></a>
 		</p>
 
 
@@ -542,7 +572,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2733"><code>v3&#x2F;p5.play.js:2733</code></a>
+		<a href="../files/v3_p5.play.js.html#l2734"><code>v3&#x2F;p5.play.js:2734</code></a>
 		</p>
 
 
@@ -627,7 +657,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3498"><code>v3&#x2F;p5.play.js:3498</code></a>
+		<a href="../files/v3_p5.play.js.html#l3502"><code>v3&#x2F;p5.play.js:3502</code></a>
 		</p>
 
 
@@ -697,7 +727,7 @@ in the system's palettes array.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2824"><code>v3&#x2F;p5.play.js:2824</code></a>
+		<a href="../files/v3_p5.play.js.html#l2825"><code>v3&#x2F;p5.play.js:2825</code></a>
 		</p>
 
 
@@ -755,7 +785,7 @@ in the system's palettes array.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3259"><code>v3&#x2F;p5.play.js:3259</code></a>
+		<a href="../files/v3_p5.play.js.html#l3263"><code>v3&#x2F;p5.play.js:3263</code></a>
 		</p>
 
 
@@ -814,7 +844,7 @@ in the system's palettes array.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2883"><code>v3&#x2F;p5.play.js:2883</code></a>
+		<a href="../files/v3_p5.play.js.html#l2884"><code>v3&#x2F;p5.play.js:2884</code></a>
 		</p>
 
 
@@ -908,7 +938,7 @@ removed by default</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2773"><code>v3&#x2F;p5.play.js:2773</code></a>
+		<a href="../files/v3_p5.play.js.html#l2774"><code>v3&#x2F;p5.play.js:2774</code></a>
 		</p>
 
 
@@ -962,7 +992,7 @@ removed by default</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3572"><code>v3&#x2F;p5.play.js:3572</code></a>
+		<a href="../files/v3_p5.play.js.html#l3576"><code>v3&#x2F;p5.play.js:3576</code></a>
 		</p>
 
 
@@ -991,6 +1021,35 @@ loop unless it was already called in the draw loop.</p>
 
 
 </div>
+<div id="method-fill" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>fill</code></span>
+
+		<span class="paren">()</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l3871"><code>v3&#x2F;p5.play.js:3871</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Just like the p5.js fill function except it also accepts
+a color pallette code.</p>
+</div>
+
+
+
+</div>
 <div id="method-get" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>get</code></span>
@@ -1013,7 +1072,7 @@ loop unless it was already called in the draw loop.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2813"><code>v3&#x2F;p5.play.js:2813</code></a>
+		<a href="../files/v3_p5.play.js.html#l2814"><code>v3&#x2F;p5.play.js:2814</code></a>
 		</p>
 
 
@@ -1065,7 +1124,7 @@ loop unless it was already called in the draw loop.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3782"><code>v3&#x2F;p5.play.js:3782</code></a>
+		<a href="../files/v3_p5.play.js.html#l3786"><code>v3&#x2F;p5.play.js:3786</code></a>
 		</p>
 
 
@@ -1127,7 +1186,7 @@ loop unless it was already called in the draw loop.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3301"><code>v3&#x2F;p5.play.js:3301</code></a>
+		<a href="../files/v3_p5.play.js.html#l3305"><code>v3&#x2F;p5.play.js:3305</code></a>
 		</p>
 
 
@@ -1166,63 +1225,6 @@ loop unless it was already called in the draw loop.</p>
 		</div>
 
 </div>
-<div id="method-isKeyDown" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>isKeyDown</code></span>
-
-		<span class="paren">()</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l3813"><code>v3&#x2F;p5.play.js:3813</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Alternate for keyIsDown</p>
-</div>
-
-
-
-</div>
-<div id="method-keyDown" class="method item deprectated">
-	<div class="method-signature">
-	<span class="name"><code>keyDown</code></span>
-
-		<span class="paren">()</span>
-	</div>
-
-		<span class="flag deprecated">deprecated</span>
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l3822"><code>v3&#x2F;p5.play.js:3822</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Use keyIsDown instead</p>
-</div>
-
-
-
-</div>
 <div id="method-keyIsDown" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>keyIsDown</code></span>
@@ -1247,14 +1249,14 @@ loop unless it was already called in the draw loop.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3802"><code>v3&#x2F;p5.play.js:3802</code></a>
+		<a href="../files/v3_p5.play.js.html#l3806"><code>v3&#x2F;p5.play.js:3806</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Check if key is down</p>
+	<div class="description"><p>Check if key is down.</p>
 </div>
 
 		<div class="params">
@@ -1300,7 +1302,7 @@ loop unless it was already called in the draw loop.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3614"><code>v3&#x2F;p5.play.js:3614</code></a>
+		<a href="../files/v3_p5.play.js.html#l3618"><code>v3&#x2F;p5.play.js:3618</code></a>
 		</p>
 
 
@@ -1339,7 +1341,7 @@ Use this in the preload p5.js function.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3603"><code>v3&#x2F;p5.play.js:3603</code></a>
+		<a href="../files/v3_p5.play.js.html#l3607"><code>v3&#x2F;p5.play.js:3607</code></a>
 		</p>
 
 
@@ -1378,7 +1380,7 @@ Use this in the preload p5.js function.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2982"><code>v3&#x2F;p5.play.js:2982</code></a>
+		<a href="../files/v3_p5.play.js.html#l2983"><code>v3&#x2F;p5.play.js:2983</code></a>
 		</p>
 
 
@@ -1418,7 +1420,7 @@ Use this in the preload p5.js function.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2997"><code>v3&#x2F;p5.play.js:2997</code></a>
+		<a href="../files/v3_p5.play.js.html#l2998"><code>v3&#x2F;p5.play.js:2998</code></a>
 		</p>
 
 
@@ -1464,7 +1466,7 @@ Use this in the preload p5.js function.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2785"><code>v3&#x2F;p5.play.js:2785</code></a>
+		<a href="../files/v3_p5.play.js.html#l2786"><code>v3&#x2F;p5.play.js:2786</code></a>
 		</p>
 
 
@@ -1546,7 +1548,7 @@ function pickup(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3725"><code>v3&#x2F;p5.play.js:3725</code></a>
+		<a href="../files/v3_p5.play.js.html#l3729"><code>v3&#x2F;p5.play.js:3729</code></a>
 		</p>
 
 
@@ -1600,7 +1602,7 @@ function pickup(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2835"><code>v3&#x2F;p5.play.js:2835</code></a>
+		<a href="../files/v3_p5.play.js.html#l2836"><code>v3&#x2F;p5.play.js:2836</code></a>
 		</p>
 
 
@@ -1653,7 +1655,7 @@ because it was not already in the group.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2949"><code>v3&#x2F;p5.play.js:2949</code></a>
+		<a href="../files/v3_p5.play.js.html#l2950"><code>v3&#x2F;p5.play.js:2950</code></a>
 		</p>
 
 
@@ -1706,7 +1708,7 @@ Does not remove the actual sprite, only the reference.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2937"><code>v3&#x2F;p5.play.js:2937</code></a>
+		<a href="../files/v3_p5.play.js.html#l2938"><code>v3&#x2F;p5.play.js:2938</code></a>
 		</p>
 
 
@@ -1735,7 +1737,7 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2927"><code>v3&#x2F;p5.play.js:2927</code></a>
+		<a href="../files/v3_p5.play.js.html#l2928"><code>v3&#x2F;p5.play.js:2928</code></a>
 		</p>
 
 
@@ -1764,7 +1766,7 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2865"><code>v3&#x2F;p5.play.js:2865</code></a>
+		<a href="../files/v3_p5.play.js.html#l2866"><code>v3&#x2F;p5.play.js:2866</code></a>
 		</p>
 
 
@@ -1807,7 +1809,7 @@ from the scene.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3517"><code>v3&#x2F;p5.play.js:3517</code></a>
+		<a href="../files/v3_p5.play.js.html#l3521"><code>v3&#x2F;p5.play.js:3521</code></a>
 		</p>
 
 
@@ -1872,6 +1874,35 @@ object.</p>
 			</div>
 		</div>
 </div>
+<div id="method-stroke" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>stroke</code></span>
+
+		<span class="paren">()</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l3889"><code>v3&#x2F;p5.play.js:3889</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Just like the p5.js stroke function except it also accepts
+a color pallette code.</p>
+</div>
+
+
+
+</div>
 <div id="method-updateSprites" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>updateSprites</code></span>
@@ -1899,7 +1930,7 @@ object.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l3267"><code>v3&#x2F;p5.play.js:3267</code></a>
+		<a href="../files/v3_p5.play.js.html#l3271"><code>v3&#x2F;p5.play.js:3271</code></a>
 		</p>
 
 
@@ -1958,7 +1989,7 @@ loop, unless it was already called in the draw loop.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l3855"><code>v3&#x2F;p5.play.js:3855</code></a>
+        <a href="../files/v3_p5.play.js.html#l3911"><code>v3&#x2F;p5.play.js:3911</code></a>
         </p>
 
 
@@ -1983,7 +2014,7 @@ loop, unless it was already called in the draw loop.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l2580"><code>v3&#x2F;p5.play.js:2580</code></a>
+        <a href="../files/v3_p5.play.js.html#l2581"><code>v3&#x2F;p5.play.js:2581</code></a>
         </p>
 
 
@@ -2008,7 +2039,7 @@ loop, unless it was already called in the draw loop.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l2588"><code>v3&#x2F;p5.play.js:2588</code></a>
+        <a href="../files/v3_p5.play.js.html#l2589"><code>v3&#x2F;p5.play.js:2589</code></a>
         </p>
 
 
@@ -2034,7 +2065,7 @@ when it comes in contact with other sprites or groups.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l3185"><code>v3&#x2F;p5.play.js:3185</code></a>
+        <a href="../files/v3_p5.play.js.html#l3189"><code>v3&#x2F;p5.play.js:3189</code></a>
         </p>
 
 
@@ -2059,7 +2090,7 @@ when it comes in contact with other sprites or groups.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l2627"><code>v3&#x2F;p5.play.js:2627</code></a>
+        <a href="../files/v3_p5.play.js.html#l2628"><code>v3&#x2F;p5.play.js:2628</code></a>
         </p>
 
 
@@ -2073,8 +2104,8 @@ when it comes in contact with other sprites or groups.</p>
 
 
 </div>
-<div id="prop-offsetX" class="property item ">
-    <h3 class="name"><code>offsetX</code></h3>
+<div id="prop-offset.x" class="property item ">
+    <h3 class="name"><code>offset.x</code></h3>
     <span class="type">Unknown</span>
 
 
@@ -2084,7 +2115,7 @@ when it comes in contact with other sprites or groups.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l3117"><code>v3&#x2F;p5.play.js:3117</code></a>
+        <a href="../files/v3_p5.play.js.html#l3118"><code>v3&#x2F;p5.play.js:3118</code></a>
         </p>
 
 
@@ -2097,8 +2128,8 @@ when it comes in contact with other sprites or groups.</p>
 
 
 </div>
-<div id="prop-offsetY" class="property item ">
-    <h3 class="name"><code>offsetY</code></h3>
+<div id="prop-offset.y" class="property item ">
+    <h3 class="name"><code>offset.y</code></h3>
     <span class="type">Unknown</span>
 
 
@@ -2108,7 +2139,7 @@ when it comes in contact with other sprites or groups.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l3127"><code>v3&#x2F;p5.play.js:3127</code></a>
+        <a href="../files/v3_p5.play.js.html#l3128"><code>v3&#x2F;p5.play.js:3128</code></a>
         </p>
 
 
@@ -2132,7 +2163,7 @@ when it comes in contact with other sprites or groups.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l2595"><code>v3&#x2F;p5.play.js:2595</code></a>
+        <a href="../files/v3_p5.play.js.html#l2596"><code>v3&#x2F;p5.play.js:2596</code></a>
         </p>
 
 

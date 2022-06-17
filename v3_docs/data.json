@@ -41,7 +41,7 @@
             "line": 34,
             "description": "What is a sprite? Sprites are ghosts!\n\nVideo game developers use the word sprite to refer to\ncharacters, items, enemies, or any other objects that\nmove above a background.\n\nIn p5.play a sprite can be anything. Sprites have\nproperties such as: position, width, height, and speed.\nThey can be displayed using a simple shape, image, or animation.\n\nBy default sprites have a dynamic physics collider.\nColliders are used to resolve overlaps or collisions\nwith other sprites.\n\nEvery sprite you create is added to the allSprites\ngroup and put on the top layer, in front of all other\npreviously created sprites.\n\nLook at all the examples to learn how to create many different\nkinds of sprites.",
             "example": [
-                "\n\n  let rectangle = new Sprite(x, y, width, height);\n\n  let circle = new Sprite(x, y, radius);\n\n  let line = new Sprite(x, y, [length, angle]);\n\n  let chain = new Sprite(x, y, [length0, angle0, length1, angle1]);"
+                "\n\n  let rectangle = new Sprite(x, y, width, height);\n\n  let circle = new Sprite(x, y, diameter);\n\n  let line = new Sprite(x, y, [length, angle]);\n\n  let chain = new Sprite(x, y, [length0, angle0, length1, angle1]);"
             ],
             "is_constructor": 1,
             "params": [
@@ -62,8 +62,8 @@
                     "type": "Number"
                 },
                 {
-                    "name": "width|radius",
-                    "description": "Width of the placeholder rectangle and of\nthe collider until an image or new collider are set. *OR* If height is not\nset then this parameter becomes the radius of the placeholder circle.",
+                    "name": "width|diameter",
+                    "description": "Width of the placeholder rectangle and of\nthe collider until an image or new collider are set. *OR* If height is not\nset then this parameter becomes the diameter of the placeholder circle.",
                     "type": "Number",
                     "optional": true
                 },
@@ -90,7 +90,7 @@
             "plugin_for": [],
             "extension_for": [],
             "file": "v3/p5.play.js",
-            "line": 1829,
+            "line": 1835,
             "description": "A SpriteAnimation object contains a series of images (p5.Image objects)\nthat can be displayed sequentially.\n\nA sprite can have multiple labeled animations, see Sprite.addAnimation\nand Sprite.changeAnimation, but you can also create animations that\ncan be used without being added to a sprite first.\n\nAn animation can be created either from a list of images or sequentially\nnumbered images. p5.play will try to detect the sequence pattern.\n\nFor example if the image file path is \"image1.png\" and the last frame\nindex is 3 then \"image2.png\" and \"image3.png\" will be loaded as well.",
             "example": [
                 "\n\nlet shapeShifter = new SpriteAnimation(\"dog.png\", \"cat.png\", \"snake.png\");\nlet walking = new SpriteAnimation(\"walking0001.png\", 5);"
@@ -106,7 +106,7 @@
             "plugin_for": [],
             "extension_for": [],
             "file": "v3/p5.play.js",
-            "line": 2391,
+            "line": 2392,
             "description": "Represents a sprite sheet and all it's frames.  To be used with SpriteAnimation,\nor static drawing single frames.\n\n There are two different ways to load a SpriteSheet\n\n1. Given width, height that will be used for every frame and the\n   number of frames to cycle through. The sprite sheet must have a\n   uniform grid with consistent rows and columns.\n\n2. Given an array of frame objects that define the position and\n   dimensions of each frame.  This is Flexible because you can use\n   sprite sheets that don't have uniform rows and columns.",
             "example": [
                 "\n    // Method 1 - Using width, height for each frame and number of frames\n    explode_sprite_sheet = loadSpriteSheet('assets/explode_sprite_sheet.png', 171, 158, 11);\n\n    // Method 2 - Using an array of objects that define each frame\n    var player_frames = loadJSON('assets/tiles.json');\n    player_sprite_sheet = loadSpriteSheet('assets/player_spritesheet.png', player_frames);"
@@ -128,7 +128,7 @@
             "plugin_for": [],
             "extension_for": [],
             "file": "v3/p5.play.js",
-            "line": 2557,
+            "line": 2558,
             "description": "In p5.play groups are collections of sprites with similar behavior.\nFor example a group may contain all the coin sprites that the\nplayer can collect.\n\nGroup extends Array. You can use them in for loops just like arrays\nsince they inherit all the properties of standard arrays such as\ngroup.length\n\nSince groups contain only references, a sprite can be in multiple\ngroups and deleting a group doesn't affect the sprites themselves.\n\nsprite.remove() removes the sprite from all the groups\nit belongs to.",
             "is_constructor": 1
         }
@@ -376,7 +376,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 620,
+            "line": 621,
             "description": "The amount of resistance a sprite has to being moved.",
             "itemtype": "property",
             "name": "drag",
@@ -385,7 +385,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 633,
+            "line": 634,
             "description": "True if the sprite's physics body is dynamic.",
             "itemtype": "property",
             "name": "dynamic",
@@ -394,7 +394,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 646,
+            "line": 647,
             "description": "If true the sprite can not rotate.",
             "itemtype": "property",
             "name": "rotationLocked",
@@ -403,7 +403,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 670,
+            "line": 671,
             "description": "The amount the sprite's physics body resists moving\nwhen rubbing against another physics body.",
             "itemtype": "property",
             "name": "friction",
@@ -412,7 +412,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 687,
+            "line": 688,
             "description": "Use .static instead.",
             "deprecated": true,
             "itemtype": "property",
@@ -421,7 +421,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 706,
+            "line": 707,
             "description": "Set this to true if the sprite goes really fast to prevent\ninaccurate physics simulation.",
             "itemtype": "property",
             "name": "isSuperFast",
@@ -430,7 +430,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 727,
+            "line": 728,
             "description": "True if the sprite's physics body is kinematic.",
             "itemtype": "property",
             "name": "kinematic",
@@ -439,7 +439,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 739,
+            "line": 740,
             "description": "The mass of the sprite's physics body.",
             "itemtype": "property",
             "name": "mass",
@@ -448,14 +448,14 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 753,
+            "line": 754,
             "access": "private",
             "tagname": "",
             "class": "Sprite"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 767,
+            "line": 768,
             "description": "Setting mirrorX to true will mirror the sprite horizontally.",
             "itemtype": "property",
             "name": "mirrorX",
@@ -464,7 +464,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 779,
+            "line": 780,
             "description": "Setting mirrorY to true will mirror the sprite vertically.",
             "itemtype": "property",
             "name": "mirrorY",
@@ -473,7 +473,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 796,
+            "line": 797,
             "description": "The angle of the sprite's rotation, not the direction it is moving.",
             "itemtype": "property",
             "name": "rotation",
@@ -482,7 +482,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 820,
+            "line": 821,
             "description": "The amount of the sprite resists rotating.",
             "itemtype": "property",
             "name": "rotationDrag",
@@ -491,7 +491,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 832,
+            "line": 833,
             "description": "The speed of the sprite's rotation.",
             "itemtype": "property",
             "name": "rotationSpeed",
@@ -500,7 +500,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 868,
+            "line": 869,
             "description": "The sprite's speed.",
             "itemtype": "property",
             "name": "speed",
@@ -509,13 +509,13 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 878,
+            "line": 879,
             "deprecated": true,
             "class": "Sprite"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 884,
+            "line": 885,
             "description": "The sprite's speed.",
             "itemtype": "property",
             "name": "speed",
@@ -531,7 +531,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 900,
+            "line": 901,
             "description": "Is the sprite's physics collider static?",
             "itemtype": "property",
             "name": "static",
@@ -540,7 +540,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 926,
+            "line": 927,
             "description": "The horizontal position of the sprite.",
             "itemtype": "property",
             "name": "x",
@@ -549,7 +549,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 944,
+            "line": 945,
             "description": "The vertical position of the sprite.",
             "itemtype": "property",
             "name": "y",
@@ -558,7 +558,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 962,
+            "line": 963,
             "description": "Set the position vector {x, y}",
             "itemtype": "property",
             "name": "pos",
@@ -567,7 +567,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 972,
+            "line": 973,
             "description": "The width of the sprite.",
             "itemtype": "property",
             "name": "w",
@@ -576,7 +576,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 984,
+            "line": 985,
             "description": "The width of the sprite.",
             "itemtype": "property",
             "name": "width",
@@ -585,7 +585,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 995,
+            "line": 996,
             "description": "The height of the sprite.",
             "itemtype": "property",
             "name": "h",
@@ -594,7 +594,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1007,
+            "line": 1008,
             "description": "The height of the sprite.",
             "itemtype": "property",
             "name": "height",
@@ -603,25 +603,25 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1018,
-            "description": "The radius of a circular sprite.",
+            "line": 1019,
+            "description": "The diameter of a circular sprite.",
             "itemtype": "property",
-            "name": "r",
+            "name": "d",
             "type": "{Number}",
             "class": "Sprite"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1032,
-            "description": "The radius of a circular sprite.",
+            "line": 1033,
+            "description": "The diameter of a circular sprite.",
             "itemtype": "property",
-            "name": "radius",
+            "name": "diameter",
             "type": "{Number}",
             "class": "Sprite"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1044,
+            "line": 1045,
             "description": "Validate convexity. This is a very time consuming operation.",
             "access": "private",
             "tagname": "",
@@ -639,7 +639,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1074,
+            "line": 1075,
             "description": "Updates the sprite. Called automatically at the end of the draw\ncycle.",
             "access": "private",
             "tagname": "",
@@ -647,7 +647,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1098,
+            "line": 1101,
             "description": "Displays the Sprite with rotation and scaling applied before\nthe sprite is drawn.",
             "access": "private",
             "tagname": "",
@@ -655,7 +655,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1128,
+            "line": 1131,
             "description": "Manages the visuals of the sprite. It can be overridden with a\ncustom drawing function. The center of the sprite is (0, 0).",
             "example": [
                 "\nsprite.draw = function() {\n  // an oval\n  ellipse(0,0,20,10);\n}"
@@ -666,14 +666,14 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1149,
+            "line": 1152,
             "access": "private",
             "tagname": "",
             "class": "Sprite"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1179,
+            "line": 1182,
             "description": "Adds an image to the sprite.\nAn image will be considered a one-frame animation.\nThe image should be preloaded in the preload() function using p5 loadImage.\nAnimations require a identifying label (string) to change them.\nThe image is stored in the sprite but not necessarily displayed\nuntil Sprite.changeAnimation(label) is called\n\nUsages:\n- sprite.addImage(label, image);\n- sprite.addImage(image);\n\nIf only an image is passed no label is specified",
             "itemtype": "method",
             "name": "addImage",
@@ -694,7 +694,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1209,
+            "line": 1212,
             "description": "Adds an animation to the sprite. Use this function in the preload p5.js\nfunction. You don't need to name the animation if the sprite will only\nuse one animation. See SpriteAnimation for more information.\n\nUses:\n- sprite.addAnimation(label, animation);\n- sprite.addAnimation(label, firstFrame, lastFrame);\n- sprite.addAnimation(label, frame1, frame2, frame3...);",
             "itemtype": "method",
             "name": "addAnimation",
@@ -714,7 +714,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1248,
+            "line": 1251,
             "description": "Changes the displayed image/animation.\nEquivalent to changeAnimation",
             "itemtype": "method",
             "name": "changeImage",
@@ -729,7 +729,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1259,
+            "line": 1262,
             "description": "Changes the displayed animation. The animation must be added first\nusing the sprite.addAnimation method. The animation could also be\nadded using the group.addAnimation method to a group the sprite\nhas been added to.\n\nSee SpriteAnimation for more control over the sequence.",
             "itemtype": "method",
             "name": "changeAnimation",
@@ -744,8 +744,9 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1292,
+            "line": 1295,
             "description": "Set the velocity vector.",
+            "deprecated": true,
             "params": [
                 {
                     "name": "x",
@@ -762,7 +763,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1302,
+            "line": 1306,
             "description": "Deprecated: set direction and speed separately\n\nSet the speed of the sprite.\nThe action overwrites the current velocity.\nIf direction is not supplied, the current direction is maintained.\nIf direction is not supplied and there is no current velocity, the current\nrotation angle used for the direction.",
             "itemtype": "method",
             "name": "setSpeed",
@@ -784,7 +785,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1321,
+            "line": 1325,
             "description": "Add to the speed of the sprite.\nIf direction is not supplied, the current direction is maintained.\nIf direction is not supplied and there is no current velocity, the current\nrotation angle used for the direction.",
             "itemtype": "method",
             "name": "addSpeed",
@@ -805,7 +806,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1342,
+            "line": 1346,
             "description": "Move a sprite towards a position",
             "itemtype": "method",
             "name": "moveTowards",
@@ -830,7 +831,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1357,
+            "line": 1361,
             "description": "Move the sprite to a destination position",
             "itemtype": "method",
             "name": "move",
@@ -864,7 +865,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1450,
+            "line": 1456,
             "description": "Same as sprite.move",
             "itemtype": "method",
             "name": "moveTo",
@@ -872,7 +873,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1459,
+            "line": 1465,
             "description": "Pushes the sprite toward a point.\nThe force is added to the current velocity.\n\nLegacy method, use move or moveTowards instead.",
             "deprecated": true,
             "params": [
@@ -896,7 +897,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1476,
+            "line": 1482,
             "description": "Rotates the sprite towards a position or angle.",
             "itemtype": "method",
             "name": "rotateTowards",
@@ -916,7 +917,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1489,
+            "line": 1495,
             "description": "Rotates the sprite to an angle with a specified speed.",
             "itemtype": "method",
             "name": "rotate",
@@ -936,7 +937,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1514,
+            "line": 1520,
             "description": "Changes the sprite's animation. Use `addAni` to define the\nanimation(s) first.",
             "itemtype": "method",
             "name": "ani",
@@ -954,7 +955,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1562,
+            "line": 1568,
             "description": "Change the sprite's image",
             "params": [
                 {
@@ -970,7 +971,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1572,
+            "line": 1578,
             "description": "Add an animation.",
             "params": [
                 {
@@ -988,7 +989,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1597,
+            "line": 1603,
             "description": "Add multiple animations",
             "itemtype": "method",
             "name": "addAnis",
@@ -1003,7 +1004,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1610,
+            "line": 1616,
             "description": "Removes the Sprite from the sketch.\nThe removed Sprite will not be drawn or updated anymore.",
             "itemtype": "method",
             "name": "remove",
@@ -1011,7 +1012,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1626,
+            "line": 1632,
             "description": "Adds the sprite to an existing group",
             "itemtype": "method",
             "name": "addToGroup",
@@ -1026,7 +1027,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1639,
+            "line": 1645,
             "description": "Returns the sprite's unique identifier",
             "itemtype": "method",
             "name": "toString",
@@ -1037,7 +1038,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1727,
+            "line": 1733,
             "description": "Checks if the the sprite is colliding with another sprite or a group.\nThe check is performed using the sprite's physics body (colliders).\n\nA callback function can be specified to perform additional operations\nwhen contact occurs. If the target is a group the function will be called\nfor each single sprite colliding. The parameter of the function are\nrespectively the current sprite and the colliding sprite.",
             "example": [
                 "\n    sprite.collide(otherSprite, explosion);\n\n    function explosion(spriteA, spriteB) {\n      spriteA.remove();\n      spriteB.score++;\n    }"
@@ -1061,7 +1062,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1752,
+            "line": 1758,
             "description": "Deprecated, use sprite.collide instead.",
             "deprecated": true,
             "itemtype": "method",
@@ -1082,7 +1083,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1764,
+            "line": 1770,
             "description": "Deprecated, use sprite.collide instead.",
             "deprecated": true,
             "itemtype": "method",
@@ -1103,7 +1104,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1776,
+            "line": 1782,
             "description": "Checks if this sprite is overlapping with another sprite or a group.\nThe check is performed using the sprite's physics body (colliders).\n\nA callback function can be specified to perform additional operations\nwhen contact occurs. If the target is a group the function will be called\nfor each single sprite overlapping. The parameters of the callback function\nare the current sprite and the overlapping sprite.\n\nSince v3, this function only needs to be called once, it doesn't need to be\nused in the p5.js draw loop.",
             "example": [
                 "\n  sprite.overlap(otherSprite, pickup);\n\n  function pickup(spriteA, spriteB) {\n    spriteA.remove();\n    spriteB.itemCount++;\n  }"
@@ -1127,7 +1128,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1818,
+            "line": 1824,
             "description": "Use sprite.animation.name instead.",
             "deprecated": true,
             "return": {
@@ -1137,7 +1138,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1856,
+            "line": 1862,
             "description": "The name of the animation",
             "itemtype": "property",
             "name": "name",
@@ -1146,7 +1147,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1869,
+            "line": 1875,
             "description": "Array of frames (p5.Image)",
             "itemtype": "property",
             "name": "images",
@@ -1155,7 +1156,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1877,
+            "line": 1883,
             "description": "The index of the current frame that the animation is on.",
             "itemtype": "property",
             "name": "frame",
@@ -1164,25 +1165,19 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1889,
+            "line": 1895,
             "description": "The offset is how far the animation should be placed from\nthe location it is played at.",
             "itemtype": "property",
-            "name": "offsetX",
-            "type": "{Number}",
+            "name": "offset",
+            "type": "{Object} x and y keys",
+            "example": [
+                "\noffset.x = 16;"
+            ],
             "class": "SpriteAnimation"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1897,
-            "description": "The offset is how far the animation should be placed from\nthe location it is played at.",
-            "itemtype": "property",
-            "name": "offsetY",
-            "type": "{Number}",
-            "class": "SpriteAnimation"
-        },
-        {
-            "file": "v3/p5.play.js",
-            "line": 1906,
+            "line": 1907,
             "description": "Delay between frames in number of draw cycles.\nIf set to 4 the framerate of the animation would be the\nsketch framerate divided by 4 (60fps = 15fps)",
             "itemtype": "property",
             "name": "frameDelay",
@@ -1192,7 +1187,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1917,
+            "line": 1918,
             "description": "True if the animation is currently playing.",
             "itemtype": "property",
             "name": "playing",
@@ -1202,7 +1197,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1926,
+            "line": 1927,
             "description": "Animation visibility.",
             "itemtype": "property",
             "name": "visible",
@@ -1212,7 +1207,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1935,
+            "line": 1936,
             "description": "If set to false the animation will stop after reaching the last frame",
             "itemtype": "property",
             "name": "looping",
@@ -1222,7 +1217,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 1944,
+            "line": 1945,
             "description": "True if frame changed during the last draw cycle",
             "itemtype": "property",
             "name": "frameChanged",
@@ -1231,21 +1226,21 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2043,
-            "description": "Use offsetX",
+            "line": 2044,
+            "description": "Use offset.x",
             "deprecated": true,
             "class": "SpriteAnimation"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2054,
-            "description": "Use offsetY",
+            "line": 2055,
+            "description": "Use offset.y",
             "deprecated": true,
             "class": "SpriteAnimation"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2066,
+            "line": 2067,
             "description": "Objects are passed by reference so to have different sprites\nusing the same animation you need to clone it.",
             "access": "private",
             "tagname": "",
@@ -1257,7 +1252,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2091,
+            "line": 2092,
             "description": "Draws the animation at coordinate x and y.\nUpdates the frames automatically.",
             "itemtype": "method",
             "name": "draw",
@@ -1284,14 +1279,14 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2140,
+            "line": 2141,
             "access": "private",
             "tagname": "",
             "class": "SpriteAnimation"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2185,
+            "line": 2186,
             "description": "Plays the animation.",
             "itemtype": "method",
             "name": "play",
@@ -1299,7 +1294,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2195,
+            "line": 2196,
             "description": "Stops the animation.",
             "itemtype": "method",
             "name": "stop",
@@ -1307,7 +1302,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2204,
+            "line": 2205,
             "description": "Plays the animation backwards.\nEquivalent to ani.goToFrame(0)",
             "itemtype": "method",
             "name": "rewind",
@@ -1315,7 +1310,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2214,
+            "line": 2215,
             "description": "fire when animation ends",
             "itemtype": "method",
             "name": "onComplete",
@@ -1327,7 +1322,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2224,
+            "line": 2225,
             "description": "Deprecated, change the frame property directly.\n\nChanges the current frame.",
             "deprecated": true,
             "params": [
@@ -1341,7 +1336,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2240,
+            "line": 2241,
             "description": "Goes to the next frame and stops.",
             "itemtype": "method",
             "name": "nextFrame",
@@ -1349,7 +1344,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2253,
+            "line": 2254,
             "description": "Goes to the previous frame and stops.",
             "itemtype": "method",
             "name": "previousFrame",
@@ -1357,7 +1352,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2266,
+            "line": 2267,
             "description": "Plays the animation forward or backward toward a target frame.",
             "itemtype": "method",
             "name": "goToFrame",
@@ -1372,7 +1367,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2286,
+            "line": 2287,
             "description": "Use .frame instead.\n\nReturns the current frame number.",
             "deprecated": true,
             "return": {
@@ -1383,7 +1378,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2298,
+            "line": 2299,
             "description": "Use .lastFrame instead.\n\nReturns the last frame number.",
             "deprecated": true,
             "return": {
@@ -1394,7 +1389,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2314,
+            "line": 2315,
             "description": "Returns the current frame image as p5.Image.",
             "itemtype": "method",
             "name": "getFrameImage",
@@ -1406,7 +1401,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2324,
+            "line": 2325,
             "description": "Returns the frame image at the specified frame number.",
             "itemtype": "method",
             "name": "getImageAt",
@@ -1425,7 +1420,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2335,
+            "line": 2336,
             "description": "Use .w or .width instead.\n\nReturns the current frame width in pixels.\nIf there is no image loaded, returns 1.",
             "deprecated": true,
             "itemtype": "method",
@@ -1438,7 +1433,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2363,
+            "line": 2364,
             "description": "Use .h or .height instead.\n\nReturns the current frame height in pixels.\nIf there is no image loaded, returns 1.",
             "deprecated": true,
             "return": {
@@ -1449,7 +1444,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2456,
+            "line": 2457,
             "description": "Generate the frames data for this sprite sheet based on user params",
             "access": "private",
             "tagname": "",
@@ -1457,7 +1452,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2485,
+            "line": 2486,
             "description": "Draws a specific frame to the canvas.",
             "itemtype": "method",
             "name": "drawFrame",
@@ -1489,7 +1484,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2523,
+            "line": 2524,
             "description": "Objects are passed by reference so to have different sprites\nusing the same animation you need to clone it.",
             "return": {
                 "description": "A clone of the current SpriteSheet",
@@ -1499,7 +1494,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2580,
+            "line": 2581,
             "description": "Keys are the animation label, values are SpriteAnimation objects.",
             "itemtype": "property",
             "name": "animations",
@@ -1508,7 +1503,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2588,
+            "line": 2589,
             "description": "Contains all the collision callback functions for this sprite\nwhen it comes in contact with other sprites or groups.",
             "itemtype": "property",
             "name": "collides",
@@ -1516,7 +1511,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2595,
+            "line": 2596,
             "description": "Contains all the overlap callback functions for this sprite\nwhen it comes in contact with other sprites or groups.",
             "itemtype": "property",
             "name": "overlaps",
@@ -1524,7 +1519,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2627,
+            "line": 2628,
             "description": "The default layer for sprites in the group.",
             "itemtype": "property",
             "name": "layer",
@@ -1532,7 +1527,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2733,
+            "line": 2734,
             "description": "Checks if a sprite in the group is colliding with another sprite or a group.\nThe check is performed using the sprite's physics body (colliders).\n\nA callback function can be specified to perform additional operations\nwhen contact occurs. If the target is a group the function will be called\nfor each single sprite colliding. The parameter of the function are\nrespectively the current sprite and the colliding sprite.\n\nSince v3, this function only needs to be called once, it doesn't need to be\nused in the p5.js draw loop.",
             "example": [
                 "\n    group.collide(otherSprite, explosion);\n\n    function explosion(spriteA, spriteB) {\n      spriteA.remove();\n      spriteB.score++;\n    }"
@@ -1556,7 +1551,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2761,
+            "line": 2762,
             "description": "Deprecated, use group.collide instead.",
             "deprecated": true,
             "itemtype": "method",
@@ -1577,7 +1572,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2773,
+            "line": 2774,
             "description": "Deprecated, use group.collide instead.",
             "deprecated": true,
             "itemtype": "method",
@@ -1598,7 +1593,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2785,
+            "line": 2786,
             "description": "Checks if a sprite in the group is overlapping with another sprite or a group.\nThe check is performed using the sprite's physics body (colliders).\n\nA callback function can be specified to perform additional operations\nwhen contact occurs. If the target is a group the function will be called\nfor each single sprite overlapping. The parameter of the function are\nrespectively the current sprite and the overlapping sprite.\n\nSince v3, this function only needs to be called once, it doesn't need to be\nused in the p5.js draw loop.",
             "example": [
                 "\n    group.overlap(otherSprite, pickup);\n\n    function pickup(spriteA, spriteB) {\n      spriteA.remove();\n      spriteB.itemCount++;\n    }"
@@ -1622,7 +1617,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2813,
+            "line": 2814,
             "description": "Gets the member at index i.",
             "deprecated": true,
             "itemtype": "method",
@@ -1638,7 +1633,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2824,
+            "line": 2825,
             "description": "Checks if the group contains a sprite.",
             "itemtype": "method",
             "name": "contains",
@@ -1657,7 +1652,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2835,
+            "line": 2836,
             "description": "Adds a sprite to the group. Returns true if the sprite was added\nbecause it was not already in the group.",
             "itemtype": "method",
             "name": "push",
@@ -1672,7 +1667,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2854,
+            "line": 2855,
             "description": "Adds a sprite to the group. Returns true if the sprite was added\nbecause it was not already in the group.",
             "itemtype": "method",
             "name": "add",
@@ -1687,7 +1682,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2865,
+            "line": 2866,
             "description": "Same as group.length",
             "itemtype": "method",
             "name": "size",
@@ -1695,7 +1690,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2874,
+            "line": 2875,
             "description": "Returns the group's unique identifier.",
             "return": {
                 "description": "groupID",
@@ -1705,7 +1700,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2883,
+            "line": 2884,
             "description": "Remove sprites that go outside the culling boundary",
             "itemtype": "method",
             "name": "cull",
@@ -1743,7 +1738,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2927,
+            "line": 2928,
             "description": "Removes all the sprites in the group\nfrom the scene.",
             "itemtype": "method",
             "name": "removeSprites",
@@ -1751,7 +1746,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2937,
+            "line": 2938,
             "description": "Removes all the sprites in the group\nfrom the scene.",
             "itemtype": "method",
             "name": "removeAll",
@@ -1759,7 +1754,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2949,
+            "line": 2950,
             "description": "Removes a sprite from the group.\nDoes not remove the actual sprite, only the reference.",
             "itemtype": "method",
             "name": "remove",
@@ -1778,7 +1773,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2982,
+            "line": 2983,
             "description": "Returns the highest depth in a group",
             "itemtype": "method",
             "name": "maxDepth",
@@ -1790,7 +1785,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 2997,
+            "line": 2998,
             "description": "Returns the lowest depth in a group",
             "itemtype": "method",
             "name": "minDepth",
@@ -1802,7 +1797,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3013,
+            "line": 3014,
             "description": "Adds an image to the Group.\nAn image will be considered a one-frame animation.\nThe image should be preloaded in the preload() function using p5 loadImage.\nAnimations require a identifying label (string) to change them.\nThe image is stored in the Group but not necessarily displayed\nuntil Sprite.changeAnimation(label) is called\n\nUsages:\n- group.addImage(label, image);\n- group.addImage(image);\n\nIf only an image is passed no label is specified",
             "itemtype": "method",
             "name": "addImage",
@@ -1823,7 +1818,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3042,
+            "line": 3043,
             "description": "Adds an animation to the group. This function should be used in\nthe preload p5.js function. You don't need to name the animation if\nthe sprites in the group will only use one animation. See SpriteAnimation\nfor more information.\n\nUses:\n- group.addAnimation(label, animation);\n- group.addAnimation(label, firstFrame, lastFrame);\n- group.addAnimation(label, frame1, frame2, frame3...);",
             "itemtype": "method",
             "name": "addAnimation",
@@ -1843,27 +1838,27 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3101,
+            "line": 3102,
             "description": "World",
             "class": "Group"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3117,
+            "line": 3118,
             "itemtype": "property",
-            "name": "offsetX",
+            "name": "offset.x",
             "class": "Group"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3127,
+            "line": 3128,
             "itemtype": "property",
-            "name": "offsetY",
+            "name": "offset.y",
             "class": "Group"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3185,
+            "line": 3189,
             "description": "Gravity vector",
             "itemtype": "property",
             "name": "gravity",
@@ -1871,7 +1866,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3215,
+            "line": 3219,
             "access": "private",
             "tagname": "",
             "params": [
@@ -1898,7 +1893,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3259,
+            "line": 3263,
             "itemtype": "method",
             "name": "createTiles",
             "params": [
@@ -1912,7 +1907,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3267,
+            "line": 3271,
             "description": "This function is automatically called at the end of the p5.js draw\nloop, unless it was already called in the draw loop.",
             "itemtype": "method",
             "name": "updateSprites",
@@ -1937,7 +1932,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3301,
+            "line": 3305,
             "description": "Returns the sprite at",
             "itemtype": "method",
             "name": "getSpriteAt",
@@ -1960,7 +1955,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3498,
+            "line": 3502,
             "description": "Gets a color from a color palette",
             "itemtype": "method",
             "name": "colorPal",
@@ -1983,7 +1978,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3517,
+            "line": 3521,
             "description": "Create pixel art images from a string. Each character in the\ninput string represents a color value defined in the palette\nobject.",
             "itemtype": "method",
             "name": "spriteArt",
@@ -2014,7 +2009,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3572,
+            "line": 3576,
             "description": "This function is called automatically at the end of the p5.js draw\nloop unless it was already called in the draw loop.",
             "itemtype": "method",
             "name": "drawSprites",
@@ -2029,7 +2024,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3585,
+            "line": 3589,
             "description": "Creates a new sprite.",
             "return": {
                 "description": "",
@@ -2039,7 +2034,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3594,
+            "line": 3598,
             "description": "Creates a new group of sprites.",
             "return": {
                 "description": "",
@@ -2049,7 +2044,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3603,
+            "line": 3607,
             "description": "Loads a Sprite Sheet.\nUse this in the preload p5.js function.",
             "itemtype": "method",
             "name": "loadSpriteSheet",
@@ -2061,7 +2056,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3614,
+            "line": 3618,
             "description": "Loads an animation.\nUse this in the preload p5.js function.",
             "itemtype": "method",
             "name": "loadAnimation",
@@ -2073,7 +2068,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3625,
+            "line": 3629,
             "description": "TODO fix this function",
             "params": [
                 {
@@ -2109,7 +2104,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3674,
+            "line": 3678,
             "description": "Displays an animation. Similar to the p5.js image function.",
             "itemtype": "method",
             "name": "animation",
@@ -2134,7 +2129,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3687,
+            "line": 3691,
             "description": "Delay",
             "params": [
                 {
@@ -2154,7 +2149,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3710,
+            "line": 3714,
             "description": "Delay",
             "params": [
                 {
@@ -2174,7 +2169,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3725,
+            "line": 3729,
             "description": "Awaitable function for playing sounds.",
             "itemtype": "method",
             "name": "play",
@@ -2193,7 +2188,7 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3782,
+            "line": 3786,
             "description": "Get the keyCode of a key",
             "itemtype": "method",
             "name": "getKeyCode",
@@ -2212,8 +2207,8 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3802,
-            "description": "Check if key is down",
+            "line": 3806,
+            "description": "Check if key is down.",
             "itemtype": "method",
             "name": "keyIsDown",
             "params": [
@@ -2231,24 +2226,45 @@
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3813,
-            "description": "Alternate for keyIsDown",
-            "itemtype": "method",
-            "name": "isKeyDown",
-            "class": "Group"
-        },
-        {
-            "file": "v3/p5.play.js",
-            "line": 3822,
-            "description": "Use keyIsDown instead",
+            "line": 3817,
+            "description": "Use keyIsDown instead.",
             "deprecated": true,
-            "itemtype": "method",
-            "name": "keyDown",
             "class": "Group"
         },
         {
             "file": "v3/p5.play.js",
-            "line": 3855,
+            "line": 3826,
+            "description": "Use keyIsDown instead.",
+            "deprecated": true,
+            "class": "Group"
+        },
+        {
+            "file": "v3/p5.play.js",
+            "line": 3853,
+            "description": "Just like the p5.js background function except it also accepts\na color pallette code.",
+            "itemtype": "method",
+            "name": "background",
+            "class": "Group"
+        },
+        {
+            "file": "v3/p5.play.js",
+            "line": 3871,
+            "description": "Just like the p5.js fill function except it also accepts\na color pallette code.",
+            "itemtype": "method",
+            "name": "fill",
+            "class": "Group"
+        },
+        {
+            "file": "v3/p5.play.js",
+            "line": 3889,
+            "description": "Just like the p5.js stroke function except it also accepts\na color pallette code.",
+            "itemtype": "method",
+            "name": "stroke",
+            "class": "Group"
+        },
+        {
+            "file": "v3/p5.play.js",
+            "line": 3911,
             "description": "A group of all the sprites.",
             "itemtype": "property",
             "name": "allSprites",
@@ -6388,87 +6404,87 @@
     "warnings": [
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1044"
+            "line": " v3/p5.play.js:1045"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1357"
+            "line": " v3/p5.play.js:1361"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1514"
+            "line": " v3/p5.play.js:1520"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1562"
+            "line": " v3/p5.play.js:1568"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1639"
+            "line": " v3/p5.play.js:1645"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:1818"
+            "line": " v3/p5.play.js:1824"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:2874"
+            "line": " v3/p5.play.js:2875"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3215"
+            "line": " v3/p5.play.js:3219"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3301"
+            "line": " v3/p5.play.js:3305"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3498"
+            "line": " v3/p5.play.js:3502"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3517"
+            "line": " v3/p5.play.js:3521"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3585"
+            "line": " v3/p5.play.js:3589"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3594"
+            "line": " v3/p5.play.js:3598"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3603"
+            "line": " v3/p5.play.js:3607"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3614"
+            "line": " v3/p5.play.js:3618"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3625"
+            "line": " v3/p5.play.js:3629"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3687"
+            "line": " v3/p5.play.js:3691"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3710"
+            "line": " v3/p5.play.js:3714"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3725"
+            "line": " v3/p5.play.js:3729"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3782"
+            "line": " v3/p5.play.js:3786"
         },
         {
             "message": "replacing incorrect tag: returns with return",
-            "line": " v3/p5.play.js:3802"
+            "line": " v3/p5.play.js:3806"
         },
         {
             "message": "unknown tag: license",
@@ -6724,119 +6740,127 @@
         },
         {
             "message": "Missing item type",
-            "line": " v3/p5.play.js:753"
+            "line": " v3/p5.play.js:754"
         },
         {
             "message": "Missing item type",
-            "line": " v3/p5.play.js:878"
+            "line": " v3/p5.play.js:879"
         },
         {
             "message": "Missing item type\nValidate convexity. This is a very time consuming operation.",
-            "line": " v3/p5.play.js:1044"
+            "line": " v3/p5.play.js:1045"
         },
         {
             "message": "Missing item type\nUpdates the sprite. Called automatically at the end of the draw\ncycle.",
-            "line": " v3/p5.play.js:1074"
+            "line": " v3/p5.play.js:1075"
         },
         {
             "message": "Missing item type\nDisplays the Sprite with rotation and scaling applied before\nthe sprite is drawn.",
-            "line": " v3/p5.play.js:1098"
+            "line": " v3/p5.play.js:1101"
         },
         {
             "message": "Missing item type",
-            "line": " v3/p5.play.js:1149"
+            "line": " v3/p5.play.js:1152"
         },
         {
             "message": "Missing item type\nSet the velocity vector.",
-            "line": " v3/p5.play.js:1292"
+            "line": " v3/p5.play.js:1295"
         },
         {
             "message": "Missing item type\nPushes the sprite toward a point.\nThe force is added to the current velocity.\n\nLegacy method, use move or moveTowards instead.",
-            "line": " v3/p5.play.js:1459"
+            "line": " v3/p5.play.js:1465"
         },
         {
             "message": "Missing item type\nChange the sprite's image",
-            "line": " v3/p5.play.js:1562"
+            "line": " v3/p5.play.js:1568"
         },
         {
             "message": "Missing item type\nAdd an animation.",
-            "line": " v3/p5.play.js:1572"
+            "line": " v3/p5.play.js:1578"
         },
         {
             "message": "Missing item type\nUse sprite.animation.name instead.",
-            "line": " v3/p5.play.js:1818"
+            "line": " v3/p5.play.js:1824"
         },
         {
-            "message": "Missing item type\nUse offsetX",
-            "line": " v3/p5.play.js:2043"
+            "message": "Missing item type\nUse offset.x",
+            "line": " v3/p5.play.js:2044"
         },
         {
-            "message": "Missing item type\nUse offsetY",
-            "line": " v3/p5.play.js:2054"
+            "message": "Missing item type\nUse offset.y",
+            "line": " v3/p5.play.js:2055"
         },
         {
             "message": "Missing item type\nObjects are passed by reference so to have different sprites\nusing the same animation you need to clone it.",
-            "line": " v3/p5.play.js:2066"
+            "line": " v3/p5.play.js:2067"
         },
         {
             "message": "Missing item type",
-            "line": " v3/p5.play.js:2140"
+            "line": " v3/p5.play.js:2141"
         },
         {
             "message": "Missing item type\nDeprecated, change the frame property directly.\n\nChanges the current frame.",
-            "line": " v3/p5.play.js:2224"
+            "line": " v3/p5.play.js:2225"
         },
         {
             "message": "Missing item type\nUse .frame instead.\n\nReturns the current frame number.",
-            "line": " v3/p5.play.js:2286"
+            "line": " v3/p5.play.js:2287"
         },
         {
             "message": "Missing item type\nUse .lastFrame instead.\n\nReturns the last frame number.",
-            "line": " v3/p5.play.js:2298"
+            "line": " v3/p5.play.js:2299"
         },
         {
             "message": "Missing item type\nUse .h or .height instead.\n\nReturns the current frame height in pixels.\nIf there is no image loaded, returns 1.",
-            "line": " v3/p5.play.js:2363"
+            "line": " v3/p5.play.js:2364"
         },
         {
             "message": "Missing item type\nGenerate the frames data for this sprite sheet based on user params",
-            "line": " v3/p5.play.js:2456"
+            "line": " v3/p5.play.js:2457"
         },
         {
             "message": "Missing item type\nObjects are passed by reference so to have different sprites\nusing the same animation you need to clone it.",
-            "line": " v3/p5.play.js:2523"
+            "line": " v3/p5.play.js:2524"
         },
         {
             "message": "Missing item type\nReturns the group's unique identifier.",
-            "line": " v3/p5.play.js:2874"
+            "line": " v3/p5.play.js:2875"
         },
         {
             "message": "Missing item type\nWorld",
-            "line": " v3/p5.play.js:3101"
+            "line": " v3/p5.play.js:3102"
         },
         {
             "message": "Missing item type",
-            "line": " v3/p5.play.js:3215"
+            "line": " v3/p5.play.js:3219"
         },
         {
             "message": "Missing item type\nCreates a new sprite.",
-            "line": " v3/p5.play.js:3585"
+            "line": " v3/p5.play.js:3589"
         },
         {
             "message": "Missing item type\nCreates a new group of sprites.",
-            "line": " v3/p5.play.js:3594"
+            "line": " v3/p5.play.js:3598"
         },
         {
             "message": "Missing item type\nTODO fix this function",
-            "line": " v3/p5.play.js:3625"
+            "line": " v3/p5.play.js:3629"
         },
         {
             "message": "Missing item type\nDelay",
-            "line": " v3/p5.play.js:3687"
+            "line": " v3/p5.play.js:3691"
         },
         {
             "message": "Missing item type\nDelay",
-            "line": " v3/p5.play.js:3710"
+            "line": " v3/p5.play.js:3714"
+        },
+        {
+            "message": "Missing item type\nUse keyIsDown instead.",
+            "line": " v3/p5.play.js:3817"
+        },
+        {
+            "message": "Missing item type\nUse keyIsDown instead.",
+            "line": " v3/p5.play.js:3826"
         },
         {
             "message": "Missing item type\nPlanck.js v1.0.0-alpha.4",
