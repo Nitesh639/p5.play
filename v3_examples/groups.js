@@ -1,5 +1,5 @@
 // Sprite Groups
-// different groups are drawn in a diffent order and accessed as arrays
+// different groups are drawn in a different order and accessed as arrays
 
 let clouds, ghosts, asterisk;
 
@@ -20,9 +20,9 @@ function preload() {
 	ghosts.animation.frameDelay = 30;
 
 	asterisk = new Sprite(0, 0);
+	asterisk.layer = 2;
 	asterisk.addAnimation('assets/asterisk_normal0001.png', 3);
 	asterisk.animation.frameDelay = 8;
-	asterisk.layer = 2;
 }
 
 function setup() {
@@ -35,9 +35,9 @@ function setup() {
 	for (let i = 0; i < 6; i++) {
 		// You can use sprite groups to easily create sprites that have
 		// the same traits as other sprites in the group.
-		ghosts.sprite(random(0, width), random(0, height));
+		new ghosts.Sprite(random(0, width), random(0, height));
 
-		let cloud = clouds.sprite(random(0, width), random(0, height));
+		let cloud = new clouds.Sprite(random(0, width), random(0, height));
 		// set a rotation speed
 		cloud.rotationSpeed = -2;
 	}
