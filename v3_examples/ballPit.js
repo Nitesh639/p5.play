@@ -20,12 +20,12 @@ function setup() {
 	bigCircles = new circles.Group();
 	bigCircles.diameter = 50;
 	bigCircles.mass = PI * 250;
-	bigCircles.speed = 2;
+	bigCircles.speed = 3;
 
 	littleCircles = new circles.Group();
 	littleCircles.diameter = 5;
 	littleCircles.mass = PI * 25;
-	littleCircles.speed = () => random(0, 1);
+	littleCircles.speed = 0;
 
 	for (let i = 0; i < numOfBigCircles; i++) {
 		new bigCircles.Sprite();
@@ -49,10 +49,15 @@ function draw() {
 	status();
 }
 
+function mousePressed() {
+	circles.direction = 90;
+}
+
 function status() {
 	// planck provides a fast and fairly accurate simulation of physics
 	// for general use. In this specific experiment however total momentum
-	// should remain the same but it doesn't due to planck's inaccuracies
+	// should remain the same (without changing the direction of circles)
+	// over a long period of time but it doesn't due to planck's inaccuracies
 	// a lot of momentum is lost in the beginning and gradually overtime
 	// it rises. Visually the experiment still looks good though!
 	let tm = 0;

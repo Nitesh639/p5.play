@@ -10,8 +10,8 @@ function preload() {
 
 	boxes = new Group();
 	boxes.addAnimation('assets/box0001.png', 3);
-	boxes.collider = 'static';
 	boxes.animation.frameDelay = 20;
+	boxes.collider = 'static';
 
 	dots = new Group();
 	dots.addAnimation('assets/small_circle0001.png', 3);

@@ -12,6 +12,7 @@ function preload() {
 	//     addAnimation(startFramePath, lastFrameIndex)
 	clouds.addAnimation('assets/cloud_pulsing0001.png', 7);
 	clouds.animation.frameDelay = 40;
+	clouds.rotationSpeed = -2;
 
 	ghosts = new Group();
 	ghosts.layer = 1;
@@ -37,9 +38,7 @@ function setup() {
 		// the same traits as other sprites in the group.
 		new ghosts.Sprite(random(0, width), random(0, height));
 
-		let cloud = new clouds.Sprite(random(0, width), random(0, height));
-		// set a rotation speed
-		cloud.rotationSpeed = -2;
+		new clouds.Sprite(random(0, width), random(0, height));
 	}
 }
 
