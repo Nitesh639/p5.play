@@ -9,15 +9,13 @@ function setup() {
 	gridSize = 32;
 	world = new World(0, 0, gridSize);
 
+	allSprites.rotationLocked = true;
+
 	player = new Sprite(1, 1);
 
-	playerAnis = {};
-
-	player.fixedRotation = true;
-
-	new Sprite(4, 5).fixedRotation = true;
-	new Sprite(3, 2).fixedRotation = true;
-	new Sprite(6, 0).fixedRotation = true;
+	new Sprite(4, 5);
+	new Sprite(3, 2);
+	new Sprite(6, 0);
 }
 
 function draw() {
@@ -31,16 +29,16 @@ function draw() {
 }
 
 function keyPressed() {
-	if (key == 'ArrowUp') {
+	if (key == 'w') {
 		player.move('up');
 	}
-	if (key == 'ArrowDown') {
+	if (key == 's') {
 		player.move('down');
 	}
-	if (key == 'ArrowLeft') {
+	if (key == 'a') {
 		player.move('left');
 	}
-	if (key == 'ArrowRight') {
+	if (key == 'd') {
 		player.move('right');
 	}
 }

@@ -5,13 +5,14 @@ let s1, s2;
 
 function setup() {
 	createCanvas(800, 400);
-	s1 = createSprite(width / 2, height / 2, 200, 200);
+
+	s1 = new Sprite(width / 2, height / 2, 200, 200);
 
 	s1.onMouseOver = function () {
 		this.rotation += 10;
 	};
 
-	s2 = createSprite(30, 30, 20, 20);
+	s2 = new Sprite(30, 30, 20, 20);
 
 	s2.onMouseOver = function () {
 		this.rotation += 10;
@@ -19,7 +20,7 @@ function setup() {
 }
 
 function draw() {
-	background('#FFFFFF');
+	background(255);
 
 	camera.position.x++;
 
