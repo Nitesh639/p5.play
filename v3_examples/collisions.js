@@ -15,7 +15,7 @@ function preload() {
 
 	cloud = createSprite(600, 200, 100);
 	cloud.addAnimation('assets/cloud_breathing0001.png', 9);
-	cloud.animation.frameDelay = 10;
+	cloud.ani.frameDelay = 10;
 	// higher drag increases the force required to displace a sprite
 	cloud.drag = 100;
 	// increasing rotationDrag or angularDrag increases the force
@@ -39,9 +39,9 @@ function draw() {
 	asterisk.moveTowards(mouseX, mouseY);
 
 	if (asterisk.overlap(circle)) {
-		asterisk.ani('round');
+		asterisk.ani = 'round';
 	} else {
-		asterisk.ani('default');
+		asterisk.ani = 'default';
 	}
 
 	// if debug is set to true the sprite's physic's body, center,

@@ -15,7 +15,7 @@ function preload() {
 	ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 7);
 	// offX and offY is the distance of animation from the center of the sprite
 	// in this case since the animations have different heights
-	ghost.animation.offY = 18;
+	ghost.ani.offY = 18;
 
 	ghost.addAnimation('moving', 'assets/ghost_walk0001.png', 4);
 
@@ -31,24 +31,24 @@ function draw() {
 
 	// if mouse is to the left
 	if (mouseX < ghost.x - 10) {
-		ghost.ani('moving');
+		ghost.ani = 'moving';
 		ghost.mirrorX = true; // flip horizontally
 		ghost.velocity.x = -2;
 	} else if (mouseX > ghost.x + 10) {
 		// if mouse is to the right
-		ghost.ani('moving');
+		ghost.ani = 'moving';
 		ghost.mirrorX = false; // unflip
 		ghost.velocity.x = 2;
 	} else {
 		// else when close to the mouse, don't move
-		ghost.ani('floating');
+		ghost.ani = 'floating';
 		ghost.velocity.x = 0;
 	}
 
 	if (mouseIsPressed) {
 		// the rotation is not part of the spinning animation
 		ghost.rotation -= 10;
-		ghost.ani('spinning');
+		ghost.ani = 'spinning';
 	} else {
 		ghost.rotation = 0;
 	}

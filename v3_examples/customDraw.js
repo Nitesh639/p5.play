@@ -16,7 +16,7 @@ function setup() {
 	// Sometimes image sequences are not enough and you may want to
 	// use p5's drawing function while retaining the built-in features of the
 	// sprite class
-	stretchy = createSprite(400, 200, 10, 10);
+	stretchy = new Sprite(400, 200, 10, 10);
 
 	// To do so you can override (overwrite) the draw() function of the sprite
 	// and make it display anything you want in its current position.

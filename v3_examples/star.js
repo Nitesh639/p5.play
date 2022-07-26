@@ -1,5 +1,5 @@
 function setup() {
-	createCanvas(800, 400);
+	createCanvas(800, 200);
 
 	// 12 is the maximum number of sides a polygon
 	// can have in planck.js
@@ -7,14 +7,11 @@ function setup() {
 
 	// draws a star
 	let x = width * 0.5;
-	let y = height * 0.25;
+	let y = height * 0.5;
 	let len = (width / sides) * (1 / sides);
 	let angle = 360 / sides;
-	//          [length, angle, repeat]
-	new Sprite(x, y, [len, angle, sides]);
 
 	// shows the steps for drawing stars
-	y = height * 0.75;
 	for (let i = 1; i <= sides; i++) {
 		x = width * (((i - 0.5) * 1) / sides);
 		new Sprite(x, y, [len, angle * 2, len, -angle, i]);

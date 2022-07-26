@@ -12,33 +12,33 @@ let showGreenRect = 0;
 function preload() {
 	walls = new Group();
 	walls.addAnimation('box', 'assets/box0001.png', 3);
-	walls.animations.box.frameDelay = 16;
+	walls.ani.frameDelay = 16;
 	walls.addAnimation('small_platform', 'assets/small_platform0001.png', 3);
-	walls.animations.small_platform.frameDelay = 16;
+	walls.ani.frameDelay = 16;
 	walls.collider = 'static';
 
 	dots = new Group();
 	dots.shape = 'circle';
 	dots.bounciness = 1;
 
-	pinkDots = dots.subGroup();
+	pinkDots = new dots.Group();
 	pinkDots.addAnimation('assets/small_circle0001.png', 3);
-	pinkDots.animation.frameDelay = 30;
+	pinkDots.ani.frameDelay = 30;
 
-	greenDots = dots.subGroup();
+	greenDots = new dots.Group();
 	greenDots.addAnimation('assets/small_circle0004.png', 6);
-	greenDots.animation.frameDelay = 30;
+	greenDots.ani.frameDelay = 30;
 }
 
 function setup() {
 	createCanvas(800, 400);
 
 	// top and bottom walls
-	walls.sprite('small_platform', width / 2, 100);
-	walls.sprite('small_platform', width / 2, height - 100);
+	new walls.Sprite('small_platform', width / 2, 100);
+	new walls.Sprite('small_platform', width / 2, height - 100);
 	// left and right walls
-	walls.sprite('box', 200, height / 2);
-	walls.sprite('box', width - 200, height / 2);
+	new walls.Sprite('box', 200, height / 2);
+	new walls.Sprite('box', width - 200, height / 2);
 
 	makeDots();
 }
@@ -49,11 +49,11 @@ function makeDots() {
 
 	// make 5 pink dots in a row
 	for (let i = 0; i < 5; i++) {
-		pinkDots.sprite(hw + 40 * i - 80, height * 0.45);
+		new pinkDots.Sprite(hw + 40 * i - 80, height * 0.45);
 	}
 	// make 5 green dots in a row
 	for (let i = 0; i < 5; i++) {
-		greenDots.sprite(hw + 40 * i - 80, height * 0.55);
+		new greenDots.Sprite(hw + 40 * i - 80, height * 0.55);
 	}
 }
 

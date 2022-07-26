@@ -19,42 +19,33 @@ function setup() {
 
 	//I can assign functions to be called upon specific mouse events
 	//within the function "this" will reference the sprite that triggered the event
-	asterisk.onMouseOver = function () {
-		this.changeAnimation('stretch');
+	asterisk.mouseOver = () => {
+		asterisk.ani = 'stretch';
 	};
 
-	asterisk.onMouseOut = function () {
-		this.changeAnimation('normal');
+	asterisk.mouseOut = () => {
+		asterisk.ani = 'default';
 	};
 
-	asterisk.onMousePressed = function () {
-		this.changeAnimation('transform');
-		this.animation.goToFrame(this.animation.getLastFrame());
-		if (draggedSprite == null) {
-			draggedSprite = this;
-		}
+	asterisk.mousePressed = () => {
+		asterisk.ani = 'transform';
+		asterisk.ani.looping = false;
+		asterisk.ani.goToFrame(asterisk.animation.lastFrame);
 	};
 
-	asterisk.onMouseReleased = function () {
-		this.changeAnimation('transform');
-		this.animation.goToFrame(0);
-		if (draggedSprite == this) {
-			draggedSprite = null;
-		}
+	asterisk.mouseReleased = () => {
+		asterisk.ani = ['transform', 'default'];
+		asterisk.ani.looping = false;
+		asterisk.ani.goToFrame(0);
 	};
 }
 
 function draw() {
 	background(255);
 
-	if (draggedSprite != null) {
-		draggedSprite.position.x = mouseX;
-		draggedSprite.position.y = mouseY;
-	}
-
 	//if a sprite is mouseActive true I can check if the mouse is over its collider
 	//and if the button is pressed
-	if (ghost.mouseIsOver) ghost.rotation -= 10;
+	if (ghost.mouseIsOver) ghost.rotation -= 5;
 
 	ghost.visible = !ghost.mouseIsPressed;
 }

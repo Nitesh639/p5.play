@@ -33,7 +33,7 @@ let examples = {
 		culling: 'Culling offscreen sprites'
 	},
 	'User Input': {
-		mouseEvents: 'Mouse events on sprites [TODO]',
+		mouseEvents: 'Mouse events on sprites',
 		keyPresses: 'Keyboard and mouse input [TODO]'
 	},
 	Advanced: {
