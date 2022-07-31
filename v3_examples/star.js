@@ -1,4 +1,4 @@
-function setup() {
+async function setup() {
 	createCanvas(800, 200);
 
 	// 12 is the maximum number of sides a polygon

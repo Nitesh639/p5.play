@@ -139,7 +139,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			/**
 			 * If false, animations that are stopped before they are completed,
-			 * typically by a call to sprite.changeAnimation, will start at the frame
+			 * typically by a call to sprite.changeAni, will start at the frame
 			 * they were stopped at. If true, animations will always start playing from
 			 * frame 0 unless specified by the user in a separate anim.changeFrame
 			 * call.
@@ -365,13 +365,15 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				if (ani instanceof p5.Image) {
 					w ??= ani.width;
 					if (this.shape != 'circle') h ??= ani.height;
-					this.addImage(ani);
+					this.addAni(ani);
 				} else {
 					if (typeof ani == 'string') this.changeAni(ani);
 					else this._animation = ani;
-					w ??= this.animation.width / world.tileSize;
-					if (this.shape != 'circle') h ??= this.animation.height / world.tileSize;
+					w ??= this.animation.width;
+					if (this.shape != 'circle') h ??= this.animation.height;
 				}
+				if (w == 1) w = null;
+				if (h == 1) h = null;
 			}
 
 			this.layer = group.layer;
@@ -382,8 +384,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				collider = 'dynamic';
 			}
 
-			x ??= 0 || group.x;
-			y ??= 0 || group.y;
+			x ??= group.x || 0;
+			y ??= group.y || 0;
 			w ??= group.w || group.width || group.diameter;
 			h ??= group.h || group.height;
 
@@ -398,8 +400,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			} else {
 				this.x = x;
 				this.y = y;
-				this.w = w;
-				this.h = h;
+				this.w = w || (world.tileSize > 1 ? 1 : 100);
+				this.h = h || this.w;
 			}
 
 			this.previousPosition = { x, y };
@@ -605,24 +607,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * In p5.play v3 there is no need for users to use this method.
-		 *
-		 * @deprecated
-		 */
-		setDefaultCollider() {
-			this.addCollider();
-		}
-
-		/**
-		 * Use sprite.addCollider instead.
-		 *
-		 * @deprecated
-		 */
-		setCollider(shape, x, y, w, h) {
-			this.addCollider(x, y, w, h);
-		}
-
-		/**
 		 * Removes the physics body collider from the sprite.
 		 *
 		 * Avoid using this method. It is more efficient to set the physics
@@ -667,12 +651,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.changeAni(val);
 		}
 
-		get anim() {
-			return this._animation;
-		}
-
-		set anim(val) {
-			this.changeAni(val);
+		get anis() {
+			return this.animations;
 		}
 
 		/**
@@ -820,9 +800,23 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.body.setFixedRotation(val);
 		}
 
+		/**
+		 * Returns the first node in a linked list of the planck physics
+		 * body's fixtures.
+		 *
+		 * @private
+		 * @property fixture
+		 */
 		get fixture() {
 			return this.fixtureList;
 		}
+		/**
+		 * Returns the first node in a linked list of the planck physics
+		 * body's fixtures.
+		 *
+		 * @private
+		 * @property fixtureList
+		 */
 		get fixtureList() {
 			return this.body.getFixtureList();
 		}
@@ -1011,28 +1005,20 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.body) this.body.setAngularVelocity(val);
 			else this._rotationSpeed = val;
 		}
-		// get physicsBody() {
-		// 	return this._physicsBody;
-		// }
-		// set physicsBody(val) {
-		// 	if (val == 'none') {
-		// 		this.removeCollider();
-		// 	} else if (val == 'static') {
-		// 		this.static = true;
-		// 	} else if (val == 'kinematic') {
-		// 		this.kinematic = true;
-		// 	} else if (val == 'dynamic') {
-		// 		this.dynamic = true;
-		// 	}
-		// }
-		// get sensor() {
-		// 	return this.body.m_fixtureList.isSensor();
-		// }
-		// set sensor(val) {
-		// 	for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
-		// 		fxt.setSensor(val);
-		// 	}
-		// }
+
+		get scale() {
+			return this._scale;
+		}
+
+		set scale(val) {
+			this._scale = val;
+			this._w *= val;
+			this._hw *= val;
+			this._h *= val;
+			this._hh *= val;
+			this._resizeCollider();
+		}
+
 		/**
 		 * The sprite's speed.
 		 *
@@ -1145,6 +1131,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set w(val) {
 			this._w = val;
 			this._hw = val * 0.5;
+			this._resizeCollider();
 		}
 		/**
 		 * The width of the sprite.
@@ -1168,7 +1155,21 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set h(val) {
 			this._h = val;
 			this._hh = val * 0.5;
+			this._resizeCollider();
 		}
+
+		// TODO make this work for other shapes
+		_resizeCollider() {
+			if (!this.body) return;
+			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
+				let sh = fxt.m_shape;
+				let v = scaleTo({ x: this.w, y: this.h });
+				if (sh.m_type == 'circle') {
+					sh.m_radius = v.x * 0.5;
+				}
+			}
+		}
+
 		/**
 		 * The height of the sprite.
 		 * @property height
@@ -1266,9 +1267,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 		_draw() {
 			if (this.animation && !this.debug) this.animation.draw(0, 0);
-			else {
+			else if (this.body) {
 				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
-					this.drawFixture(fxt);
+					this._drawFixture(fxt);
 				}
 			}
 		}
@@ -1310,140 +1311,34 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 *
 		 * @private
 		 */
-		drawFixture({ m_shape }) {
+		_drawFixture(fxt) {
 			this.p.fill(this.shapeColor);
-			const s = m_shape;
-			if (s.m_type == 'polygon' || s.m_type == 'chain') {
-				if (s.m_type == 'chain') {
+			const sh = fxt.m_shape;
+			if (sh.m_type == 'polygon' || sh.m_type == 'chain') {
+				if (sh.m_type == 'chain') {
 					this.p.push();
 					this.p.noFill();
 				}
-				let v = s.m_vertices;
+				let v = sh.m_vertices;
 				this.p.beginShape();
 				for (let i = 0; i < v.length; i++) {
 					this.p.vertex(v[i].x * plScale, v[i].y * plScale);
 				}
-				if (s.m_type != 'chain') this.p.endShape(p5.prototype.CLOSE);
+				if (sh.m_type != 'chain') this.p.endShape(p5.prototype.CLOSE);
 				else {
 					this.p.endShape();
 					this.p.pop();
 				}
-			} else if (s.m_type == 'circle') {
-				const d = s.m_radius * plScale * 2;
-				this.p.ellipse(s.m_p.x * plScale, s.m_p.y * plScale, d, d);
-			} else if (s.m_type == 'edge') {
-				this.p.line(s.m_vertex1.x * plScale, s.m_vertex1.y * plScale, s.m_vertex2.x * plScale, s.m_vertex2.y * plScale);
-			}
-		}
-
-		/**
-		 * Adds an image to the sprite.
-		 * An image will be considered a one-frame animation.
-		 * The image should be preloaded in the preload() function using p5 loadImage.
-		 * Animations require a identifying label (string) to change them.
-		 * The image is stored in the sprite but not necessarily displayed
-		 * until Sprite.changeAnimation(label) is called
-		 *
-		 * Usages:
-		 * - sprite.addImage(label, image);
-		 * - sprite.addImage(image);
-		 *
-		 * If only an image is passed no label is specified
-		 *
-		 * @method addImage
-		 * @param {String|p5.Image} label Label or image
-		 * @param {p5.Image} [img] Image
-		 */
-		addImage() {
-			if (typeof arguments[0] === 'string' && arguments[1] instanceof p5.Image) {
-				this.addAnimation(arguments[0], arguments[1]);
-			} else if (arguments[0] instanceof p5.Image) {
-				this.addAnimation('normal', arguments[0]);
-			} else if (typeof arguments[0] == 'string') {
-				this.addAnimation('normal', loadImage(arguments[0]));
-			} else {
-				throw new TypeError('only accepts a p5.image, file path, or an image label string followed by a p5.image)');
-			}
-		}
-
-		/**
-		 * Adds an animation to the sprite. Use this function in the preload p5.js
-		 * function. You don't need to name the animation if the sprite will only
-		 * use one animation. See SpriteAnimation for more information.
-		 *
-		 * Uses:
-		 * - sprite.addAnimation(label, animation);
-		 * - sprite.addAnimation(label, firstFrame, lastFrame);
-		 * - sprite.addAnimation(label, frame1, frame2, frame3...);
-		 *
-		 * @method addAnimation
-		 * @param {String} label SpriteAnimation identifier
-		 * @param {SpriteAnimation} animation The preloaded animation
-		 */
-		addAnimation() {
-			let args = [...arguments];
-			let name, anim;
-			if (args[0] instanceof SpriteAnimation) {
-				anim = args[0].clone();
-				name = anim.name || 'default';
-				anim.name = name;
-			} else if (args[1] instanceof SpriteAnimation) {
-				name = args[0];
-				anim = args[1].clone();
-				anim.name = name;
-			} else {
-				anim = new SpriteAnimation(...args);
-				name = anim.name;
-			}
-			anim.isSpriteAnimation = true;
-			this.animations[name] = anim;
-			this._animation = anim;
-			if (!this.animation) {
-				this.w ??= anim.width;
-				this.h ??= anim.height;
-			}
-			return anim;
-		}
-
-		/**
-		 * Changes the displayed image/animation.
-		 * Equivalent to changeAnimation
-		 *
-		 * @method changeImage
-		 * @param {String} label Image/SpriteAnimation identifier
-		 */
-		changeImage(label) {
-			this.changeAni(label);
-		}
-
-		/**
-		 * Changes the displayed animation. The animation must be added first
-		 * using the sprite.addAnimation method. The animation could also be
-		 * added using the group.addAnimation method to a group the sprite
-		 * has been added to.
-		 *
-		 * See SpriteAnimation for more control over the sequence.
-		 *
-		 * @method changeAnimation
-		 * @param {String} label SpriteAnimation identifier
-		 */
-		_changeAnimation(label) {
-			let anim = this.animations[label];
-			if (!anim) {
-				for (let g of this.groups) {
-					anim = g.animations[label];
-					if (anim) break;
-				}
-			}
-			if (!anim) {
-				this.p.print('changeAnimation error: no animation labeled ' + label);
-				return;
-			}
-			this._animation = anim;
-			this.animation.name = label;
-			// reset to frame 0 of that animation
-			if (this.autoResetAnimations || (this.autoResetAnimations !== false && world.autoResetAnimations)) {
-				this.animation.frame = 0;
+			} else if (sh.m_type == 'circle') {
+				const d = sh.m_radius * 2 * plScale;
+				this.p.ellipse(sh.m_p.x * plScale, sh.m_p.y * plScale, d, d);
+			} else if (sh.m_type == 'edge') {
+				this.p.line(
+					sh.m_vertex1.x * plScale,
+					sh.m_vertex1.y * plScale,
+					sh.m_vertex2.x * plScale,
+					sh.m_vertex2.y * plScale
+				);
 			}
 		}
 
@@ -1527,6 +1422,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				console.error('sprite.move ERROR: movement direction or destination not defined');
 				return;
 			}
+			this.dest.x = this.x;
+			this.dest.y = this.y;
 			// if the sprite is moving stop it from moving in the direction it used to be moving in
 			// if (this.isMoving) {
 			// 	this.velocity.x = 0;
@@ -1709,7 +1606,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			let _ani = (name, start, end) => {
 				return new Promise((resolve) => {
-					this._changeAnimation(name);
+					this._changeAni(name);
 					if (start < 0) {
 						start = this.animation.images.length + start;
 					}
@@ -1737,52 +1634,33 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 
 		/**
-		 * Change the sprite's image
+		 * Changes the displayed animation. The animation must be added first
+		 * using the sprite.addAnimation method. The animation could also be
+		 * added using the group.addAnimation method to a group the sprite
+		 * has been added to.
 		 *
-		 * @param {String} img The name of the image
-		 * @returns A promise that returns when the sequence is complete
-		 */
-		img(img) {
-			return this.changeAni(img);
-		}
-
-		/**
-		 * Add an animation.
+		 * See SpriteAnimation for more control over the sequence.
 		 *
-		 * @param {String} name
-		 * @param {Object} atlas
+		 * @method changeAnimation
+		 * @param {String} label SpriteAnimation identifier
 		 */
-		addAni(name, atlas) {
-			if (typeof name != 'string') {
-				atlas = name;
-				name = 'default';
+		_changeAni(label) {
+			let ani = this.animations[label];
+			if (!ani) {
+				for (let g of this.groups) {
+					ani = g.animations[label];
+					if (ani) break;
+				}
 			}
-			if (Array.isArray(atlas)) {
-				atlas = { pos: atlas };
+			if (!ani) {
+				this.p.noLoop();
+				throw new Error('changeAnimation error: no animation named ' + label);
 			}
-			let { size, pos, line, frames, delay, rotation } = atlas;
-			size ??= [this.w * this.scale, this.h * this.scale];
-			pos ??= line || 0;
-			let spriteSheetImg = this.spriteSheet || world.spriteSheet;
-			let ani = createAni(spriteSheetImg, size, pos, frames, delay);
-			if (rotation) ani.rotation = rotation;
-			this.addAnimation(name, ani);
-		}
-
-		addImg(name, atlas) {
-			this.addAni(name, atlas);
-		}
-
-		/**
-		 * Add multiple animations
-		 *
-		 * @method addAnis
-		 * @param {Object} atlases
-		 */
-		addAnis(atlases) {
-			for (let name in atlases) {
-				let atlas = atlases[name];
-				this.addAni(name, atlas);
+			this._animation = ani;
+			this.animation.name = label;
+			// reset to frame 0 of that animation
+			if (this.autoResetAnimations || (this.autoResetAnimations !== false && world.autoResetAnimations)) {
+				this.animation.frame = 0;
 			}
 		}
 
@@ -2041,7 +1919,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 */
 			this.name = 'default';
 
-			if (typeof args[0] == 'string' && !args[0].includes('.')) {
+			let parent;
+
+			if (args[0] instanceof Sprite || args[0] instanceof Group) {
+				parent = args[0];
+				args = args.slice(1);
+			}
+
+			if (typeof args[0] == 'string' && (args[0].length == 1 || !args[0].includes('.'))) {
 				this.name = args[0];
 				args = args.slice(1);
 			}
@@ -2126,118 +2011,122 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			this.rotation = 0;
 
-			//sequence mode
-			if (
-				args.length == 2 &&
-				typeof args[0] == 'string' &&
-				(typeof args[1] == 'string' || typeof args[1] == 'number')
-			) {
-				let from = args[0];
-				let to, num2;
-				if (!isNaN(args[1])) num2 = Number(args[1]);
-				else to = args[1];
+			// SpriteSheet mode
+			if (typeof args[args.length - 1] != 'string' && !(args[args.length - 1] instanceof p5.Image)) {
+				let sheet, atlas;
 
-				// print("sequence mode "+from+" -> "+to);
-
-				// make sure the extensions are fine
-				if (from.slice(-4) != '.png' || (to && to.slice(-4) != '.png')) {
-					throw new Error('SpriteAnimation error: you need to use .png files (filename ' + from + ')');
-				}
-
-				let digits1 = 0;
-				let digits2 = 0;
-
-				// skip extension work backwards to find the numbers
-				for (let i = from.length - 5; i >= 0; i--) {
-					if (!isNaN(from.charAt(i))) digits1++;
-					else break;
-				}
-
-				if (to) {
-					for (let i = to.length - 5; i >= 0; i--) {
-						if (!isNaN(to.charAt(i))) digits2++;
-						else break;
-					}
-				}
-
-				let prefix1 = from.slice(0, -4 - digits1);
-				let prefix2;
-				if (to) prefix2 = to.slice(0, -4 - digits2);
-
-				// images don't belong to the same sequence
-				// they are just two separate images with numbers
-				if (to && prefix1 != prefix2) {
-					this.images.push(this.p.loadImage(from));
-					this.images.push(this.p.loadImage(to));
+				if (args[0] instanceof p5.Image || typeof args[0] == 'string') {
+					sheet = args[0];
+					atlas = args[1];
 				} else {
-					// Our numbers likely have leading zeroes, which means that some
-					// browsers (e.g., PhantomJS) will interpret them as base 8 (octal)
-					// instead of decimal. To fix this, we'll explicity tell parseInt to
-					// use a base of 10 (decimal). For more details on this issue, see
-					// http://stackoverflow.com/a/8763427/2422398.
-					let num1 = parseInt(from.slice(-4 - digits1, -4), 10);
-					num2 ??= parseInt(to.slice(-4 - digits2, -4), 10);
+					atlas = args[0];
+				}
+				if (parent) sheet ??= parent.spriteSheet;
+				if (world) sheet ??= world.spriteSheet;
 
-					// swap if inverted
-					if (num2 < num1) {
-						let t = num2;
-						num2 = num1;
-						num1 = t;
+				let _this = this;
+
+				if (!(sheet instanceof p5.Image) || !sheet.modified) {
+					throw new Error(
+						'The SpriteAnimation constructor can only accept p5.Image objects that have finished loading. You should use the async loadAni function!'
+					);
+				}
+
+				this.spriteSheet = sheet;
+				_generateSheetFrames();
+
+				function _generateSheetFrames() {
+					if (Array.isArray(atlas)) {
+						if (typeof atlas[0] == 'number') {
+							atlas = { pos: atlas };
+						} else {
+							let frames = atlas;
+							for (let frame of frames) {
+								atlas = frame;
+								_generateSheetFrames();
+							}
+							return;
+						}
 					}
 
-					let fileName;
-					if (!to || digits1 == digits2) {
-						// load all images
-						for (let i = num1; i <= num2; i++) {
-							// Use nf() to number format 'i' into the amount of digits
-							// ex: 14 with 4 digits is 0014
-							fileName = prefix1 + this.p.nf(i, digits1) + '.png';
-							this.images.push(this.p.loadImage(fileName));
+					let { w, h, width, height, size, pos, line, x, y, frames, delay, rotation } = atlas;
+					_this.frameDelay = delay || 4;
+					_this.rotation = rotation || 0;
+
+					w ??= width;
+					h ??= height;
+
+					let tileSize;
+					if (parent) {
+						w ??= parent.w;
+						h ??= parent.h;
+						tileSize = parent.tileSize;
+					}
+
+					if (world) tileSize ??= world.tileSize;
+
+					if (typeof size == 'number') {
+						w = h = size;
+					} else if (size) {
+						w = size[0];
+						h = size[1];
+					} else if (!w || !h) {
+						if (tileSize) {
+							w = h = 1;
+						} else if (_this.spriteSheet.width < _this.spriteSheet.height) {
+							w = h = _this.spriteSheet.width;
+						} else {
+							w = h = _this.spriteSheet.height;
 						}
-					} // case: case img1, img2
-					else {
-						for (let i = num1; i <= num2; i++) {
-							// Use nf() to number format 'i' into four digits
-							fileName = prefix1 + i + '.png';
-							this.images.push(this.p.loadImage(fileName));
+					}
+
+					if (tileSize) {
+						let ts = tileSize / world.tileSize;
+						w *= ts;
+						h *= ts;
+					}
+
+					let frameCount = frames || 1;
+
+					x ??= 0;
+					y ??= 0;
+					pos ??= line;
+					// if pos is a number or only y is defined but not x
+					// the animation's first frame is at x = 0
+					// the line number is the location of the animation line
+					// given as a distance from the top of the image
+					if (typeof pos == 'number') {
+						y = pos;
+					} else if (pos) {
+						// pos is the location of the animation line
+						// given as a [row,column] coordinate pair of distances in tiles
+						// from the top left corner of the image
+						x = pos[0]; // column
+						y = pos[1]; // row
+					}
+
+					// add all the frames in the animation to the frames array
+					for (let i = 0; i < frameCount; i++) {
+						_this.images.push({ x, y, w, h });
+						x += w;
+						if (x >= _this.spriteSheet.width) {
+							x = 0;
+							y += h;
+							if (y >= _this.spriteSheet.height) y = 0;
 						}
 					}
 				}
-			} // end sequence mode
-			// Sprite sheet mode
-			else if (args.length == 1 && args[0] instanceof SpriteSheet) {
-				this.spriteSheet = args[0];
-				this.images = this.spriteSheet.frames;
-			} else if (args.length != 0) {
-				// arbitrary list of images
+			} // end SpriteSheet mode
+			else {
+				// list of images
 				for (let i = 0; i < args.length; i++) {
 					if (args[i] instanceof p5.Image) this.images.push(args[i]);
-					else this.images.push(this.p.loadImage(args[i]));
+					else
+						throw new Error(
+							'The SpriteAnimation constructor can only accept images that were loaded using the async loadImage function.'
+						);
 				}
 			}
-		}
-
-		/**
-		 * Use offset.x
-		 *
-		 * @deprecated
-		 */
-		get offX() {
-			return this.offset.x;
-		}
-		set offX(val) {
-			this.offset.x = val;
-		}
-		/**
-		 * Use offset.y
-		 *
-		 * @deprecated
-		 */
-		get offY() {
-			return this.offset.y;
-		}
-		set offY(val) {
-			this.offset.y = val;
 		}
 
 		/**
@@ -2248,21 +2137,15 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @return {SpriteAnimation} A clone of the current animation
 		 */
 		clone() {
-			var myClone = new SpriteAnimation(); //empty
-			myClone.images = [];
-
-			if (this.spriteSheet) {
-				myClone.spriteSheet = this.spriteSheet.clone();
-			}
+			let myClone = new SpriteAnimation(); //empty
+			myClone.spriteSheet = this.spriteSheet;
 			myClone.images = this.images.slice();
-
 			myClone.offset.x = this.offset.x;
 			myClone.offset.y = this.offset.y;
 			myClone.frameDelay = this.frameDelay;
 			myClone.playing = this.playing;
 			myClone.looping = this.looping;
 			myClone.rotation = this.rotation;
-
 			return myClone;
 		}
 
@@ -2281,9 +2164,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (r !== undefined) this.rotation = r;
 
 			if (!this.visible) return;
-			// only connection with the sprite class
-			// if animation is used independently draw and update are the same
-			if (!this.isSpriteAnimation) this.update();
 
 			this.p.push();
 			this.p.imageMode(p5.prototype.CENTER);
@@ -2291,27 +2171,21 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.p.rotate(this.rotation);
 			if (this.images[this.frame] !== undefined) {
 				if (this.spriteSheet) {
-					let frame_info = this.images[this.frame].frame;
-					let w = frame_info.width * world.tileSize;
-					let h = frame_info.height * world.tileSize;
+					let frame_info = this.images[this.frame];
+					let { x, y, w, h } = frame_info;
+					if (world) {
+						x *= world.tileSize;
+						y *= world.tileSize;
+						w *= world.tileSize;
+						h *= world.tileSize;
+					}
 
-					this.p.image(
-						this.spriteSheet.image,
-						this.offset.x,
-						this.offset.y,
-						w,
-						h,
-						frame_info.x * world.tileSize,
-						frame_info.y * world.tileSize,
-						w,
-						h
-					);
+					this.p.image(this.spriteSheet, this.offset.x, this.offset.y, w, h, x, y, w, h);
 				} else {
 					this.p.image(this.images[this.frame], this.offset.x, this.offset.y);
 				}
 			} else {
 				this.p.print('Warning undefined frame ' + this.frame);
-				//this.isActive = false;
 			}
 
 			this.p.pop();
@@ -2363,12 +2237,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		} //end update
 
 		/**
-		 * Plays the animation.
+		 * Plays the animation, starting from the specified frame.
 		 *
 		 * @method play
 		 */
-		play() {
+		play(frame) {
 			this.playing = true;
+			if (frame) this.frame = frame;
 			this.targetFrame = -1;
 		}
 
@@ -2498,6 +2373,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @return {p5.Image} Current frame image
 		 */
 		getFrameImage() {
+			// TODO for sprite sheet frames
 			return this.images[this.frame];
 		}
 
@@ -2512,20 +2388,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			return this.images[f];
 		}
 
-		/**
-		 * Use .w or .width instead.
-		 *
-		 * Returns the current frame width in pixels.
-		 * If there is no image loaded, returns 1.
-		 *
-		 * @deprecated
-		 * @method getWidth
-		 * @return {Number} Frame width
-		 */
-		getWidth() {
-			return this.width;
-		}
-
 		get w() {
 			return this.width;
 		}
@@ -2534,23 +2396,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.images[this.frame] instanceof p5.Image) {
 				return this.images[this.frame].width;
 			} else if (this.images[this.frame]) {
-				// Special case: Animation-from-spritesheet treats its images array differently.
-				return this.images[this.frame].frame.width;
+				return this.images[this.frame].w;
 			}
 			return 1;
-		}
-
-		/**
-		 * Use .h or .height instead.
-		 *
-		 * Returns the current frame height in pixels.
-		 * If there is no image loaded, returns 1.
-		 *
-		 * @deprecated
-		 * @return {Number} Frame height
-		 */
-		getHeight() {
-			return this.height;
 		}
 
 		get h() {
@@ -2561,176 +2409,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.images[this.frame] instanceof p5.Image) {
 				return this.images[this.frame].height;
 			} else if (this.images[this.frame]) {
-				// Special case: Animation-from-spritesheet treats its images array differently.
-				return this.images[this.frame].frame.height;
+				return this.images[this.frame].h;
 			}
 			return 1;
-		}
-	}
-
-	/**
-	 * Represents a sprite sheet and all it's frames.  To be used with SpriteAnimation,
-	 * or static drawing single frames.
-	 *
-	 *  There are two different ways to load a SpriteSheet
-	 *
-	 * 1. Given width, height that will be used for every frame and the
-	 *    number of frames to cycle through. The sprite sheet must have a
-	 *    uniform grid with consistent rows and columns.
-	 *
-	 * 2. Given an array of frame objects that define the position and
-	 *    dimensions of each frame.  This is Flexible because you can use
-	 *    sprite sheets that don't have uniform rows and columns.
-	 *
-	 * @example
-	 *     // Method 1 - Using width, height for each frame and number of frames
-	 *     explode_sprite_sheet = loadSpriteSheet('assets/explode_sprite_sheet.png', 171, 158, 11);
-	 *
-	 *     // Method 2 - Using an array of objects that define each frame
-	 *     var player_frames = loadJSON('assets/tiles.json');
-	 *     player_sprite_sheet = loadSpriteSheet('assets/player_spritesheet.png', player_frames);
-	 *
-	 * @class SpriteSheet
-	 * @constructor
-	 * @param image String image path or p5.Image object
-	 */
-	class SpriteSheet {
-		constructor() {
-			this.p = pInst;
-			var spriteSheetArgs = arguments;
-
-			this.image = null;
-			this.frames = [];
-			this.frame_width = 0;
-			this.frame_height = 0;
-			this.num_frames = 0;
-
-			if (spriteSheetArgs.length === 2 && Array.isArray(spriteSheetArgs[1])) {
-				this.frames = spriteSheetArgs[1];
-				this.num_frames = this.frames.length;
-			} else if (
-				spriteSheetArgs.length === 4 &&
-				typeof spriteSheetArgs[1] === 'number' &&
-				typeof spriteSheetArgs[2] === 'number' &&
-				typeof spriteSheetArgs[3] === 'number'
-			) {
-				this.frame_width = spriteSheetArgs[1];
-				this.frame_height = spriteSheetArgs[2];
-				this.num_frames = spriteSheetArgs[3];
-			}
-
-			if (spriteSheetArgs[0] instanceof p5.Image) {
-				this.image = spriteSheetArgs[0];
-				if (spriteSheetArgs.length === 4) {
-					this._generateSheetFrames();
-				}
-			} else {
-				if (spriteSheetArgs.length === 2) {
-					this.image = this.p.loadImage(spriteSheetArgs[0]);
-				} else if (spriteSheetArgs.length === 4) {
-					this.image = this.p.loadImage(spriteSheetArgs[0], this._generateSheetFrames.bind(this));
-				}
-			}
-		}
-
-		/**
-		 * Generate the frames data for this sprite sheet based on user params
-		 *
-		 * @private
-		 */
-		_generateSheetFrames() {
-			var sX = 0,
-				sY = 0;
-			for (var i = 0; i < this.num_frames; i++) {
-				this.frames.push({
-					name: i,
-					frame: {
-						x: sX,
-						y: sY,
-						width: this.frame_width,
-						height: this.frame_height
-					}
-				});
-				sX += this.frame_width;
-				if (sX >= this.image.width) {
-					sX = 0;
-					sY += this.frame_height;
-					if (sY >= this.image.height) {
-						sY = 0;
-					}
-				}
-			}
-		}
-
-		/**
-		 * Draws a specific frame to the canvas.
-		 *
-		 * @method drawFrame
-		 * @param frame_name  Can either be a string name, or a numeric index.
-		 * @param x   x position to draw the frame at
-		 * @param y   y position to draw the frame at
-		 * @param [width]   optional width to draw the frame
-		 * @param [height]  optional height to draw the frame
-		 */
-		drawFrame(frame_name, x, y, width, height) {
-			var frameToDraw;
-			if (typeof frame_name === 'number') {
-				frameToDraw = this.frames[frame_name].frame;
-			} else {
-				for (var i = 0; i < this.frames.length; i++) {
-					if (this.frames[i].name === frame_name) {
-						frameToDraw = this.frames[i].frame;
-						break;
-					}
-				}
-			}
-			var dWidth = width || frameToDraw.width;
-			var dHeight = height || frameToDraw.height;
-
-			this.p.image(
-				this.image,
-				x,
-				y,
-				dWidth * world.tileSize,
-				dHeight * world.tileSize,
-				frameToDraw.x,
-				frameToDraw.y,
-				frameToDraw.width * world.tileSize,
-				frameToDraw.height * world.tileSize
-			);
-		}
-
-		/**
-		 * Objects are passed by reference so to have different sprites
-		 * using the same animation you need to clone it.
-		 *
-		 * @return {SpriteSheet} A clone of the current SpriteSheet
-		 */
-		clone() {
-			var myClone = new SpriteSheet(); //empty
-
-			// Deep clone the frames by value not reference
-			for (var i = 0; i < this.frames.length; i++) {
-				var frame = this.frames[i].frame;
-				var cloneFrame = {
-					name: frame.name,
-					frame: {
-						x: frame.x,
-						y: frame.y,
-						width: frame.width,
-						height: frame.height
-					}
-				};
-				myClone.frames.push(cloneFrame);
-			}
-
-			// clone other fields
-			myClone.image = this.image;
-			myClone.frame_width = this.frame_width;
-			myClone.frame_height = this.frame_height;
-			myClone.num_frames = this.num_frames;
-
-			return myClone;
 		}
 	}
 
@@ -2824,9 +2505,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				Object.defineProperty(this, prop, {
 					get() {
 						let val = _this['_' + prop];
-						let parent = world.groups[_this.parent];
-						if (val === undefined && parent) {
-							val = parent[prop];
+						if (val === undefined && world) {
+							let parent = world.groups[_this.parent];
+							if (parent) val = parent[prop];
 						}
 						if (typeof val == 'function') val = val();
 						return val;
@@ -2846,18 +2527,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		/**
 		 * Reference to the sprite's current animation.
 		 *
-		 * @property animation
+		 * @property ani
 		 * @type {SpriteAnimation}
 		 */
-		get animation() {
-			return this._animation;
-		}
-
 		get ani() {
 			return this._animation;
 		}
 
-		get anim() {
+		get animation() {
 			return this._animation;
 		}
 
@@ -2886,46 +2563,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				s.layer = val;
 			}
 			this._layer = val;
-		}
-
-		addAni(name, atlas) {
-			if (typeof name != 'string') {
-				atlas = name;
-				name = 'default';
-			}
-			if (Array.isArray(atlas)) {
-				atlas = { pos: atlas };
-			}
-			let { size, pos, line, frames, delay, rotation } = atlas;
-			let { w, h, scale } = this;
-			if (!size) {
-				if (!w) size = [1, 1];
-				else size = [w, h];
-			}
-			if (scale !== undefined) {
-				if (typeof size == 'number') {
-					size *= scale;
-				} else {
-					size[0] *= scale;
-					size[1] *= scale;
-				}
-			}
-			pos ??= line || 0;
-			let spriteSheetImg = this.spriteSheet || world.spriteSheet;
-			let ani = createAni(spriteSheetImg, size, pos, frames, delay);
-			if (rotation) ani.rotation = rotation;
-			this.addAnimation(name, ani);
-		}
-
-		addImg(name, atlas) {
-			this.addAni(name, atlas);
-		}
-
-		addAnis(atlases) {
-			for (let name in atlases) {
-				let atlas = atlases[name];
-				this.addAni(name, atlas);
-			}
 		}
 
 		snap(o, dist) {
@@ -3217,71 +2854,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			}, Infinity);
 		}
 
-		/**
-		 * Adds an image to the Group.
-		 * An image will be considered a one-frame animation.
-		 * The image should be preloaded in the preload() function using p5 loadImage.
-		 * Animations require a identifying label (string) to change them.
-		 * The image is stored in the Group but not necessarily displayed
-		 * until Sprite.changeAnimation(label) is called
-		 *
-		 * Usages:
-		 * - group.addImage(label, image);
-		 * - group.addImage(image);
-		 *
-		 * If only an image is passed no label is specified
-		 *
-		 * @method addImage
-		 * @param {String|p5.Image} label Label or image
-		 * @param {p5.Image} [img] Image
-		 */
-		addImage() {
-			let args = arguments;
-			if (typeof args[0] === 'string' && args[1] instanceof p5.Image) {
-				this.addAnimation(args[0], args[1]);
-			} else if (args[0] instanceof p5.Image) {
-				this.addAnimation('default', args[0]);
-			} else {
-				throw new TypeError('only accepts a p5.image or an image label string followed by a p5.image)');
-			}
-		}
-
-		/**
-		 * Adds an animation to the group. This function should be used in
-		 * the preload p5.js function. You don't need to name the animation if
-		 * the sprites in the group will only use one animation. See SpriteAnimation
-		 * for more information.
-		 *
-		 * Uses:
-		 * - group.addAnimation(label, animation);
-		 * - group.addAnimation(label, firstFrame, lastFrame);
-		 * - group.addAnimation(label, frame1, frame2, frame3...);
-		 *
-		 * @method addAnimation
-		 * @param {String} label SpriteAnimation identifier
-		 * @param {SpriteAnimation} animation The preloaded animation
-		 */
-		addAnimation() {
-			let args = [...arguments];
-			let name, anim;
-			if (args[0] instanceof SpriteAnimation) {
-				anim = args[0].clone();
-				name = anim.name || 'default';
-				anim.name = name;
-			} else if (args[1] instanceof SpriteAnimation) {
-				name = args[0];
-				anim = args[1].clone();
-				anim.name = name;
-			} else {
-				anim = new SpriteAnimation(...args);
-				name = anim.name;
-			}
-			anim.isSpriteAnimation = true;
-			this.animations[name] = anim;
-			this._animation = anim;
-			return anim;
-		}
-
 		draw() {
 			let g = [...this];
 			g.sort((a, b) => a.layer - b.layer);
@@ -3298,6 +2870,105 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.p.p5play.autoDrawSprites = false;
 		}
 	}
+
+	/**
+	 *
+	 * @method
+	 */
+	Sprite.prototype.loadAni =
+		Group.prototype.loadAni =
+		Sprite.prototype.loadAnimation =
+		Group.prototype.loadAnimation =
+			async function () {
+				return await p5.prototype.loadAni(this, ...arguments);
+			};
+
+	/**
+	 * Adds an animation to the sprite. Use this function in the preload p5.js
+	 * function. You don't need to name the animation if the sprite will only
+	 * use one animation. See SpriteAnimation for more information.
+	 *
+	 * @example
+	 * sprite.addAni(name, animation);
+	 * sprite.addAni(name, frame1, frame2, frame3...);
+	 * sprite.addAni(name, atlas);
+	 *
+	 * @method addAni
+	 * @param {String} name SpriteAnimation identifier
+	 * @param {SpriteAnimation} animation The preloaded animation
+	 */
+	Sprite.prototype.addAnimation =
+		Group.prototype.addAnimation =
+		Sprite.prototype.addAni =
+		Group.prototype.addAni =
+			function () {
+				let args = [...arguments];
+				let name, ani;
+				if (args[0] instanceof SpriteAnimation) {
+					ani = args[0].clone();
+					name = ani.name || 'default';
+					ani.name = name;
+				} else if (args[1] instanceof SpriteAnimation) {
+					name = args[0];
+					ani = args[1].clone();
+					ani.name = name;
+				} else {
+					ani = new SpriteAnimation(this, ...args);
+					name = ani.name;
+				}
+				this.animations[name] = ani;
+				this._animation = ani;
+				// TODO resize sprite collider to animation dimensions
+				// if (this._isAllSpritesGroup) {
+				// 	this.w = ani.w;
+				// 	this.h = ani.h;
+				// }
+				return ani;
+			};
+
+	/**
+	 * Load multiple animations from a SpriteSheet
+	 *
+	 * TODO error checking
+	 *
+	 * @method
+	 * @param {p5.Image} spriteSheet
+	 * @param {Object} atlases
+	 */
+	Sprite.prototype.loadAnis =
+		Group.prototype.loadAnis =
+		Sprite.prototype.loadAnimations =
+		Group.prototype.loadAnimations =
+			async function (spriteSheet, atlases) {
+				this.spriteSheet = await this.p.loadImage(spriteSheet);
+				this.addAnis(atlases);
+			};
+
+	/**
+	 * Add multiple animations
+	 *
+	 * @method addAnis
+	 */
+	Sprite.prototype.addAnis =
+		Group.prototype.addAnis =
+		Sprite.prototype.addAnimations =
+		Group.prototype.addAnimations =
+			function () {
+				let args = arguments;
+				let atlases;
+				if (args.length == 1) {
+					atlases = args[0];
+				} else if (args[0] instanceof p5.Image) {
+					this.spriteSheet = args[0];
+					atlases = args[1];
+				} else if (typeof args[0] == 'string') {
+					throw new Error('Use the async loadAni function instead!');
+				}
+				for (let name in atlases) {
+					let atlas = atlases[name];
+					this.addAni(name, atlas);
+				}
+			};
 
 	/**
 	 * World
@@ -3338,7 +3009,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			/**
 			 * If false, animations that are stopped before they are completed,
-			 * typically by a call to sprite.changeAnimation, will start at the frame
+			 * typically by a call to sprite.changeAni, will start at the frame
 			 * they were stopped at. If true, animations will always start playing from
 			 * frame 0 unless specified by the user in a separate anim.changeFrame
 			 * call.
@@ -3423,13 +3094,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				for (let col = 0; col < tiles[row].length; col++) {
 					let t = tiles[row][col];
 					if (t == ' ') continue;
-					let anim, g;
+					let ani, g;
 					for (g of this.groups) {
-						anim = g.animations[t];
-						if (anim) break;
+						ani = g.animations[t];
+						if (ani) break;
 					}
-					if (!anim) throw new Error("Couldn't find tile: " + t);
-					new g.Sprite(anim, x + col, y + row, w, h);
+					if (!ani) throw new Error("Couldn't find tile: " + t);
+					new g.Sprite(ani, x + col, y + row, w, h);
 				}
 			}
 		}
@@ -3868,8 +3539,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	/**
 	 * Deprecated, use group.draw() instead.
 	 *
-	 * This function is called automatically at the end of the p5.js draw
-	 * loop unless it was already called in the draw loop.
+	 * In v3 this function is run automatically at the end of the p5.js
+	 * draw loop, unless it was run within the draw loop.
 	 *
 	 * @deprecated
 	 * @method drawSprites
@@ -3899,87 +3570,129 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	};
 
 	/**
-	 * Loads a Sprite Sheet.
-	 * Use this in the preload p5.js function.
-	 *
-	 * @method loadSpriteSheet
-	 * @returns {SpriteSheet}
-	 */
-	p5.prototype.loadSpriteSheet = function () {
-		return new SpriteSheet(...arguments);
-	};
-
-	/**
 	 * Loads an animation.
 	 * Use this in the preload p5.js function.
 	 *
-	 * @method loadAnimation
+	 * @method loadAni
 	 * @returns {SpriteAnimation}
 	 */
-	p5.prototype.loadAnimation = function () {
-		return new SpriteAnimation(...arguments);
-	};
+	p5.prototype.loadAni = p5.prototype.loadAnimation = async function () {
+		let args = [...arguments];
+		let parent, name;
 
-	/**
-	 * TODO fix this function
-	 *
-	 * @param {p5.Image} spriteSheetImg
-	 * @param {Number|Array} size
-	 * @param {Array} pos
-	 * @param {Number} frameCount
-	 * @param {Number} frameDelay
-	 * @returns a SpriteAnimation
-	 */
-	p5.prototype.createAni = function (spriteSheetImg, size, pos, frameCount, frameDelay) {
-		let w, h;
-		if (typeof size == 'number') {
-			w = size;
-			h = size;
-		} else {
-			w = size[0];
-			h = size[1];
+		if (args[0] instanceof Sprite || args[0] instanceof Group) {
+			parent = args[0];
+			args = args.slice(1);
 		}
 
-		// add all the frames in the animation to the frames array
-		let frames = [];
-		frameCount ??= 1; // set frameCount to 1 by default
-		for (let i = 0; i < frameCount; i++) {
-			let x, y;
-			// if pos is a number, that means it's just a line number
-			// and the animation's first frame is at x = 0
-			// the line number is the location of the animation line
-			// given as a distance in tiles from the top of the image
-			if (typeof pos == 'number') {
-				x = w * i;
-				y = h * pos;
-			} else {
-				// pos is the location of the animation line
-				// given as a [row,column] coordinate pair of distances in tiles
-				// from the top left corner of the image
-				x = w * (i + pos[1]); // column
-				y = h * pos[0]; // row
+		if (typeof args[0] == 'string' && (args[0].length == 1 || !args[0].includes('.'))) {
+			name = args[0];
+			args = args.slice(1);
+		}
+
+		// sequence mode
+		if (args.length == 2 && typeof args[0] == 'string' && (typeof args[1] == 'string' || typeof args[1] == 'number')) {
+			let from = args[0];
+			let to, num2;
+			if (!isNaN(args[1])) num2 = Number(args[1]);
+			else to = args[1];
+
+			// print("sequence mode "+from+" -> "+to);
+
+			// make sure the extensions are fine
+			if (from.slice(-4) != '.png' || (to && to.slice(-4) != '.png')) {
+				throw new Error('SpriteAnimation error: you need to use .png files (filename ' + from + ')');
 			}
 
-			frames.push({
-				frame: { x: x, y: y, width: w, height: h }
-			});
+			let digits1 = 0;
+			let digits2 = 0;
+
+			// skip extension work backwards to find the numbers
+			for (let i = from.length - 5; i >= 0; i--) {
+				if (!isNaN(from.charAt(i))) digits1++;
+				else break;
+			}
+
+			if (to) {
+				for (let i = to.length - 5; i >= 0; i--) {
+					if (!isNaN(to.charAt(i))) digits2++;
+					else break;
+				}
+			}
+
+			let prefix1 = from.slice(0, -4 - digits1);
+			let prefix2;
+			if (to) prefix2 = to.slice(0, -4 - digits2);
+
+			// images don't belong to the same sequence
+			// they are just two separate images with numbers
+			if (to && prefix1 != prefix2) {
+				this.images.push(await pInst.loadImage(from));
+				this.images.push(await pInst.loadImage(to));
+			} else {
+				// Our numbers likely have leading zeroes, which means that some
+				// browsers (e.g., PhantomJS) will interpret them as base 8 (octal)
+				// instead of decimal. To fix this, we'll explicity tell parseInt to
+				// use a base of 10 (decimal). For more details on this issue, see
+				// http://stackoverflow.com/a/8763427/2422398.
+				let num1 = parseInt(from.slice(-4 - digits1, -4), 10);
+				num2 ??= parseInt(to.slice(-4 - digits2, -4), 10);
+
+				// swap if inverted
+				if (num2 < num1) {
+					let t = num2;
+					num2 = num1;
+					num1 = t;
+				}
+
+				args = args.slice(0, -2);
+
+				let fileName;
+				if (!to || digits1 == digits2) {
+					// load all images
+					for (let i = num1; i <= num2; i++) {
+						// Use nf() to number format 'i' into the amount of digits
+						// ex: 14 with 4 digits is 0014
+						fileName = prefix1 + pInst.nf(i, digits1) + '.png';
+						args.push(await pInst.loadImage(fileName));
+					}
+				} // case: case img1, img2
+				else {
+					for (let i = num1; i <= num2; i++) {
+						// Use nf() to number format 'i' into four digits
+						fileName = prefix1 + i + '.png';
+						args.push(await pInst.loadImage(fileName));
+					}
+				}
+			}
+		} // end sequence mode
+
+		for (let i = 0; i < args.length; i++) {
+			if (typeof args[i] == 'string') {
+				args[i] = await pInst.loadImage(args[i]);
+			}
 		}
-		let ani = loadAnimation(loadSpriteSheet(spriteSheetImg, frames));
-		if (frameDelay !== undefined) ani.frameDelay = frameDelay;
-		return ani;
+
+		parent ??= this.allSprites;
+		if (name) args.unshift(name);
+		let sa = parent.addAnimation(...args);
+		return sa;
 	};
+
+	p5.prototype.loadAnimation = p5.prototype.loadAni;
 
 	/**
 	 * Displays an animation. Similar to the p5.js image function.
 	 *
 	 * @method animation
-	 * @param {SpriteAnimation} anim Animation to be displayed
+	 * @param {SpriteAnimation} ani Animation to be displayed
 	 * @param {Number} x X coordinate
 	 * @param {Number} y Y coordinate
 	 *
 	 */
-	p5.prototype.animation = function (anim, x, y) {
-		anim.draw(x, y);
+	p5.prototype.animation = function (ani, x, y) {
+		if (ani.visible) ani.update();
+		ani.draw(x, y);
 	};
 
 	/**
@@ -4032,9 +3745,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		// TODO reject if sound not found
 		return new Promise((resolve, reject) => {
 			sound.play();
-			sound.onended(() => {
-				resolve();
-			});
+			sound.onended(() => resolve());
 		});
 	};
 
@@ -4135,9 +3846,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			args[0] = 100;
 			args[1] = 100;
 		}
-		if (args.length < 3) {
-			args[2] = 'p2d';
-		}
+		if (args.length < 3) args[2] = 'p2d';
 		_createCanvas.call(pInst, ...args);
 		if (world) world.resize();
 		if (!userDisabledP5Errors) p5.disableFriendlyErrors = false;
@@ -4197,9 +3906,27 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		else _stroke.call(this, ...args);
 	};
 
+	// images is a cache of loaded/loading images, to prevent making
+	// the same loadImage fetch requests multiple times (inefficient)
+	let images = {};
+	const _loadImage = this.loadImage;
+
+	this.loadImage = function () {
+		let args = arguments;
+		let url = args[0];
+		let img = images[url];
+		if (img) return img;
+		return new Promise((resolve) => {
+			_loadImage.call(pInst, url, (_img) => {
+				_img.url = url;
+				images[url] = _img;
+				resolve(_img);
+			});
+		});
+	};
+
 	this.Sprite = Sprite;
 	this.SpriteAnimation = SpriteAnimation;
-	this.SpriteSheet = SpriteSheet;
 	this.Group = Group;
 	this.World = World;
 
@@ -4210,6 +3937,30 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	 */
 	this.allSprites = new Group();
 	this.allSprites.shouldCull = true;
+
+	let context = this._isGlobal ? window : this;
+
+	if (context.preload)
+		throw new Error("The old p5.js preload function can't be used with p5.play. Use an async setup function instead.");
+	// hijack p5.js preload!
+	context.preload = async () => {
+		context = this._isGlobal ? window : this;
+		if (typeof context.setup == 'function') {
+			let setup = context.setup;
+			context.setup = null;
+			await setup();
+		} else return;
+
+		// prevent createCanvas from running twice inside _setup
+		this.createCanvas = () => {};
+
+		this._setup(); // finish setup
+		context._preloadCount = 0; // finished preloading
+		this._runIfPreloadsAreDone(); // remove loading screen
+		this._draw(); // start draw looping!
+	};
+
+	this._preloadCount = 10000000;
 });
 
 p5.prototype.registerMethod('post', function p5playPostDraw() {

@@ -5,41 +5,39 @@
 let stretchy;
 let face;
 
-function preload() {
-	face = loadImage('assets/face.png');
-}
-
-function setup() {
+async function setup() {
 	createCanvas(800, 400);
 	noStroke();
 
-	// Sometimes image sequences are not enough and you may want to
-	// use p5's drawing function while retaining the built-in features of the
-	// sprite class
+	face = await loadImage('assets/face.png');
+
 	stretchy = new Sprite(400, 200, 10, 10);
 
-	// To do so you can override (overwrite) the draw() function of the sprite
-	// and make it display anything you want in its current position.
-	// In javascript function and methods can be assigned like variables
+	// Sometimes you won't be able to use pre-drawn animations to get
+	// the kind of visual effect you want for a sprite in motion.
 
-	stretchy.draw = function () {
-		// the center of the sprite will be point 0,0
-		// "this" in this function will reference the sprite itself
+	// You can customize the sprite's draw() function
+	// and make it display anything you want!
+
+	stretchy.draw = () => {
+		// inside the sprite's draw function the center of the sprite
+		// is translated to be at position (0, 0)
 		fill(237, 205, 0);
 
+		// rotate the ellipse to the direction the sprite is moving
 		// make the ellipse stretch in the sprite direction
 		// proportionally to its speed
 		push();
-		rotate(this.direction);
-		ellipse(0, 0, 100 + this.speed, 100 - this.speed);
+		rotate(stretchy.direction);
+		ellipse(0, 0, 100 + stretchy.speed, 100 - stretchy.speed);
 		pop();
 
-		image(face, this.vel.x * 2, this.vel.y * 2);
+		image(face, stretchy.vel.x * 2, stretchy.vel.y * 2);
 	};
 }
 
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
 	// mouse trailer, the speed is inversely proportional to the mouse distance
 	stretchy.moveTowards(mouseX, mouseY, 0.07);

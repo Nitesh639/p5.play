@@ -1,7 +1,8 @@
 let sides;
 
-function setup() {
+async function setup() {
 	createCanvas(800, 400);
+
 	sides = 3;
 	makePoly();
 }
@@ -16,7 +17,7 @@ function makePoly() {
 	let y = height * 0.25;
 	// formula calculates how long the side length should be
 	// so the radius of the polygon is width/sides
-	let len = (width / sides) * sin(PI / sides) - 2;
+	let len = width * 5 * sin(PI / sides);
 	let angle = 360 / sides;
 	//          [length, angle, repeat]
 	new Sprite(x, y, [len, angle, sides]);

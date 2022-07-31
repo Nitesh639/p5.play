@@ -2,7 +2,7 @@
 
 let ball, walls;
 
-function setup() {
+async function setup() {
 	createCanvas(800, 400);
 
 	/* FIX */
@@ -21,10 +21,11 @@ function setup() {
 	ball.friction = 0;
 
 	walls = new Group();
-	walls.add(createSprite(centerX, height * 0.25, width * 0.46, 20, 'static'));
-	walls.add(createSprite(centerX, height * 0.75, width * 0.46, 20, 'static'));
-	walls.add(createSprite(width * 0.25, centerY, 20, height * 0.46, 'static'));
-	walls.add(createSprite(width * 0.75, centerY, 20, height * 0.46, 'static'));
+	walls.collider = 'static';
+	new walls.Sprite(centerX, height * 0.25, width * 0.46, 20);
+	new walls.Sprite(centerX, height * 0.75, width * 0.46, 20);
+	new walls.Sprite(width * 0.25, centerY, 20, height * 0.46);
+	new walls.Sprite(width * 0.75, centerY, 20, height * 0.46);
 }
 
 function draw() {

@@ -1,26 +1,48 @@
-//Sprite creation
-//Click to create a new sprite with random speed
+// Welcome to the p5.play Version 3 examples!
 
-function setup() {
+// In this first example I'll explain the basics of p5.js and p5.play.
+
+// You can edit this file and press "Run" to restart the program with
+// your changes. You don't have to wait for the code to compile or load.
+// That's the beauty of JavaScript!
+
+// p5.js runs this function once when it is ready to start your program
+async function setup() {
 	createCanvas(800, 400);
 }
 
+// p5.js runs this function over and over in a loop,
+// by default it is run 60 times per second. Each iteration
+// creates an image (frame) which is displayed on the p5.js canvas.
 function draw() {
-	background(255);
+	background(255); // try removing this line and see what happens!
 
 	fill(0);
 	textAlign(CENTER);
 	text('Click to create a new sprite', width / 2, height / 2);
+
+	// by default all sprites are drawn at the end
 }
 
+// p5.js runs this function when the mouse is pressed
 function mousePressed() {
-	//create a sprite at the mouse position and store it in a temporary variable
-	let s = createSprite(mouseX, mouseY, 30, 30);
-	//if no image or animation is associated it will be a rectancle of the specified size
-	//and a random color
+	// let the variable "s" store
+	// a new sprite at the mouse's position,
+	// with a width of 30 and height of 30
+	let s = new Sprite(mouseX, mouseY, 30, 30);
+	// you can also use the createSprite function to make new sprites
+	// try editing the sprite's size!
 
-	//now you can use the variable to set properties
-	//e.g. a random velocity on the x and y coordinates
-	s.velocity.x = random(-5, 5);
-	s.velocity.y = random(-5, 5);
+	// by default sprites are displayed as simple shapes
+	// that have a random fill color
+
+	// sprites have many properties you can edit
+	// here the x and y velocities of the sprite are edited
+	s.vel.x = random(-5, 5);
+	s.vel.y = random(-5, 5);
+	// try editing the sprite's speed!
+
+	// Sprites collide by default in p5.play v3.
+	// Try playing this example and see if you can keep one of the
+	// squares from leaving the p5.js canvas!
 }

@@ -5,28 +5,22 @@
 //left and right keys to move the sprite
 //it's position is adjusted to another sprite's opaque pixels
 
-let triangle;
-let cloud;
-let platform;
-let GRAVITY = 1;
-
-function preload() {
-	new World(0, 9.8);
-
-	triangle = createSprite(300, 150, [88, -120, 3]);
-	triangle.addImage('assets/triangle.png');
-	triangle.layer = 10;
-
-	cloud = createSprite(500, 150, 50);
-	cloud.addAnimation('assets/cloud_breathing0001.png', 9);
-	cloud.addAnimation('transformed', 'assets/asterisk_normal0001.png', 3);
-
-	platform = createSprite(400, 300, 300, 100, 'static');
-	platform.addImage('assets/platform.png');
-}
+let triangle, cloud, platform;
 
 function setup() {
 	createCanvas(800, 400);
+	new World(0, 10); // vertical gravity of 10
+
+	triangle = new Sprite(300, 150, [88, -120, 3]);
+	await triangle.loadAni('assets/triangle.png');
+	triangle.layer = 10;
+
+	cloud = new Sprite(500, 150, 50);
+	await cloud.loadAni('assets/cloud_breathing0001.png', 9);
+	await cloud.loadAni('transformed', 'assets/asterisk_normal0001.png', 3);
+
+	platform = new Sprite(400, 300, 300, 100, 'static');
+	await platform.loadAni('assets/platform.png');
 }
 
 function draw() {

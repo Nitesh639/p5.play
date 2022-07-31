@@ -1,17 +1,20 @@
-// Setting a sprite lifespan and visibility
-// click on the canvas to create self destructing sprite and toggle visibility
+// Setting a sprite's lifespan and visibility
 
-let cloud;
 let instructions = 'Click anywhere to create a disappearing sprite';
 instructions += ' '.repeat(10);
 instructions += 'Click and hold to make the cloud invisible';
 
-function setup() {
+let cloud, splatAni;
+
+async function setup() {
 	createCanvas(800, 400);
 
-	cloud = createSprite(400, 200);
-	cloud.addAnimation('normal', 'assets/cloud_breathing0001.png', 'assets/cloud_breathing0009.png');
-	cloud.vel.x = 3;
+	cloud = new Sprite(400, 200, 120);
+	await cloud.loadAni('assets/cloud_breathing0001.png', 9);
+
+	cloud.speed = 3;
+
+	splatAni = await loadAni('assets/asterisk_explode0001.png', 11);
 }
 
 function draw() {
@@ -22,6 +25,7 @@ function draw() {
 	if (mouseIsPressed) cloud.visible = false;
 	else cloud.visible = true;
 
+	// teleport the cloud to the left side of the screen
 	if (cloud.x > width) cloud.x = 0;
 
 	textAlign(CENTER);
@@ -30,10 +34,7 @@ function draw() {
 
 // every mouse press
 function mousePressed() {
-	// create a sprite
-	let splat = createSprite(mouseX, mouseY);
-	splat.addAnimation('normal', 'assets/asterisk_explode0001.png', 'assets/asterisk_explode0011.png');
-
+	let splat = new Sprite(splatAni, mouseX, mouseY);
 	// set a self destruction timer (life)
 	splat.life = 40;
 }

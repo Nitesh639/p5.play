@@ -7,15 +7,9 @@ let args = {};
 }
 
 let examples = {
-	Animation: {
-		aniImages: 'Image based',
-		aniSpriteSheet: 'SpriteSheet based',
-		aniControl: 'control'
-	},
 	Sprites: {
 		creation: 'creation',
 		appearance: 'appearance',
-		changeAni: 'change animation',
 		spritesheets: 'Sprite Sheets',
 		movements: 'movements',
 		life: 'lifespan and visibility',
@@ -23,7 +17,13 @@ let examples = {
 		groups: 'groups',
 		customDraw: 'custom draw function'
 	},
-	Collisions: {
+	Animation: {
+		aniImages: 'Image based',
+		aniSpriteSheet: 'SpriteSheet based',
+		changeAni: 'change animation',
+		aniControl: 'control'
+	},
+	Physics: {
 		collisions: 'collide, overlap, displace',
 		groupCollisions: 'group collisions and events',
 		customColliders: 'custom colliders',
@@ -36,15 +36,14 @@ let examples = {
 		mouseEvents: 'Mouse events on sprites',
 		keyPresses: 'Keyboard and mouse input [TODO]'
 	},
-	Advanced: {
+	Camera: {
 		camera: 'Using the virtual camera [TODO]',
 		mouseCamera: 'Mouse events with camera [TODO]'
 	},
-	Physics: {
+	Advanced: {
 		ballPit: 'Ball Pit',
 		drop: 'Drop',
 		hourglass: 'Hourglass',
-		star: 'Star',
 		tumbler: 'Tumbler',
 		tunneling: 'Tunneling',
 		slowBounce: 'Slow Bounce',
@@ -53,7 +52,8 @@ let examples = {
 	},
 	Shapes: {
 		hexagon: 'Hexagon',
-		polygons: 'Polygons'
+		polygons: 'Polygons',
+		star: 'Star'
 	},
 	Tiles: {
 		tiles: 'Tiles [TODO]'
@@ -85,7 +85,7 @@ ul.innerHTML += ih;
 let originalCode;
 
 $(async () => {
-	let file = args.fileName || 'aniImages.js';
+	let file = args.fileName || 'creation.js';
 	originalCode = `console.log('running ${file}');\n\n`;
 	originalCode += await (await fetch(file)).text();
 	startMain();
@@ -94,7 +94,7 @@ $(async () => {
 	playEditor();
 });
 
-function reset() {
+function undoAllChanges() {
 	editor.setValue(originalCode, -1);
 	playEditor();
 }

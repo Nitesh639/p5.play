@@ -5,16 +5,18 @@
 
 let box, asterisk, cloud, circle;
 
-function preload() {
-	circle = createSprite(400, 200, 100, 'static');
-	circle.addImage('assets/plain_circle.png');
+async function setup() {
+	createCanvas(800, 400);
+
+	circle = new Sprite(400, 200, 100, 'static');
+	await circle.loadAni('assets/plain_circle.png');
 	circle.overlap(allSprites);
 
-	box = createSprite(200, 200, 75, 120, 'static');
-	box.addAnimation('assets/box0001.png', 3);
+	box = new Sprite(200, 200, 75, 120, 'static');
+	await box.loadAni('assets/box0001.png', 3);
 
-	cloud = createSprite(600, 200, 100);
-	cloud.addAnimation('assets/cloud_breathing0001.png', 9);
+	cloud = new Sprite(600, 200, 100);
+	await cloud.loadAni('assets/cloud_breathing0001.png', 9);
 	cloud.ani.frameDelay = 10;
 	// higher drag increases the force required to displace a sprite
 	cloud.drag = 100;
@@ -22,15 +24,11 @@ function preload() {
 	// required to rotate a sprite
 	cloud.rotationDrag = 100;
 
-	asterisk = createSprite(400, 200, 120);
+	asterisk = new Sprite(400, 200, 120);
 	// if you don't give the animation a name, the name "default" will be used
-	asterisk.addAnimation('assets/asterisk_normal0001.png', 3);
-	asterisk.addAnimation('round', 'assets/asterisk_circle0006.png', 8);
+	await asterisk.loadAni('assets/asterisk_normal0001.png', 3);
+	await asterisk.loadAni('round', 'assets/asterisk_circle0006.png', 8);
 	asterisk.rotationDrag = 2;
-}
-
-function setup() {
-	createCanvas(800, 400);
 }
 
 function draw() {

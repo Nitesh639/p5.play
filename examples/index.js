@@ -7,11 +7,6 @@ let args = {};
 }
 
 let examples = {
-	Animation: {
-		animation: 'creation',
-		animation_sprite_sheet: 'sprite sheet',
-		animation2: 'control'
-	},
 	Sprites: {
 		sprite: 'creation',
 		sprite2: 'appearance',
@@ -23,6 +18,11 @@ let examples = {
 		sprite7: 'depth and drawing order',
 		sprite8: 'groups',
 		sprite9: 'custom draw function'
+	},
+	Animation: {
+		animation: 'creation',
+		animation_sprite_sheet: 'sprite sheet',
+		animation2: 'control'
 	},
 	Collisions: {
 		collisions: 'overlap, collide, displace',

@@ -1,19 +1,17 @@
 // Moving sprites
 let ghost, circle;
-let direction = 90; // circle initial direction moving down
 
-function preload() {
-	ghost = createSprite(600, 200, 50, 100);
-	ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
+async function setup() {
+	createCanvas(800, 400);
 
-	circle = createSprite(400, 200, 50);
-	circle.addAnimation('floating', 'assets/asterisk_circle0006.png', 'assets/asterisk_circle0008.png');
+	ghost = new Sprite(0, 0, 50, 100);
+	await ghost.loadAni('floating', 'assets/ghost_standing0001.png', 7);
+
+	circle = new Sprite(500, 200, 50);
+	await circle.loadAni('floating', 'assets/asterisk_circle0006.png', 8);
+	circle.direction = 90;
 
 	ghost.overlap(circle);
-}
-
-function setup() {
-	createCanvas(800, 400);
 }
 
 function draw() {
@@ -21,9 +19,9 @@ function draw() {
 
 	// aside of setting the velocity directly you can move a sprite
 	// by providing a speed and an angle
-	direction += 2;
+	circle.direction += 2;
 	// speed, angle
-	circle.setSpeed(3, direction);
+	circle.speed = 5;
 
 	// you can rotate the sprite according the direction it is moving
 	// uncomment this

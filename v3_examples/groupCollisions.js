@@ -2,25 +2,23 @@
 
 let boxes, dots, asterisk;
 
-function preload() {
+async function setup() {
+	createCanvas(800, 400);
+
 	// create a user controlled sprite
-	asterisk = createSprite(400, 200, 120);
-	asterisk.addAnimation('assets/asterisk_normal0001.png', 3);
-	asterisk.addAnimation('stretch', 'assets/asterisk_stretching0001.png', 8);
+	asterisk = new Sprite(400, 200, 120);
+	await asterisk.loadAni('assets/asterisk_normal0001.png', 3);
+	await asterisk.loadAni('stretch', 'assets/asterisk_stretching0001.png', 8);
 
 	boxes = new Group();
-	boxes.addAnimation('assets/box0001.png', 3);
-	boxes.animation.frameDelay = 20;
+	await boxes.loadAni('assets/box0001.png', 3);
+	boxes.ani.frameDelay = 20;
 	boxes.collider = 'static';
 
 	dots = new Group();
-	dots.addAnimation('assets/small_circle0001.png', 3);
-	dots.animation.frameDelay = 30;
+	await dots.loadAni('assets/small_circle0001.png', 3);
+	dots.ani.frameDelay = 30;
 	dots.shape = 'circle';
-}
-
-function setup() {
-	createCanvas(800, 400);
 
 	for (let i = 0; i < 4; i++) {
 		new boxes.Sprite(random(0, width), random(0, height));
@@ -30,9 +28,25 @@ function setup() {
 		new dots.Sprite(random(0, width), random(0, height));
 	}
 
-	// I can define a function to be called upon collision, overlap, displace or bounce
-	// see collect() below
+	// when the asterisk overlaps a dot, the collect function is run
 	asterisk.overlap(dots, collect);
+}
+
+// the first parameter will be the sprite (individual or from a group)
+// that set the overlap or collide detection
+// the second parameter will be the sprite (individual or from a group)
+// that overlapped or collided with the first sprite
+function collect(collector, collected) {
+	// the collector is the asterisk
+	collector.ani = 'stretch'; // change animation
+	collector.ani.frame = 0; // reset frame to starting frame
+	// you can also use .autoResetAnimations to true to always reset
+	// an animation to frame 0 after changing to an animation that had
+	// already been played
+
+	// collected is the sprite in the group collectibles that triggered
+	// the event
+	collected.remove();
 }
 
 function draw() {
@@ -40,24 +54,11 @@ function draw() {
 
 	asterisk.moveTowards(mouseX, mouseY);
 
-	// if the animation is "stretch" and it reached its last frame
-	if (asterisk.animation.name == 'stretch' && asterisk.animation.frame == asterisk.animation.lastFrame) {
-		asterisk.changeAnimation('default');
+	// if the asterisk's animation is named "stretch" and it reached
+	// its last frame, change its current animation to its default animation
+	if (asterisk.ani.name == 'stretch' && asterisk.ani.frame == asterisk.ani.lastFrame) {
+		asterisk.ani = 'default';
 	}
 
 	allSprites.debug = mouseIsPressed;
-}
-
-// the first parameter will be the sprite (individual or from a group)
-// calling the function
-// the second parameter will be the sprite (individual or from a group)
-// against which the overlap, collide, bounce, or displace is checked
-function collect(collector, collected) {
-	// collector is another name for asterisk
-	// show the animation
-	collector.changeAnimation('stretch');
-	collector.animation.rewind();
-	// collected is the sprite in the group collectibles that triggered
-	// the event
-	collected.remove();
 }

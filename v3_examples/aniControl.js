@@ -1,19 +1,21 @@
 // Controlling animations
 
-let instructions = 'Click, press and hold to see different behaviors';
+let instructions = 'Click and hold anywhere on the screen to see different behaviors';
 let circle, explode, sleep, glitch;
 
-function preload() {
-	sleep = loadAnimation('assets/asterisk_stretching0001.png', 8);
+async function setup() {
+	createCanvas(800, 300);
 
-	circle = loadAnimation('assets/asterisk_circle0000.png', 8);
+	sleep = await loadAnimation('assets/asterisk_stretching0001.png', 8);
+
+	circle = await loadAni('assets/asterisk_circle0000.png', 8);
 
 	// by default animations loop
 	circle.looping = false;
 
-	explode = loadAnimation('assets/asterisk_explode0001.png', 11);
+	explode = await loadAni('assets/asterisk_explode0001.png', 11);
 
-	glitch = loadAnimation(
+	glitch = await loadAni(
 		'assets/asterisk.png',
 		'assets/triangle.png',
 		'assets/square.png',
@@ -24,10 +26,6 @@ function preload() {
 	);
 	// by default an animation plays
 	glitch.playing = false;
-}
-
-function setup() {
-	createCanvas(800, 300);
 }
 
 function draw() {

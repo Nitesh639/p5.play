@@ -1,27 +1,25 @@
-//Creating animations from sprite sheets
-let spriteSheetImage;
-let spritesheet;
-let explodeAnimation;
+// creating animations from sprite sheets
 
-function preload() {
-	// specify width and height of each frame and number of frames
-	spritesheet = loadSpriteSheet('assets/explode_sprite_sheet.png', 171, 158, 11);
-	explodeAnimation = loadAnimation(spritesheet);
+let explodeAni;
 
-	// load the full sprite sheet for example reference only
-	spriteSheetImage = loadImage('assets/explode_sprite_sheet.png');
-}
+async function setup() {
+	createCanvas(800, 200);
 
-function setup() {
-	createCanvas(800, 225);
+	// Load an animation from a SpriteSheet, an image which contains
+	// all the frames of an animation or multiple animations.
+	// loadAnimation(spriteSheet, atlas);
+	explodeAni = await loadAnimation('assets/explode_sprite_sheet.png', { size: [171, 158], frames: 11 });
+	// Since the size of the animated character is the same for every frame
+	// of animation, an atlas object can be used to specify the size and how
+	// many frames of animation there are.
 }
 
 function draw() {
-	clear();
+	background(255);
 
 	// animate the sprite sheet
-	animation(explodeAnimation, 100, 130);
+	animation(explodeAni, 100, 100);
 
 	// show full sheet for example reference
-	image(spriteSheetImage, 250, 40, 500, 154);
+	image(explodeAni.spriteSheet, 250, 20, 500, 154);
 }

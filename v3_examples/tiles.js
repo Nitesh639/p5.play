@@ -1,10 +1,6 @@
 let world, player, tileSize, logo;
 
-function preload() {
-	logo = loadImage('assets/quintos_logo.png');
-}
-
-function setup() {
+async function setup() {
 	createCanvas(384, 200);
 	gridSize = 32;
 	world = new World(0, 0, gridSize);

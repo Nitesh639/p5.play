@@ -1,12 +1,10 @@
 let icon;
 
-function preload() {
-	icon = loadImage('assets/quintos_logo.png');
-}
-
-function setup() {
+async function setup() {
 	createCanvas(800, 400);
-	new World(0, 9.8); // creates a world with gravity
+	new World(0, 10); // creates a world with gravity
+
+	icon = await loadImage('assets/quintos_logo.png');
 
 	// angled platforms to drop sprites onto
 	// Sprite(x, y, [length, angle], colliderType)

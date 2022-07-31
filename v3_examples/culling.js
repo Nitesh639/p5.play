@@ -9,11 +9,13 @@ let pinkDots, greenDots, walls;
 let showPinkRect = 0;
 let showGreenRect = 0;
 
-function preload() {
+async function setup() {
+	createCanvas(800, 400);
+
 	walls = new Group();
-	walls.addAnimation('box', 'assets/box0001.png', 3);
+	await walls.loadAni('box', 'assets/box0001.png', 3);
 	walls.ani.frameDelay = 16;
-	walls.addAnimation('small_platform', 'assets/small_platform0001.png', 3);
+	await walls.loadAni('small_platform', 'assets/small_platform0001.png', 3);
 	walls.ani.frameDelay = 16;
 	walls.collider = 'static';
 
@@ -22,16 +24,14 @@ function preload() {
 	dots.bounciness = 1;
 
 	pinkDots = new dots.Group();
-	pinkDots.addAnimation('assets/small_circle0001.png', 3);
+	await pinkDots.loadAni('assets/small_circle0001.png', 3);
 	pinkDots.ani.frameDelay = 30;
 
 	greenDots = new dots.Group();
-	greenDots.addAnimation('assets/small_circle0004.png', 6);
+	await greenDots.loadAni('assets/small_circle0004.png', 6);
 	greenDots.ani.frameDelay = 30;
-}
 
-function setup() {
-	createCanvas(800, 400);
+	// await delay(10000);
 
 	// top and bottom walls
 	new walls.Sprite('small_platform', width / 2, 100);
@@ -60,6 +60,8 @@ function makeDots() {
 function draw() {
 	background(255);
 
+	stroke(0);
+	strokeWeight(1);
 	textAlign(CENTER);
 	text(instructions, width / 2, height - 20);
 

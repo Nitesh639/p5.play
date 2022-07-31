@@ -1,6 +1,5 @@
-function setup() {
+async function setup() {
 	createCanvas(800, 200);
-	background(100);
 
 	// create a hexagon sprite
 	let x = width * 0.5;

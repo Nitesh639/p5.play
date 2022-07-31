@@ -1,6 +1,6 @@
 let boxes, cursor;
 
-function setup() {
+async function setup() {
 	createCanvas(800, 400);
 
 	boxes = new Group();
