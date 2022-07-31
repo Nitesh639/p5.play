@@ -2,11 +2,11 @@
 
 // In this first example I'll explain the basics of p5.js and p5.play.
 
-// You can edit this file and press "Run" to restart the program with
+// You can edit this file and press Play to restart the program with
 // your changes. You don't have to wait for the code to compile or load.
 // That's the beauty of JavaScript!
 
-// p5.js runs this function once when it is ready to start your program
+// p5.js runs this async function one time when its ready to start your program
 async function setup() {
 	createCanvas(800, 400);
 }
