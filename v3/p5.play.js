@@ -2964,6 +2964,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		Group.prototype.addAnimation =
 		Sprite.prototype.addAni =
 		Group.prototype.addAni =
+		Sprite.prototype.addImage =
+		Group.prototype.addImage =
+		Sprite.prototype.addImg =
+		Group.prototype.addImg =
 			function () {
 				let args = [...arguments];
 				let name, ani;
@@ -2998,6 +3002,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		Group.prototype.addAnis =
 		Sprite.prototype.addAnimations =
 		Group.prototype.addAnimations =
+		Sprite.prototype.addImages =
+		Group.prototype.addImages =
+		Sprite.prototype.addImgs =
+		Group.prototype.addImgs =
 			function () {
 				let args = arguments;
 				let atlases;

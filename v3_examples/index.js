@@ -59,9 +59,9 @@ let examples = {
 		tiles: 'Tiles [TODO]'
 	},
 	Games: {
-		pong: 'Pong [TODO]',
+		pong: 'Pong',
 		asteroids: 'Asteroids [TODO]',
-		breakout: 'Breakout [TODO]',
+		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird [TODO]'
 	}
 };
