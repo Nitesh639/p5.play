@@ -27,7 +27,7 @@ function startNewGame() {
 	ship.addImage('normal', shipImage);
 	ship.addAnimation('thrust', 'assets/asteroids_ship0002.png', 'assets/asteroids_ship0007.png');
 
-	bullets = new Group();
+	lasers = new Group();
 
 	asteroids = new Group();
 	for (let i = 0; i < 8; i++) {
@@ -52,7 +52,7 @@ function draw() {
 		if (s.position.y > height + MARGIN) s.position.y = -MARGIN;
 	}
 
-	asteroids.overlap(bullets, asteroidHit);
+	asteroids.overlap(lasers, asteroidHit);
 
 	asteroids.overlap(ship, () => {
 		text('Game Over!', width / 2, height / 2);
@@ -81,7 +81,7 @@ function draw() {
 		bullet.addImage(bulletImage);
 		bullet.setSpeed(10 + ship.getSpeed(), ship.rotation);
 		bullet.life = 30;
-		bullets.add(bullet);
+		lasers.add(bullet);
 	}
 
 	if (!asteroids.length) text('You won!', width / 2, height / 2);

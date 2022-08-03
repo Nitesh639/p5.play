@@ -1,29 +1,32 @@
 // Asteroids clone
 
-let bullets, asteroids, ship, shipImage, bulletImage, particleImage, gameOverFrame;
+let asteroids, ship, lasers, particles, gameOverFrame;
 let MARGIN = 40;
 
 function preload() {
-	width = 800;
-	height = 600;
-
 	ship = new Sprite(0, 0, 20);
-	ship.friction = 0.02;
 	ship.addImg('assets/asteroids_ship0001.png');
 	ship.addAni('thrust', 'assets/asteroids_ship0002.png', 7);
+	ship.rotationDrag = 1;
 
-	bullets = new Group();
+	lasers = new Group();
+	lasers.addImg('assets/asteroids_bullet.png');
+
+	particles = new Group();
+	particles.addImg('assets/asteroids_particle.png');
 
 	asteroids = new Group();
 	for (let i = 0; i < 3; i++) {
-		asteroids.addImg('assets/asteroid' + i + '.png');
+		asteroids.addImg('a' + i, 'assets/asteroid' + i + '.png');
 	}
 }
 
 function setup() {
-	createCanvas(800, 600);
+	createCanvas(800, 800);
 
-	asteroids.overlap(bullets, asteroidHit);
+	ship.overlap(lasers);
+
+	asteroids.collide(lasers, asteroidHit);
 
 	asteroids.overlap(ship, gameOver);
 
@@ -36,8 +39,8 @@ function startNewGame() {
 
 	for (let i = 0; i < 8; i++) {
 		let ang = random(360);
-		let px = width / 2 + 1000 * cos(radians(ang));
-		let py = height / 2 + 1000 * sin(radians(ang));
+		let px = width / 2 + 1000 * cos(ang);
+		let py = height / 2 + 1000 * sin(ang);
 		createAsteroid(3, px, py);
 	}
 	gameOverFrame = 0;
@@ -50,53 +53,47 @@ function draw() {
 	text('Controls: WAS Keys + K to shoot', width / 2, 20);
 
 	for (let s of allSprites) {
-		if (s.position.x < -MARGIN) s.position.x = width + MARGIN;
-		if (s.position.x > width + MARGIN) s.position.x = -MARGIN;
-		if (s.position.y < -MARGIN) s.position.y = height + MARGIN;
-		if (s.position.y > height + MARGIN) s.position.y = -MARGIN;
+		if (s.x < -MARGIN) s.x = width + MARGIN;
+		if (s.x > width + MARGIN) s.x = -MARGIN;
+		if (s.y < -MARGIN) s.y = height + MARGIN;
+		if (s.y > height + MARGIN) s.y = -MARGIN;
 	}
 
-	if (keyDown('a')) ship.rotation -= 4;
-	if (keyDown('d')) ship.rotation += 4;
-	if (keyDown('w')) {
+	if (keyIsDown('a')) ship.rotation -= 5;
+	if (keyIsDown('d')) ship.rotation += 5;
+	if (keyIsDown('w')) {
 		ship.addSpeed(0.2, ship.rotation);
-		ship.changeAnimation('thrust');
+		ship.ani = 'thrust';
 	} else {
-		ship.changeAnimation('normal');
-	}
-
-	if (keyWentDown('k')) {
-		let bullet = new Sprite(ship.position.x, ship.position.y);
-		bullet.addImage(bulletImage);
-		bullet.setSpeed(10 + ship.getSpeed(), ship.rotation);
-		bullet.life = 30;
-		bullets.add(bullet);
+		ship.ani = 'default';
 	}
 
 	if (!asteroids.length) text('You won!', width / 2, height / 2);
 
-	drawSprites();
+	allSprites.debug = mouseIsPressed;
 }
 
-class Asteroid extends Sprite {
-	constructor(type, x, y) {
-		super(x, y); // call the Sprite constructor
+function keyPressed() {
+	if (key == 'k') {
+		let laser = new lasers.Sprite(ship.x, ship.y);
+		laser.direction = ship.rotation;
+		laser.speed = ship.speed + 10;
+		laser.life = 30;
 	}
 }
 
 function createAsteroid(type, x, y) {
-	let a = new Sprite(x, y);
+	let a = new asteroids.Sprite(x, y, 90);
 	let imgNum = round(random(0, 2));
-	a.addImage(asteroidImages[imgNum]);
-	a.setSpeed(2.5 - type / 2, random(360));
-	a.rotationSpeed = 0.5;
+	a.ani = 'a' + imgNum;
+	a.direction = random(360);
+	a.speed = 2.5 - type / 2;
+	a.rotationSpeed = random(-1, 1);
 	//a.debug = true; // uncomment to see the colliders
 	a.type = type;
 	if (type == 2) a.scale = 0.6;
 	if (type == 1) a.scale = 0.3;
 	a.mass = 2 + a.scale;
-	a.setCollider('circle', 0, 0, 50);
-	asteroids.add(a);
 	return a;
 }
 
@@ -104,14 +101,14 @@ function asteroidHit(asteroid, bullet) {
 	let newType = asteroid.type - 1;
 
 	if (newType > 0) {
-		createAsteroid(newType, asteroid.position.x, asteroid.position.y);
-		createAsteroid(newType, asteroid.position.x, asteroid.position.y);
+		createAsteroid(newType, asteroid.x, asteroid.y);
+		createAsteroid(newType, asteroid.x, asteroid.y);
 	}
 	for (let i = 0; i < 10; i++) {
-		let p = new Sprite(bullet.position.x, bullet.position.y);
-		p.addImage(particleImage);
-		p.setSpeed(random(3, 5), random(360));
-		p.friction = 0.05;
+		// bullet shards particle effect
+		let p = new particles.Sprite(bullet.x, bullet.y);
+		p.direction = random(360);
+		p.speed = random(3, 5);
 		p.life = 15;
 	}
 	bullet.remove();
@@ -120,13 +117,16 @@ function asteroidHit(asteroid, bullet) {
 
 function gameOver() {
 	text('Game Over!', width / 2, height / 2);
-	if (!gameOverFrame) {
-		spriteUpdate = false;
-		gameOverFrame = frameCount;
-	}
+
 	if (frameCount >= gameOverFrame + 60) {
-		allSprites.removeSprites();
+		asteroids.removeAll();
+		lasers.removeAll();
 		startNewGame();
-		spriteUpdate = true;
+	}
+
+	if (!gameOverFrame) {
+		gameOverFrame = frameCount;
+	} else {
+		updateSprites();
 	}
 }

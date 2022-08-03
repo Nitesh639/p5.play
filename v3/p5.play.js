@@ -366,11 +366,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 					else this._animation = ani;
 				}
 				let ts = this.tileSize;
-				if (this.ani.w != 1) {
-					w ??= this.ani.w / ts;
-				}
-				if (this.shape != 'circle' && this.ani.h > 1) {
-					h ??= this.ani.h / ts;
+				if (!w && this.ani.w != 1) {
+					w = this.ani.w / ts;
+					if (this.shape != 'circle' && this.ani.h > 1) {
+						h = this.ani.h / ts;
+					}
 				}
 			}
 
