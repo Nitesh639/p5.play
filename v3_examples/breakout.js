@@ -1,86 +1,84 @@
-//breakout close (core mechanics)
-//mouse to control the paddle, click to start
+// BREAKOUT!
+// move the mouse to control the paddle, click to start
 
-let paddle, ball, wallTop, wallBottom, wallLeft, wallRight;
-let bricks;
-let MAX_SPEED = 9;
-let WALL_THICKNESS = 30;
-let BRICK_W = 40;
-let BRICK_H = 20;
-let BRICK_MARGIN = 4;
-let ROWS = 9;
-let COLUMNS = 16;
+let walls, paddle, ball, bricks;
 
 function setup() {
 	createCanvas(800, 600);
 
-	paddle = createSprite(width / 2, height - 50, 100, 10);
-	paddle.immovable = true;
+	allSprites.collider = 'static';
+	allSprites.shapeColor = color(255);
 
-	wallTop = createSprite(width / 2, -WALL_THICKNESS / 2, width + WALL_THICKNESS * 2, WALL_THICKNESS);
-	wallTop.immovable = true;
+	walls = new Group();
+	walls.w = 30;
+	walls.h = 800;
 
-	wallBottom = createSprite(width / 2, height + WALL_THICKNESS / 2, width + WALL_THICKNESS * 2, WALL_THICKNESS);
-	wallBottom.immovable = true;
+	let wallTop = new walls.Sprite(width / 2, 0);
+	wallTop.rotation = 90;
 
-	wallLeft = createSprite(-WALL_THICKNESS / 2, height / 2, WALL_THICKNESS, height);
-	wallLeft.immovable = true;
+	// left and right walls
+	new walls.Sprite(0, height / 2);
+	new walls.Sprite(width, height / 2);
 
-	wallRight = createSprite(width + WALL_THICKNESS / 2, height / 2, WALL_THICKNESS, height);
-	wallRight.immovable = true;
+	ball = new Sprite(width / 2, height - 200, 11, 'dynamic');
+	ball.bounciness = 1;
+	ball.friction = 0;
+
+	paddle = new Sprite(width / 2, height - 50, 100, 10, 'dynamic');
+	paddle.rotationLocked = true;
 
 	bricks = new Group();
+	bricks.w = 40;
+	bricks.h = 20;
 
-	let offsetX = width / 2 - ((COLUMNS - 1) * (BRICK_MARGIN + BRICK_W)) / 2;
-	let offsetY = 80;
+	ball.collide(bricks, (ball, brick) => {
+		brick.remove();
+	});
 
-	for (let r = 0; r < ROWS; r++) {
-		for (let c = 0; c < COLUMNS; c++) {
-			let brick = createSprite(
-				offsetX + c * (BRICK_W + BRICK_MARGIN),
-				offsetY + r * (BRICK_H + BRICK_MARGIN),
-				BRICK_W,
-				BRICK_H
-			);
-			brick.shapeColor = color(255, 255, 255);
-			bricks.add(brick);
-			brick.immovable = true;
-		}
-	}
-
-	//the easiest way to avoid pesky multiple collision is to
-	//have the ball bigger than the bricks
-	ball = createSprite(width / 2, height - 200, 11, 11);
-	ball.maxSpeed = MAX_SPEED;
-	paddle.shapeColor = ball.shapeColor = color(255, 255, 255);
+	ball.collide(paddle, (ball, paddle) => {
+		ball.direction += (ball.x - paddle.x) / 2;
+		ball.speed = 10;
+	});
 }
 
 function draw() {
 	background(247, 134, 131);
 
-	paddle.position.x = constrain(mouseX, paddle.width / 2, width - paddle.width / 2);
-
-	ball.bounce(wallTop);
-	ball.bounce(wallBottom);
-	ball.bounce(wallLeft);
-	ball.bounce(wallRight);
-
-	if (ball.bounce(paddle)) {
-		let swing = (ball.position.x - paddle.position.x) / 3;
-		ball.setSpeed(MAX_SPEED, ball.getDirection() + swing);
-	}
-
-	ball.bounce(bricks, brickHit);
-
-	drawSprites();
+	paddle.moveTowards(mouseX, paddle.y, 1);
 }
 
 function mousePressed() {
-	if (ball.velocity.x == 0 && ball.velocity.y == 0) {
-		ball.setSpeed(MAX_SPEED, random(90 - 10, 90 + 10));
-	}
-}
+	// start or restart the game
+	bricks.removeAll();
 
-function brickHit(ball, brick) {
-	brick.remove();
+	let brickLayout = [
+		'.....   ......',
+		'......  ......',
+		'..  ..  ..    ',
+		'..  ..  ..    ',
+		'......  ..... ',
+		'.....   ......',
+		'..          ..',
+		'..          ..',
+		'..      ......',
+		'..      ..... '
+	];
+
+	let brickMargin = 4;
+	let rows = brickLayout.length;
+	let cols = brickLayout[0].length;
+	let offsetX = width / 2 - ((cols - 1) * (brickMargin + bricks.w)) / 2;
+	let offsetY = 80;
+
+	for (let r = 0; r < rows; r++) {
+		for (let c = 0; c < cols; c++) {
+			if (brickLayout[r][c] == ' ') continue;
+			new bricks.Sprite(offsetX + c * (bricks.w + brickMargin), offsetY + r * (bricks.h + brickMargin));
+		}
+	}
+
+	ball.x = width / 2;
+	ball.y = height - 200;
+	ball.direction = 90 + random(-10, 10);
+	ball.speed = 10;
 }

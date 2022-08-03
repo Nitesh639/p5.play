@@ -33,8 +33,10 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 	let spriteProps = [
 		'bounciness',
+		'collider',
 		'density',
 		'd',
+		'debug',
 		'diameter',
 		'direction',
 		'drag',
@@ -44,6 +46,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		'height',
 		'isSuperFast',
 		'kinematic',
+		'layer',
 		'life',
 		'mass',
 		'mirrorX',
@@ -231,16 +234,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 * @default true
 			 */
 			this.visible = true;
-
-			/**
-			 * If no image or animations are set this is color of the
-			 * placeholder rectangle
-			 *
-			 * @property shapeColor
-			 * @type {color}
-			 * @default a randomly generated color
-			 */
-			this.shapeColor = group.shapeColor || this.p.color(this.p.random(255), this.p.random(255), this.p.random(255));
 
 			this.mouseIsOver = 0;
 			this.mouseIsPressed = 0;
@@ -471,6 +464,19 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 					}
 				}
 			}
+
+			/**
+			 * If no image or animations are set this is color of the
+			 * placeholder rectangle
+			 *
+			 * @property shapeColor
+			 * @type {color}
+			 * @default a randomly generated color
+			 */
+			this.shapeColor = group.shapeColor;
+
+			if (this.shapeColor) this.p.color(this.shapeColor);
+			else this.shapeColor = this.p.color(this.p.random(255), this.p.random(255), this.p.random(255));
 		}
 
 		/**
@@ -1138,6 +1144,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._hw = val * 0.5;
 			this._resizeCollider();
 		}
+		get hw() {
+			return this._hw;
+		}
 		/**
 		 * The width of the sprite.
 		 * @property width
@@ -1148,6 +1157,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		set width(val) {
 			this.w = val;
+		}
+		get halfWidth() {
+			return this.hw;
 		}
 		/**
 		 * The height of the sprite.
@@ -1162,19 +1174,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._hh = val * 0.5;
 			this._resizeCollider();
 		}
-
-		// TODO make this work for other shapes
-		_resizeCollider() {
-			if (!this.body) return;
-			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
-				let sh = fxt.m_shape;
-				let v = scaleTo({ x: this.w, y: this.h }, this.tileSize);
-				if (sh.m_type == 'circle') {
-					sh.m_radius = v.x * 0.5;
-				}
-			}
+		get hh() {
+			return this._hh;
 		}
-
 		/**
 		 * The height of the sprite.
 		 * @property height
@@ -1185,6 +1187,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		set height(val) {
 			this.h = val;
+		}
+		get halfHeight() {
+			return this.hh;
 		}
 		/**
 		 * The diameter of a circular sprite.
@@ -1210,6 +1215,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		set diameter(val) {
 			this.d = val;
+		}
+
+		// TODO make this work for other shapes
+		_resizeCollider() {
+			if (!this.body) return;
+			for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
+				let sh = fxt.m_shape;
+				let v = scaleTo({ x: this.w, y: this.h }, this.tileSize);
+				if (sh.m_type == 'circle') {
+					sh.m_radius = v.x * 0.5;
+				}
+			}
 		}
 
 		/**
@@ -2623,33 +2640,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			return this._animation;
 		}
 
-		get debug() {
-			return this._debug;
-		}
-
-		set debug(val) {
-			for (let s of this) {
-				s.debug = val;
-			}
-			this._debug = val;
-		}
-
-		/**
-		 * The default layer for sprites in the group.
-		 *
-		 * @property layer
-		 */
-		get layer() {
-			return this._layer;
-		}
-
-		set layer(val) {
-			for (let s of this) {
-				s.layer = val;
-			}
-			this._layer = val;
-		}
-
 		snap(o, dist) {
 			dist ??= 1 || this.tileSize * 0.1;
 			for (let s of this) {
@@ -3522,6 +3512,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	 * @returns a hex color string for use by p5.js functions
 	 */
 	p5.prototype.colorPal = (c, palette) => {
+		if (c instanceof p5.Color) return c;
 		if (!world) world = new World();
 		if (typeof palette == 'number') {
 			palette = world.palettes[palette];
@@ -3530,8 +3521,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		let clr;
 		if (palette) clr = palette[c];
 		// if transparent
-		if (clr === '') return p5.prototype.color.call(this, 0, 0, 0, 0);
-		return p5.prototype.color.call(this, clr || c);
+		if (clr === '') return pInst.color(0, 0, 0, 0);
+		return pInst.color(clr || c);
 	};
 
 	/**
