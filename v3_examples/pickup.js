@@ -6,7 +6,7 @@ let player, items;
 let score = 0;
 let count = 0;
 
-async function setup() {
+function setup() {
 	createCanvas(800, 200);
 
 	let centerX = width * 0.5;
@@ -14,6 +14,7 @@ async function setup() {
 	items = new Group();
 
 	player = new Sprite(centerX, height - 30, 50, 20);
+	// a is the player, b is the item
 	player.overlap(items, (a, b) => b.remove());
 }
 

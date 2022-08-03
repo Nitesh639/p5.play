@@ -2,7 +2,7 @@
 
 let ball, walls;
 
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 
 	/* FIX */

@@ -1,4 +1,4 @@
-async function setup() {
+function setup() {
 	createCanvas(800, 200);
 
 	// create a hexagon sprite

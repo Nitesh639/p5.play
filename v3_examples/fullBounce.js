@@ -1,7 +1,7 @@
 let ball, platform;
 let gridSize = 32;
 
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 	new World(0, 9.8);
 

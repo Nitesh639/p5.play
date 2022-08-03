@@ -27,7 +27,7 @@ let examples = {
 		collisions: 'collide, overlap, displace',
 		groupCollisions: 'group collisions and events',
 		customColliders: 'custom colliders',
-		bounces: 'bounces [BUG]',
+		bounces: 'bounces',
 		collisions5: 'point and pixel overlap [TODO]',
 		displace: 'Group Displacement',
 		culling: 'Culling offscreen sprites'

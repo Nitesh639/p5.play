@@ -1,6 +1,6 @@
 let world, player, tileSize, logo;
 
-async function setup() {
+function setup() {
 	createCanvas(384, 200);
 	gridSize = 32;
 	world = new World(0, 0, gridSize);

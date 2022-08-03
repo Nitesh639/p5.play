@@ -1,4 +1,4 @@
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 
 	let centerX = width * 0.5;

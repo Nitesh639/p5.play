@@ -1,6 +1,6 @@
 let hourglass;
 
-async function setup() {
+function setup() {
 	createCanvas(400, 400);
 	new World(0, 9.8);
 

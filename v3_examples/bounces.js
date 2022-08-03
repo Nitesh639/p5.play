@@ -33,6 +33,7 @@ function setup() {
 	createCanvas(800, 400);
 
 	for (let i = 0; i < 20; i++) {
+		// new circle with a random position on the screen
 		let circle = new circles.Sprite(random(0, width), random(0, height));
 
 		// mass determines the force exchange in case of bounce

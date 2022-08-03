@@ -1,10 +1,12 @@
 let icon;
 
-async function setup() {
+function preload() {
+	icon = loadImage('assets/quintos_logo.png');
+}
+
+function setup() {
 	createCanvas(800, 400);
 	new World(0, 10); // creates a world with gravity
-
-	icon = await loadImage('assets/quintos_logo.png');
 
 	// angled platforms to drop sprites onto
 	// Sprite(x, y, [length, angle], colliderType)
@@ -14,6 +16,11 @@ async function setup() {
 
 function draw() {
 	background(255);
+
+	// draw all sprites before the info text
+	allSprites.draw();
+
+	// info textbox
 	rect(15, 5, 120, 65);
 	text('Click to drop sprites', 20, 20);
 	text('sprites: ' + allSprites.length, 20, 40);

@@ -2,7 +2,7 @@ let circles;
 let numOfBigCircles = 3;
 let numOfLittleCircles = 150;
 
-async function setup() {
+function setup() {
 	createCanvas(400, 400);
 
 	// by default the velocity threshold is higher to avoid jittering on

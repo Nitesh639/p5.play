@@ -1,6 +1,6 @@
 let sides;
 
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 
 	sides = 3;

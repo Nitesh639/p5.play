@@ -1,6 +1,6 @@
 let x, y, sides, len, angle;
 
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 	new World(0, 9.8);
 

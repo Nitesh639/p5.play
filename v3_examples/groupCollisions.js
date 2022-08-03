@@ -23,6 +23,7 @@ function setup() {
 	createCanvas(800, 400);
 
 	for (let i = 0; i < 4; i++) {
+		// new box with a random position on the screen
 		new boxes.Sprite(random(0, width), random(0, height));
 	}
 
