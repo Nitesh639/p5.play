@@ -1,17 +1,19 @@
 // Moving sprites
 let ghost, circle;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	ghost = new Sprite(0, 0, 50, 100);
-	await ghost.loadAni('floating', 'assets/ghost_standing0001.png', 7);
+	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
 
 	circle = new Sprite(500, 200, 50);
-	await circle.loadAni('floating', 'assets/asterisk_circle0006.png', 8);
+	circle.addAni('floating', 'assets/asterisk_circle0006.png', 8);
 	circle.direction = 90;
 
 	ghost.overlap(circle);
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

@@ -5,15 +5,13 @@
 
 let ghost;
 
-async function setup() {
-	createCanvas(800, 300);
-
+function preload() {
 	// create a new sprite and add the 3 animations
 	ghost = new Sprite(400, 150, 50, 100);
 
 	// loadAni is short for loadAnimation
 	// loadAni(name, firstFrame, amountOfFrames)
-	await ghost.loadAni('floating', 'assets/ghost_standing0001.png', 7);
+	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
 
 	// offset is the distance of the animation from the center of the sprite
 	// in this case since the animations have different heights, I offset 18
@@ -25,9 +23,13 @@ async function setup() {
 	// an animation's properties without needing to store it in a
 	// separate variable.
 
-	await ghost.loadAni('moving', 'assets/ghost_walk0001.png', 4);
+	ghost.addAni('moving', 'assets/ghost_walk0001.png', 4);
 
-	await ghost.loadAni('spinning', 'assets/ghost_spin0001.png', 3);
+	ghost.addAni('spinning', 'assets/ghost_spin0001.png', 3);
+}
+
+function setup() {
+	createCanvas(800, 300);
 }
 
 function draw() {

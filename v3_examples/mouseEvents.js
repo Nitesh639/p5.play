@@ -3,17 +3,15 @@
 
 let asterisk, ghost, draggedSprite;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	ghost = new Sprite(200, 200);
-	await ghost.loadAni('assets/ghost_spin0001.png', 3);
+	ghost.addAni('assets/ghost_spin0001.png', 3);
 
 	asterisk = new Sprite(600, 200, 110);
-	await asterisk.loadAni('stretch', 'assets/asterisk_stretching0001.png', 8);
-	await asterisk.loadAni('transform', 'assets/asterisk_circle0001.png', 8);
+	asterisk.addAni('stretch', 'assets/asterisk_stretching0001.png', 8);
+	asterisk.addAni('transform', 'assets/asterisk_circle0001.png', 8);
 	asterisk.ani.looping = false;
-	await asterisk.loadAni('assets/asterisk_normal0001.png', 3);
+	asterisk.addAni('assets/asterisk_normal0001.png', 3);
 
 	asterisk.mouseOver = () => {
 		asterisk.ani = 'stretch';
@@ -37,6 +35,10 @@ async function setup() {
 	asterisk.mouseReleased = () => {
 		asterisk.ani = ['!transform', 'default'];
 	};
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

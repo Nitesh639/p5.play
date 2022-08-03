@@ -4,19 +4,20 @@ let mouse_moved = false;
 let touch_started = false;
 let tiles, explosion, player;
 
-async function setup() {
-	createCanvas(800, 400);
+function preload() {
+	width = 800;
+	height = 400;
 
 	new World(0, 2);
 
 	// Create the exploding star sprite and add its animation
 	explosion = new Sprite(width / 2, 100, 171, 158, 'none');
-	explosion.spriteSheet = await loadImage('assets/explode_sprite_sheet.png');
+	explosion.spriteSheet = loadImage('assets/explode_sprite_sheet.png');
 	explosion.addAni({ frames: 11, delay: 8 });
 
 	// Create the Player sprite and add it's animations
 	player = new Sprite(100, 200, 70, 94);
-	player.spriteSheet = await loadImage('assets/player_spritesheet.png');
+	player.spriteSheet = loadImage('assets/player_spritesheet.png');
 	player.addAni('walk', [
 		[0, 0],
 		[71, 0],
@@ -38,9 +39,9 @@ async function setup() {
 	// tiles.collider = 'static';
 	// tiles.w = 70;
 	// tiles.h = 70;
-	// tiles.spriteSheet = await loadImage('assets/tiles_spritesheet.png');
+	// tiles.spriteSheet = loadImage('assets/tiles_spritesheet.png');
 	// // Load the frame data for the tiles
-	// tileFrames = await loadJSON('assets/tiles.json');
+	// tileFrames = loadJSON('assets/tiles.json');
 	// tiles.addAnis(tileFrames);
 
 	// // Draw the ground tiles
@@ -51,6 +52,10 @@ async function setup() {
 	// // Draw the sign tiles
 	// new tiles.Sprite('signExit', 700, 295, 'none');
 	// new tiles.Sprite('signRight', 0, 295, 'none');
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

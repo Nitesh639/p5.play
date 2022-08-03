@@ -3,11 +3,9 @@
 let circles;
 let boxes;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	circles = new Group();
-	await circles.loadAnimation('assets/asterisk_circle0006.png', 8);
+	circles.addAni('assets/asterisk_circle0006.png', 8);
 	circles.ani.frameDelay = floor(random(120, 240));
 
 	circles.shape = 'circle';
@@ -24,7 +22,7 @@ async function setup() {
 	circles.friction = 0;
 
 	boxes = new Group();
-	await boxes.loadAnimation('assets/box0001.png', 3);
+	boxes.addAni('assets/box0001.png', 3);
 	boxes.ani.frameDelay = 60;
 	boxes.collider = 'static';
 	// ternary conditions, fancy eh?
@@ -40,6 +38,10 @@ async function setup() {
 	for (let j = 0; j < 4; j++) {
 		new boxes.Sprite(random(0, width), random(0, height));
 	}
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

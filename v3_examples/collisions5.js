@@ -7,20 +7,23 @@
 
 let triangle, cloud, platform;
 
-function setup() {
-	createCanvas(800, 400);
+function preload() {
 	new World(0, 10); // vertical gravity of 10
 
 	triangle = new Sprite(300, 150, [88, -120, 3]);
-	await triangle.loadAni('assets/triangle.png');
+	triangle.addAni('assets/triangle.png');
 	triangle.layer = 10;
 
 	cloud = new Sprite(500, 150, 50);
-	await cloud.loadAni('assets/cloud_breathing0001.png', 9);
-	await cloud.loadAni('transformed', 'assets/asterisk_normal0001.png', 3);
+	cloud.addAni('assets/cloud_breathing0001.png', 9);
+	cloud.addAni('transformed', 'assets/asterisk_normal0001.png', 3);
 
 	platform = new Sprite(400, 300, 300, 100, 'static');
-	await platform.loadAni('assets/platform.png');
+	platform.addAni('assets/platform.png');
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

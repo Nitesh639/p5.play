@@ -4,13 +4,11 @@
 // in order to be displayed during the draw cycle.
 let ghostAni, shapeShifterAni;
 
-// Images and animations should be loaded in the async setup function
-async function setup() {
-	createCanvas(800, 300);
-
+// Images and animations should be loaded in the preload function
+function preload() {
 	// create an animation from a list of images
 	// each image will be uses as one frame in the animation
-	shapeShifterAni = await loadAnimation(
+	shapeShifterAni = loadAnimation(
 		'assets/asterisk.png',
 		'assets/triangle.png',
 		'assets/square.png',
@@ -26,7 +24,11 @@ async function setup() {
 
 	// Create an animation from a sequence of numbered images using the
 	// path to the first image and the index of the last image.
-	ghostAni = await loadAnimation('assets/ghost_standing0001.png', 7);
+	ghostAni = loadAnimation('assets/ghost_standing0001.png', 7);
+}
+
+function setup() {
+	createCanvas(800, 300);
 }
 
 function draw() {

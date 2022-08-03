@@ -1,4 +1,5 @@
 var p5functions = [
+	'preload',
 	'setup',
 	'draw',
 	'keyPressed',

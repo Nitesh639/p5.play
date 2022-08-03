@@ -2,13 +2,15 @@
 // new sprite are drawn on top of old ones
 // click to sort the sprites depth according to their y coordinates
 
-async function setup() {
-	createCanvas(800, 400);
+function preload() {
+	loadAni('box', 'assets/box0001.png');
+	loadAni('ghost', 'assets/ghost_standing0004.png');
+	loadAni('cloud', 'assets/cloud_breathing0001.png');
+	loadAni('square', 'assets/square.png');
+}
 
-	await loadAni('box', 'assets/box0001.png');
-	await loadAni('ghost', 'assets/ghost_standing0004.png');
-	await loadAni('cloud', 'assets/cloud_breathing0001.png');
-	await loadAni('square', 'assets/square.png');
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

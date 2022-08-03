@@ -1,8 +1,6 @@
 let boxes, cursor;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	boxes = new Group();
 
 	for (let i = 0; i < 3; i++) {
@@ -18,6 +16,10 @@ async function setup() {
 		boxes.add(box);
 	}
 	cursor = 0;
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

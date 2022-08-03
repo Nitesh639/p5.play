@@ -6,15 +6,17 @@ instructions += 'Click and hold to make the cloud invisible';
 
 let cloud, splatAni;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	cloud = new Sprite(400, 200, 120);
-	await cloud.loadAni('assets/cloud_breathing0001.png', 9);
+	cloud.addAni('assets/cloud_breathing0001.png', 9);
 
 	cloud.speed = 3;
 
-	splatAni = await loadAni('assets/asterisk_explode0001.png', 11);
+	splatAni = loadAni('assets/asterisk_explode0001.png', 11);
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {

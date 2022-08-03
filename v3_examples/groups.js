@@ -2,28 +2,29 @@
 
 let clouds, ghosts, asterisk;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	// Most games have sprites that have similar properties and behaviors,
 	// such as the ghosts in PacMan. Use sprite groups to easily create
 	// sprites that have the same traits as other sprites in the group.
+
+	allSprites.diameter = 120;
+
 	clouds = new Group();
 	clouds.layer = 0;
 	clouds.collider = 'none'; // no physics body collider
 	clouds.rotationSpeed = -2;
-	await clouds.loadAni('assets/cloud_pulsing0001.png', 7);
+	clouds.addAni('assets/cloud_pulsing0001.png', 7);
 	clouds.ani.frameDelay = 40;
 
 	ghosts = new Group();
 	ghosts.layer = 1;
 	ghosts.collider = 'none';
-	await ghosts.loadAni('assets/ghost_standing0001.png', 7);
+	ghosts.addAni('assets/ghost_standing0001.png', 7);
 	ghosts.ani.frameDelay = 30;
 
 	asterisk = new Sprite();
 	asterisk.layer = 2;
-	await asterisk.loadAni('assets/asterisk_normal0001.png', 3);
+	asterisk.addAni('assets/asterisk_normal0001.png', 3);
 	asterisk.ani.frameDelay = 8;
 
 	// assign new sprites to the respective groups
@@ -31,10 +32,14 @@ async function setup() {
 		// Group sprites inherit the traits from their group
 		// but these sprites are still unique and all their properties are
 		// still editable.
-		new ghosts.Sprite(random(0, width), random(0, height));
+		new ghosts.Sprite(random(0, 800), random(0, 400));
 
-		new clouds.Sprite(random(0, width), random(0, height));
+		new clouds.Sprite(random(0, 800), random(0, 400));
 	}
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 function draw() {
@@ -52,4 +57,6 @@ function draw() {
 	// at a specified tracking ratio
 	asterisk.moveTowards(mouseX, mouseY, 0.1);
 	// 1 represents 1:1 tracking, the mouse moves to the destination immediately, 0 represents no tracking
+
+	allSprites.debug = mouseIsPressed;
 }

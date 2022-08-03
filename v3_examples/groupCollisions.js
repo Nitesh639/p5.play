@@ -2,21 +2,19 @@
 
 let boxes, dots, asterisk;
 
-async function setup() {
-	createCanvas(800, 400);
-
+function preload() {
 	// create a user controlled sprite
 	asterisk = new Sprite(400, 200, 120);
-	await asterisk.loadAni('assets/asterisk_normal0001.png', 3);
-	await asterisk.loadAni('stretch', 'assets/asterisk_stretching0001.png', 8);
+	asterisk.addAni('assets/asterisk_normal0001.png', 3);
+	asterisk.addAni('stretch', 'assets/asterisk_stretching0001.png', 8);
 
 	boxes = new Group();
-	await boxes.loadAni('assets/box0001.png', 3);
+	boxes.addAni('assets/box0001.png', 3);
 	boxes.ani.frameDelay = 20;
 	boxes.collider = 'static';
 
 	dots = new Group();
-	await dots.loadAni('assets/small_circle0001.png', 3);
+	dots.addAni('assets/small_circle0001.png', 3);
 	dots.ani.frameDelay = 30;
 	dots.shape = 'circle';
 
@@ -30,6 +28,10 @@ async function setup() {
 
 	// when the asterisk overlaps a dot, the collect function is run
 	asterisk.overlap(dots, collect);
+}
+
+function setup() {
+	createCanvas(800, 400);
 }
 
 // the first parameter will be the sprite (individual or from a group)

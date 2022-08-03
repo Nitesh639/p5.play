@@ -7,7 +7,7 @@
 // That's the beauty of JavaScript!
 
 // p5.js runs this async function one time when its ready to start your program
-async function setup() {
+function setup() {
 	createCanvas(800, 400);
 }
 

@@ -3,9 +3,7 @@
 
 let box, asterisk, ghost, cloud;
 
-async function setup() {
-	createCanvas(800, 300);
-
+function preload() {
 	// if you create a new sprite without an animation,
 	// the sprite's collider will be shown
 	box = new Sprite(100, 150, 50, 100);
@@ -13,13 +11,17 @@ async function setup() {
 	box.shapeColor = color(222, 125, 2);
 
 	asterisk = new Sprite(300, 150, 110); // circle with diameter of 110
-	await asterisk.loadAnimation('assets/asterisk.png');
+	asterisk.addAni('assets/asterisk.png');
 
 	ghost = new Sprite(500, 150, 60, 128);
-	await ghost.loadAni('floating', 'assets/ghost_standing0001.png', 7);
+	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
 
 	cloud = new Sprite(700, 150, 120);
-	await cloud.loadAni('breathing', 'assets/cloud_breathing0001.png', 5);
+	cloud.addAni('breathing', 'assets/cloud_breathing0001.png', 5);
+}
+
+function setup() {
+	createCanvas(800, 300);
 }
 
 function draw() {

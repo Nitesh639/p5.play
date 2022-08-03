@@ -5,11 +5,8 @@
 let stretchy;
 let face;
 
-async function setup() {
-	createCanvas(800, 400);
-	noStroke();
-
-	face = await loadImage('assets/face.png');
+function preload() {
+	face = loadImage('assets/face.png');
 
 	stretchy = new Sprite(400, 200, 10, 10);
 
@@ -34,6 +31,11 @@ async function setup() {
 
 		image(face, stretchy.vel.x * 2, stretchy.vel.y * 2);
 	};
+}
+
+function setup() {
+	createCanvas(800, 400);
+	noStroke();
 }
 
 function draw() {

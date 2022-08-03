@@ -3,19 +3,17 @@
 let instructions = 'Click and hold anywhere on the screen to see different behaviors';
 let circle, explode, sleep, glitch;
 
-async function setup() {
-	createCanvas(800, 300);
+function preload() {
+	sleep = loadAnimation('assets/asterisk_stretching0001.png', 8);
 
-	sleep = await loadAnimation('assets/asterisk_stretching0001.png', 8);
-
-	circle = await loadAni('assets/asterisk_circle0000.png', 8);
+	circle = loadAni('assets/asterisk_circle0000.png', 8);
 
 	// by default animations loop
 	circle.looping = false;
 
-	explode = await loadAni('assets/asterisk_explode0001.png', 11);
+	explode = loadAni('assets/asterisk_explode0001.png', 11);
 
-	glitch = await loadAni(
+	glitch = loadAni(
 		'assets/asterisk.png',
 		'assets/triangle.png',
 		'assets/square.png',
@@ -26,6 +24,10 @@ async function setup() {
 	);
 	// by default an animation plays
 	glitch.playing = false;
+}
+
+function setup() {
+	createCanvas(800, 300);
 }
 
 function draw() {
