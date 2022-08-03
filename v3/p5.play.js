@@ -2524,10 +2524,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			super(...args);
 			this.p = pInst;
 
+			// if the allSprites group exists, and the world doesn't exist,
+			// create a new World
 			if (this.p.allSprites && !world) world = new World();
-			else this._isAllSpritesGroup = true;
+			// if all sprites doesn't exist yet,
+			// this group is the allSprites group
+			if (!this.p.allSprites) this._isAllSpritesGroup = true;
 
-			this.parent = 0;
+			if (!this._isAllSpritesGroup) this.parent = 0;
 			if (parent) this.parent = parent.idNum;
 
 			/**
