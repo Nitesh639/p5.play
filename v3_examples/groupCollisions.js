@@ -17,6 +17,10 @@ function preload() {
 	dots.addAni('assets/small_circle0001.png', 3);
 	dots.ani.frameDelay = 30;
 	dots.shape = 'circle';
+}
+
+function setup() {
+	createCanvas(800, 400);
 
 	for (let i = 0; i < 4; i++) {
 		new boxes.Sprite(random(0, width), random(0, height));
@@ -28,10 +32,6 @@ function preload() {
 
 	// when the asterisk overlaps a dot, the collect function is run
 	asterisk.overlap(dots, collect);
-}
-
-function setup() {
-	createCanvas(800, 400);
 }
 
 // the first parameter will be the sprite (individual or from a group)

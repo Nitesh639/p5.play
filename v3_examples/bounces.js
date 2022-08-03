@@ -27,6 +27,10 @@ function preload() {
 	boxes.collider = 'static';
 	// ternary conditions, fancy eh?
 	boxes.rotation = () => (boxes.length % 2 ? 0 : 90);
+}
+
+function setup() {
+	createCanvas(800, 400);
 
 	for (let i = 0; i < 20; i++) {
 		let circle = new circles.Sprite(random(0, width), random(0, height));
@@ -38,10 +42,6 @@ function preload() {
 	for (let j = 0; j < 4; j++) {
 		new boxes.Sprite(random(0, width), random(0, height));
 	}
-}
-
-function setup() {
-	createCanvas(800, 400);
 }
 
 function draw() {

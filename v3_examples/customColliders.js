@@ -22,7 +22,7 @@ function preload() {
 
 	bubbly = new Sprite(650, 180, 75, 75, 'static');
 	bubbly.addAni('assets/bubbly0001.png', 4);
-	bubbly.ani.offsetY = -26;
+	bubbly.ani.offset.y = -26;
 
 	circle = new Sprite(400, 350, 110);
 	circle.addAni('assets/asterisk_circle0006.png', 8);
