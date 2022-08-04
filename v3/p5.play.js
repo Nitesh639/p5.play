@@ -11,9 +11,11 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 	// store a reference to the p5 instance that p5play is being added to
 	let pInst = this;
+	// change the angle mode to degrees
 	this.angleMode(p5.prototype.DEGREES);
 
 	const pl = planck;
+	// set the velocity threshold to allow for slow moving objects
 	pl.Settings.velocityThreshold = 0.19;
 	let plScale = 60;
 
@@ -3961,6 +3963,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				cb();
 				pInst._decrementPreload();
 			}
+			_img.cbs = [];
 		});
 		img.cbs = [];
 		if (typeof args[1] == 'number') {

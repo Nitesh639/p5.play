@@ -10,7 +10,7 @@ let examples = {
 	Sprites: {
 		creation: 'creation',
 		appearance: 'appearance',
-		spriteSheets: 'sprite sheets',
+		spritesheets: 'sprite sheets',
 		movements: 'movements',
 		life: 'lifespan and visibility',
 		layer: 'layer and drawing order',
