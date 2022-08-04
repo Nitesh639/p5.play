@@ -11,7 +11,7 @@ function preload() {
 	new World(0, 10);
 
 	// Create the Player sprite and add it's animations
-	player = new Sprite(70, 200, 40, 94);
+	player = new Sprite(70, 200, 20, 94);
 	player.spriteSheet = loadImage('assets/player_spritesheet.png');
 	player.addImg('walk', {
 		frames: [
