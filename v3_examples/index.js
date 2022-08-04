@@ -10,7 +10,7 @@ let examples = {
 	Sprites: {
 		creation: 'creation',
 		appearance: 'appearance',
-		spritesheets: 'Sprite Sheets',
+		spriteSheets: 'sprite sheets',
 		movements: 'movements',
 		life: 'lifespan and visibility',
 		layer: 'layer and drawing order',
@@ -18,8 +18,8 @@ let examples = {
 		customDraw: 'custom draw function'
 	},
 	Animation: {
-		aniImages: 'Image based',
-		aniSpriteSheet: 'SpriteSheet based',
+		aniImages: 'image based',
+		aniSpriteSheet: 'sprite sheet based',
 		changeAni: 'change animation',
 		aniControl: 'control'
 	},
@@ -29,25 +29,22 @@ let examples = {
 		customColliders: 'custom colliders',
 		bounces: 'bounces',
 		collisions5: 'point and pixel overlap [TODO]',
-		displace: 'Group Displacement',
-		culling: 'Culling offscreen sprites'
+		displace: 'group displacement',
+		culling: 'culling offscreen sprites'
 	},
 	'User Input': {
-		mouseEvents: 'Mouse events on sprites',
-		keyPresses: 'Keyboard and mouse input [TODO]'
+		mouseEvents: 'mouse events on sprites',
+		keyPresses: 'keyboard and mouse input [TODO]'
 	},
 	Camera: {
-		camera: 'Using the virtual camera [TODO]',
-		mouseCamera: 'Mouse events with camera [TODO]'
+		camera: 'using the virtual camera [TODO]',
+		mouseCamera: 'mouse events with camera [TODO]'
 	},
 	Advanced: {
-		ballPit: 'Ball Pit',
-		drop: 'Drop',
-		hourglass: 'Hourglass',
-		tumbler: 'Tumbler',
-		tunneling: 'Tunneling',
-		slowBounce: 'Slow Bounce',
-		fullBounce: 'Full Bounce [BUG]',
+		ballPit: 'ball pit',
+		drop: 'drop',
+		hourglass: 'hourglass',
+		tumbler: 'tumbler',
 		pickup: 'Pickup'
 	},
 	Shapes: {
@@ -55,12 +52,17 @@ let examples = {
 		polygons: 'Polygons',
 		star: 'Star'
 	},
+	Tests: {
+		tunneling: 'tunneling',
+		slowBounce: 'slow bounce',
+		fullBounce: 'full bounce [BUG]'
+	},
 	Tiles: {
 		tiles: 'Tiles [TODO]'
 	},
 	Games: {
 		pong: 'Pong',
-		asteroids: 'Asteroids [TODO]',
+		asteroids: 'Asteroids',
 		breakout: 'Breakout',
 		flappyBird: 'Flappy Bird [TODO]'
 	}

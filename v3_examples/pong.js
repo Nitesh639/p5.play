@@ -1,5 +1,5 @@
 // Pong
-// use w/s to move the left paddle and up/down to move the right paddle
+// use w/s to move the left paddle and i/k to move the right paddle
 
 let paddleL, paddleR, ball, wallTop, wallBottom;
 
@@ -48,9 +48,9 @@ function draw() {
 		paddleL.y += 10;
 	}
 
-	if (isKeyDown('ArrowUp') && paddleR.y > wallTop.y) {
+	if (isKeyDown('i') && paddleR.y > wallTop.y) {
 		paddleR.y -= 10;
-	} else if (isKeyDown('ArrowDown') && paddleR.y < wallBottom.y) {
+	} else if (isKeyDown('k') && paddleR.y < wallBottom.y) {
 		paddleR.y += 10;
 	}
 
