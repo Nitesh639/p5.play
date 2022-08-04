@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Group", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Group", "classes/Sprite", "classes/SpriteAnimation"]'>
         </form>
     </div>
 </div>
@@ -41,7 +41,6 @@
                 <li><a href="../classes/Group.html">Group</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
-                <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
     </div>
@@ -105,9 +104,7 @@ index is 3 then "image2.png" and "image3.png" will be loaded as well.</p>
 			<strong>Methods</strong>
 			<ul>
 				<li class=""><a href="#method-draw"><span class="im">draw</span>(<span class="ia">x</span><span class="ia">y</span><span class="ia">r</span>)</a></li>
-				<li class=""><a href="#method-getFrameImage"><span class="im">getFrameImage</span>()</a></li>
-				<li class=""><a href="#method-getImageAt"><span class="im">getImageAt</span>(<span class="ia">frame</span>)</a></li>
-				<li class="deprectated"><a href="#method-getWidth"><span class="im">getWidth</span>()</a></li>
+				<li class=""><a href="#method-getImage"><span class="im">getImage</span>()</a></li>
 				<li class=""><a href="#method-goToFrame"><span class="im">goToFrame</span>(<span class="ia">toFrame</span>)</a></li>
 				<li class=""><a href="#method-nextFrame"><span class="im">nextFrame</span>()</a></li>
 				<li class=""><a href="#method-onComplete"><span class="im">onComplete</span>()</a></li>
@@ -157,7 +154,7 @@ index is 3 then "image2.png" and "image3.png" will be loaded as well.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1835"><code>v3&#x2F;p5.play.js:1835</code></a>
+		<a href="../files/v3_p5.play.js.html#l1942"><code>v3&#x2F;p5.play.js:1942</code></a>
 		</p>
 
 
@@ -210,7 +207,7 @@ let walking = new SpriteAnimation("walking0001.png", 5);</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2092"><code>v3&#x2F;p5.play.js:2092</code></a>
+		<a href="../files/v3_p5.play.js.html#l2302"><code>v3&#x2F;p5.play.js:2302</code></a>
 		</p>
 
 
@@ -230,7 +227,7 @@ Updates the frames automatically.</p>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>x coordinate</p>
+					<div class="param-description"><p>horizontal position</p>
 </div>
 
 				</li>
@@ -239,7 +236,7 @@ Updates the frames automatically.</p>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>y coordinate</p>
+					<div class="param-description"><p>vertical position</p>
 </div>
 
 				</li>
@@ -258,9 +255,9 @@ Updates the frames automatically.</p>
 
 
 </div>
-<div id="method-getFrameImage" class="method item ">
+<div id="method-getImage" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>getFrameImage</code></span>
+	<span class="name"><code>getImage</code></span>
 
 		<span class="paren">()</span>
 		<span class="returns-inline">
@@ -276,7 +273,7 @@ Updates the frames automatically.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2315"><code>v3&#x2F;p5.play.js:2315</code></a>
+		<a href="../files/v3_p5.play.js.html#l2516"><code>v3&#x2F;p5.play.js:2516</code></a>
 		</p>
 
 
@@ -293,110 +290,6 @@ Updates the frames automatically.</p>
 			<div class="returns-description">
 						<span class="type">p5.Image</span>:
 					<p>Current frame image</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-getImageAt" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>getImageAt</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>frame</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-		<span class="returns-inline">
-			<span class="type">p5.Image</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l2325"><code>v3&#x2F;p5.play.js:2325</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Returns the frame image at the specified frame number.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">frame</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Frame number</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">p5.Image</span>:
-					<p>Frame image</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-getWidth" class="method item deprectated">
-	<div class="method-signature">
-	<span class="name"><code>getWidth</code></span>
-
-		<span class="paren">()</span>
-		<span class="returns-inline">
-			<span class="type">Number</span>
-		</span>
-	</div>
-
-		<span class="flag deprecated">deprecated</span>
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l2336"><code>v3&#x2F;p5.play.js:2336</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Use .w or .width instead.</p>
-<p>Returns the current frame width in pixels.
-If there is no image loaded, returns 1.</p>
-</div>
-
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Number</span>:
-					<p>Frame width</p>
 
 			</div>
 		</div>
@@ -423,7 +316,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2267"><code>v3&#x2F;p5.play.js:2267</code></a>
+		<a href="../files/v3_p5.play.js.html#l2464"><code>v3&#x2F;p5.play.js:2464</code></a>
 		</p>
 
 
@@ -466,7 +359,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2241"><code>v3&#x2F;p5.play.js:2241</code></a>
+		<a href="../files/v3_p5.play.js.html#l2438"><code>v3&#x2F;p5.play.js:2438</code></a>
 		</p>
 
 
@@ -497,7 +390,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2215"><code>v3&#x2F;p5.play.js:2215</code></a>
+		<a href="../files/v3_p5.play.js.html#l2412"><code>v3&#x2F;p5.play.js:2412</code></a>
 		</p>
 
 
@@ -532,14 +425,14 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2186"><code>v3&#x2F;p5.play.js:2186</code></a>
+		<a href="../files/v3_p5.play.js.html#l2382"><code>v3&#x2F;p5.play.js:2382</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Plays the animation.</p>
+	<div class="description"><p>Plays the animation, starting from the specified frame.</p>
 </div>
 
 
@@ -560,7 +453,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2254"><code>v3&#x2F;p5.play.js:2254</code></a>
+		<a href="../files/v3_p5.play.js.html#l2451"><code>v3&#x2F;p5.play.js:2451</code></a>
 		</p>
 
 
@@ -588,7 +481,7 @@ If there is no image loaded, returns 1.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2205"><code>v3&#x2F;p5.play.js:2205</code></a>
+		<a href="../files/v3_p5.play.js.html#l2402"><code>v3&#x2F;p5.play.js:2402</code></a>
 		</p>
 
 
@@ -617,7 +510,7 @@ Equivalent to ani.goToFrame(0)</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l2196"><code>v3&#x2F;p5.play.js:2196</code></a>
+		<a href="../files/v3_p5.play.js.html#l2393"><code>v3&#x2F;p5.play.js:2393</code></a>
 		</p>
 
 
@@ -648,7 +541,7 @@ Equivalent to ani.goToFrame(0)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1883"><code>v3&#x2F;p5.play.js:1883</code></a>
+        <a href="../files/v3_p5.play.js.html#l1997"><code>v3&#x2F;p5.play.js:1997</code></a>
         </p>
 
 
@@ -673,7 +566,7 @@ Equivalent to ani.goToFrame(0)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1945"><code>v3&#x2F;p5.play.js:1945</code></a>
+        <a href="../files/v3_p5.play.js.html#l2059"><code>v3&#x2F;p5.play.js:2059</code></a>
         </p>
 
 
@@ -698,7 +591,7 @@ Equivalent to ani.goToFrame(0)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1907"><code>v3&#x2F;p5.play.js:1907</code></a>
+        <a href="../files/v3_p5.play.js.html#l2021"><code>v3&#x2F;p5.play.js:2021</code></a>
         </p>
 
 
@@ -726,7 +619,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1875"><code>v3&#x2F;p5.play.js:1875</code></a>
+        <a href="../files/v3_p5.play.js.html#l1989"><code>v3&#x2F;p5.play.js:1989</code></a>
         </p>
 
 
@@ -751,7 +644,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1936"><code>v3&#x2F;p5.play.js:1936</code></a>
+        <a href="../files/v3_p5.play.js.html#l2050"><code>v3&#x2F;p5.play.js:2050</code></a>
         </p>
 
 
@@ -777,7 +670,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1862"><code>v3&#x2F;p5.play.js:1862</code></a>
+        <a href="../files/v3_p5.play.js.html#l1969"><code>v3&#x2F;p5.play.js:1969</code></a>
         </p>
 
 
@@ -802,7 +695,7 @@ sketch framerate divided by 4 (60fps = 15fps)</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1895"><code>v3&#x2F;p5.play.js:1895</code></a>
+        <a href="../files/v3_p5.play.js.html#l2009"><code>v3&#x2F;p5.play.js:2009</code></a>
         </p>
 
 
@@ -836,7 +729,7 @@ the location it is played at.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1918"><code>v3&#x2F;p5.play.js:1918</code></a>
+        <a href="../files/v3_p5.play.js.html#l2032"><code>v3&#x2F;p5.play.js:2032</code></a>
         </p>
 
 
@@ -862,7 +755,7 @@ the location it is played at.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1927"><code>v3&#x2F;p5.play.js:1927</code></a>
+        <a href="../files/v3_p5.play.js.html#l2041"><code>v3&#x2F;p5.play.js:2041</code></a>
         </p>
 
 

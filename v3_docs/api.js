@@ -3,8 +3,7 @@ YUI.add("yuidoc-meta", function(Y) {
     "classes": [
         "Group",
         "Sprite",
-        "SpriteAnimation",
-        "SpriteSheet"
+        "SpriteAnimation"
     ],
     "modules": [],
     "allModules": [],

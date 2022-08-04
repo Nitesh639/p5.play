@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Group", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Group", "classes/Sprite", "classes/SpriteAnimation"]'>
         </form>
     </div>
 </div>
@@ -41,7 +41,6 @@
                 <li><a href="../classes/Group.html">Group</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
-                <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
     </div>
@@ -110,15 +109,11 @@ kinds of sprites.</p>
 		<li>
 			<strong>Methods</strong>
 			<ul>
-				<li class=""><a href="#method-addAnimation"><span class="im">addAnimation</span>(<span class="ia">label</span><span class="ia">animation</span>)</a></li>
-				<li class=""><a href="#method-addAnis"><span class="im">addAnis</span>(<span class="ia">atlases</span>)</a></li>
-				<li class=""><a href="#method-addImage"><span class="im">addImage</span>(<span class="ia">label</span><span class="ia">img</span>)</a></li>
 				<li class=""><a href="#method-addSpeed"><span class="im">addSpeed</span>(<span class="ia">speed</span><span class="ia">angle</span>)</a></li>
-				<li class=""><a href="#method-addToGroup"><span class="im">addToGroup</span>(<span class="ia">group</span>)</a></li>
+				<li class="deprectated"><a href="#method-addToGroup"><span class="im">addToGroup</span>(<span class="ia">group</span>)</a></li>
 				<li class=""><a href="#method-ani"><span class="im">ani</span>(<span class="ia">anis</span>)</a></li>
 				<li class="deprectated"><a href="#method-bounce"><span class="im">bounce</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-changeAnimation"><span class="im">changeAnimation</span>(<span class="ia">label</span>)</a></li>
-				<li class=""><a href="#method-changeImage"><span class="im">changeImage</span>(<span class="ia">label</span>)</a></li>
 				<li class=""><a href="#method-collide"><span class="im">collide</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class="deprectated"><a href="#method-displace"><span class="im">displace</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-draw"><span class="im">draw</span>()</a></li>
@@ -147,9 +142,11 @@ kinds of sprites.</p>
 				<li class=""><a href="#prop-density"><span class="ip">density</span></a></li>
 				<li class="deprectated"><a href="#prop-depth"><span class="ip">depth</span></a></li>
 				<li class=""><a href="#prop-diameter"><span class="ip">diameter</span></a></li>
-				<li class=""><a href="#prop-drag"><span class="ip">drag</span></a></li>
+				<li class=""><a href="#prop-direction"><span class="ip">direction</span></a></li>
 				<li class=""><a href="#prop-drag"><span class="ip">drag</span></a></li>
 				<li class=""><a href="#prop-dynamic"><span class="ip">dynamic</span></a></li>
+				<li class="private"><a href="#prop-fixture"><span class="ip">fixture</span></a></li>
+				<li class="private"><a href="#prop-fixtureList"><span class="ip">fixtureList</span></a></li>
 				<li class=""><a href="#prop-friction"><span class="ip">friction</span></a></li>
 				<li class=""><a href="#prop-groups"><span class="ip">groups</span></a></li>
 				<li class=""><a href="#prop-h"><span class="ip">h</span></a></li>
@@ -228,7 +225,7 @@ kinds of sprites.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l34"><code>v3&#x2F;p5.play.js:34</code></a>
+		<a href="../files/v3_p5.play.js.html#l75"><code>v3&#x2F;p5.play.js:75</code></a>
 		</p>
 
 
@@ -322,195 +319,6 @@ until an image or new collider are set</p>
     <div id="methods" class="page-section">
         <h2 class="off-left">Methods</h2>
         <div class="item-list">
-<div id="method-addAnimation" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>addAnimation</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-				<li class="arg">
-						<code>animation</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l1212"><code>v3&#x2F;p5.play.js:1212</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Adds an animation to the sprite. Use this function in the preload p5.js
-function. You don't need to name the animation if the sprite will only
-use one animation. See SpriteAnimation for more information.</p>
-<p>Uses:</p>
-<ul>
-<li>sprite.addAnimation(label, animation);</li>
-<li>sprite.addAnimation(label, firstFrame, lastFrame);</li>
-<li>sprite.addAnimation(label, frame1, frame2, frame3...);</li>
-</ul>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String</span>
-
-
-					<div class="param-description"><p>SpriteAnimation identifier</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">animation</code>
-						<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
-
-
-					<div class="param-description"><p>The preloaded animation</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-addAnis" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>addAnis</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>atlases</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l1603"><code>v3&#x2F;p5.play.js:1603</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Add multiple animations</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">atlases</code>
-						<span class="type">Object</span>
-
-
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-addImage" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>addImage</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-				<li class="arg">
-						<code class="optional">img</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l1182"><code>v3&#x2F;p5.play.js:1182</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Adds an image to the sprite.
-An image will be considered a one-frame animation.
-The image should be preloaded in the preload() function using p5 loadImage.
-Animations require a identifying label (string) to change them.
-The image is stored in the sprite but not necessarily displayed
-until Sprite.changeAnimation(label) is called</p>
-<p>Usages:</p>
-<ul>
-<li>sprite.addImage(label, image);</li>
-<li>sprite.addImage(image);</li>
-</ul>
-<p>If only an image is passed no label is specified</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String  |  p5.Image</span>
-
-
-					<div class="param-description"><p>Label or image</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name optional">[img]</code>
-						<span class="type">p5.Image</span>
-						<span class="flag optional" title="This parameter is optional.">optional</span>
-
-
-					<div class="param-description"><p>Image</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
 <div id="method-addSpeed" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>addSpeed</code></span>
@@ -535,7 +343,7 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1325"><code>v3&#x2F;p5.play.js:1325</code></a>
+		<a href="../files/v3_p5.play.js.html#l1426"><code>v3&#x2F;p5.play.js:1426</code></a>
 		</p>
 
 
@@ -544,8 +352,7 @@ until Sprite.changeAnimation(label) is called</p>
 
 	<div class="description"><p>Add to the speed of the sprite.
 If direction is not supplied, the current direction is maintained.
-If direction is not supplied and there is no current velocity, the current
-rotation angle used for the direction.</p>
+If direction is not supplied and there is no current velocity, the * current rotation angle used for the direction.</p>
 </div>
 
 		<div class="params">
@@ -576,7 +383,7 @@ rotation angle used for the direction.</p>
 
 
 </div>
-<div id="method-addToGroup" class="method item ">
+<div id="method-addToGroup" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>addToGroup</code></span>
 
@@ -589,6 +396,7 @@ rotation angle used for the direction.</p>
 		</div>
 	</div>
 
+		<span class="flag deprecated">deprecated</span>
 
 
 
@@ -597,14 +405,15 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1632"><code>v3&#x2F;p5.play.js:1632</code></a>
+		<a href="../files/v3_p5.play.js.html#l1738"><code>v3&#x2F;p5.play.js:1738</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Adds the sprite to an existing group</p>
+	<div class="description"><p>Deprecated. Use group.push(sprite) instead.
+Adds the sprite to an existing group.</p>
 </div>
 
 		<div class="params">
@@ -647,7 +456,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1520"><code>v3&#x2F;p5.play.js:1520</code></a>
+		<a href="../files/v3_p5.play.js.html#l1636"><code>v3&#x2F;p5.play.js:1636</code></a>
 		</p>
 
 
@@ -711,7 +520,7 @@ completes</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1758"><code>v3&#x2F;p5.play.js:1758</code></a>
+		<a href="../files/v3_p5.play.js.html#l1865"><code>v3&#x2F;p5.play.js:1865</code></a>
 		</p>
 
 
@@ -765,7 +574,7 @@ completes</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1262"><code>v3&#x2F;p5.play.js:1262</code></a>
+		<a href="../files/v3_p5.play.js.html#l1691"><code>v3&#x2F;p5.play.js:1691</code></a>
 		</p>
 
 
@@ -789,56 +598,6 @@ has been added to.</p>
 
 
 					<div class="param-description"><p>SpriteAnimation identifier</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-changeImage" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>changeImage</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/v3_p5.play.js.html#l1251"><code>v3&#x2F;p5.play.js:1251</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Changes the displayed image/animation.
-Equivalent to changeAnimation</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String</span>
-
-
-					<div class="param-description"><p>Image/SpriteAnimation identifier</p>
 </div>
 
 				</li>
@@ -871,7 +630,7 @@ Equivalent to changeAnimation</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1733"><code>v3&#x2F;p5.play.js:1733</code></a>
+		<a href="../files/v3_p5.play.js.html#l1840"><code>v3&#x2F;p5.play.js:1840</code></a>
 		</p>
 
 
@@ -952,7 +711,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1770"><code>v3&#x2F;p5.play.js:1770</code></a>
+		<a href="../files/v3_p5.play.js.html#l1877"><code>v3&#x2F;p5.play.js:1877</code></a>
 		</p>
 
 
@@ -1000,7 +759,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1131"><code>v3&#x2F;p5.play.js:1131</code></a>
+		<a href="../files/v3_p5.play.js.html#l769"><code>v3&#x2F;p5.play.js:769</code></a>
 		</p>
 
 
@@ -1058,7 +817,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1361"><code>v3&#x2F;p5.play.js:1361</code></a>
+		<a href="../files/v3_p5.play.js.html#l1461"><code>v3&#x2F;p5.play.js:1461</code></a>
 		</p>
 
 
@@ -1137,7 +896,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1456"><code>v3&#x2F;p5.play.js:1456</code></a>
+		<a href="../files/v3_p5.play.js.html#l1560"><code>v3&#x2F;p5.play.js:1560</code></a>
 		</p>
 
 
@@ -1177,7 +936,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1346"><code>v3&#x2F;p5.play.js:1346</code></a>
+		<a href="../files/v3_p5.play.js.html#l1446"><code>v3&#x2F;p5.play.js:1446</code></a>
 		</p>
 
 
@@ -1247,7 +1006,7 @@ ellipse(0,0,20,10);
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1782"><code>v3&#x2F;p5.play.js:1782</code></a>
+		<a href="../files/v3_p5.play.js.html#l1889"><code>v3&#x2F;p5.play.js:1889</code></a>
 		</p>
 
 
@@ -1319,7 +1078,7 @@ spriteB.itemCount++;
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1616"><code>v3&#x2F;p5.play.js:1616</code></a>
+		<a href="../files/v3_p5.play.js.html#l1722"><code>v3&#x2F;p5.play.js:1722</code></a>
 		</p>
 
 
@@ -1348,7 +1107,7 @@ The removed Sprite will not be drawn or updated anymore.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l510"><code>v3&#x2F;p5.play.js:510</code></a>
+		<a href="../files/v3_p5.play.js.html#l621"><code>v3&#x2F;p5.play.js:621</code></a>
 		</p>
 
 
@@ -1387,7 +1146,7 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1495"><code>v3&#x2F;p5.play.js:1495</code></a>
+		<a href="../files/v3_p5.play.js.html#l1611"><code>v3&#x2F;p5.play.js:1611</code></a>
 		</p>
 
 
@@ -1444,14 +1203,14 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1482"><code>v3&#x2F;p5.play.js:1482</code></a>
+		<a href="../files/v3_p5.play.js.html#l1598"><code>v3&#x2F;p5.play.js:1598</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Rotates the sprite towards a position or angle.</p>
+	<div class="description"><p>TODO: Rotates the sprite towards a position or angle.</p>
 </div>
 
 		<div class="params">
@@ -1502,19 +1261,19 @@ body type of the sprite to 'none'.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1306"><code>v3&#x2F;p5.play.js:1306</code></a>
+		<a href="../files/v3_p5.play.js.html#l1406"><code>v3&#x2F;p5.play.js:1406</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Deprecated: set direction and speed separately</p>
+	<div class="description"><p>Deprecated: set direction and set speed separately</p>
 <p>Set the speed of the sprite.
 The action overwrites the current velocity.
 If direction is not supplied, the current direction is maintained.
-If direction is not supplied and there is no current velocity, the current
-rotation angle used for the direction.</p>
+If direction is not supplied and there is no current velocity, the
+current rotation angle used for the direction.</p>
 </div>
 
 		<div class="params">
@@ -1563,7 +1322,7 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/v3_p5.play.js.html#l1645"><code>v3&#x2F;p5.play.js:1645</code></a>
+		<a href="../files/v3_p5.play.js.html#l1752"><code>v3&#x2F;p5.play.js:1752</code></a>
 		</p>
 
 
@@ -1602,7 +1361,7 @@ rotation angle used for the direction.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l103"><code>v3&#x2F;p5.play.js:103</code></a>
+        <a href="../files/v3_p5.play.js.html#l644"><code>v3&#x2F;p5.play.js:644</code></a>
         </p>
 
 
@@ -1627,7 +1386,7 @@ rotation angle used for the direction.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l95"><code>v3&#x2F;p5.play.js:95</code></a>
+        <a href="../files/v3_p5.play.js.html#l136"><code>v3&#x2F;p5.play.js:136</code></a>
         </p>
 
 
@@ -1652,7 +1411,7 @@ rotation angle used for the direction.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l111"><code>v3&#x2F;p5.play.js:111</code></a>
+        <a href="../files/v3_p5.play.js.html#l144"><code>v3&#x2F;p5.play.js:144</code></a>
         </p>
 
 
@@ -1660,7 +1419,7 @@ rotation angle used for the direction.</p>
 
     <div class="description">
         <p>If false, animations that are stopped before they are completed,
-typically by a call to sprite.changeAnimation, will start at the frame
+typically by a call to sprite.changeAni, will start at the frame
 they were stopped at. If true, animations will always start playing from
 frame 0 unless specified by the user in a separate anim.changeFrame
 call.</p>
@@ -1682,7 +1441,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l539"><code>v3&#x2F;p5.play.js:539</code></a>
+        <a href="../files/v3_p5.play.js.html#l670"><code>v3&#x2F;p5.play.js:670</code></a>
         </p>
 
 
@@ -1707,7 +1466,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l555"><code>v3&#x2F;p5.play.js:555</code></a>
+        <a href="../files/v3_p5.play.js.html#l686"><code>v3&#x2F;p5.play.js:686</code></a>
         </p>
 
 
@@ -1732,7 +1491,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1019"><code>v3&#x2F;p5.play.js:1019</code></a>
+        <a href="../files/v3_p5.play.js.html#l1207"><code>v3&#x2F;p5.play.js:1207</code></a>
         </p>
 
 
@@ -1757,7 +1516,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l574"><code>v3&#x2F;p5.play.js:574</code></a>
+        <a href="../files/v3_p5.play.js.html#l705"><code>v3&#x2F;p5.play.js:705</code></a>
         </p>
 
 
@@ -1783,7 +1542,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l590"><code>v3&#x2F;p5.play.js:590</code></a>
+        <a href="../files/v3_p5.play.js.html#l721"><code>v3&#x2F;p5.play.js:721</code></a>
         </p>
 
 
@@ -1808,7 +1567,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1033"><code>v3&#x2F;p5.play.js:1033</code></a>
+        <a href="../files/v3_p5.play.js.html#l1221"><code>v3&#x2F;p5.play.js:1221</code></a>
         </p>
 
 
@@ -1822,8 +1581,8 @@ call.</p>
 
 
 </div>
-<div id="prop-drag" class="property item ">
-    <h3 class="name"><code>drag</code></h3>
+<div id="prop-direction" class="property item ">
+    <h3 class="name"><code>direction</code></h3>
     <span class="type">Number</span>
 
 
@@ -1833,7 +1592,7 @@ call.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l603"><code>v3&#x2F;p5.play.js:603</code></a>
+        <a href="../files/v3_p5.play.js.html#l734"><code>v3&#x2F;p5.play.js:734</code></a>
         </p>
 
 
@@ -1859,7 +1618,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l621"><code>v3&#x2F;p5.play.js:621</code></a>
+        <a href="../files/v3_p5.play.js.html#l755"><code>v3&#x2F;p5.play.js:755</code></a>
         </p>
 
 
@@ -1884,7 +1643,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l634"><code>v3&#x2F;p5.play.js:634</code></a>
+        <a href="../files/v3_p5.play.js.html#l789"><code>v3&#x2F;p5.play.js:789</code></a>
         </p>
 
 
@@ -1892,6 +1651,60 @@ sprite is not moving.</p>
 
     <div class="description">
         <p>True if the sprite's physics body is dynamic.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-fixture" class="property item private">
+    <h3 class="name"><code>fixture</code></h3>
+    <span class="type">Unknown</span>
+
+
+        <span class="flag private">private</span>
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l815"><code>v3&#x2F;p5.play.js:815</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Returns the first node in a linked list of the planck physics
+body's fixtures.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-fixtureList" class="property item private">
+    <h3 class="name"><code>fixtureList</code></h3>
+    <span class="type">Unknown</span>
+
+
+        <span class="flag private">private</span>
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l825"><code>v3&#x2F;p5.play.js:825</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Returns the first node in a linked list of the planck physics
+body's fixtures.</p>
 
     </div>
 
@@ -1909,7 +1722,7 @@ sprite is not moving.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l671"><code>v3&#x2F;p5.play.js:671</code></a>
+        <a href="../files/v3_p5.play.js.html#l840"><code>v3&#x2F;p5.play.js:840</code></a>
         </p>
 
 
@@ -1935,7 +1748,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l86"><code>v3&#x2F;p5.play.js:86</code></a>
+        <a href="../files/v3_p5.play.js.html#l127"><code>v3&#x2F;p5.play.js:127</code></a>
         </p>
 
 
@@ -1960,7 +1773,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l996"><code>v3&#x2F;p5.play.js:996</code></a>
+        <a href="../files/v3_p5.play.js.html#l1171"><code>v3&#x2F;p5.play.js:1171</code></a>
         </p>
 
 
@@ -1985,7 +1798,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l1008"><code>v3&#x2F;p5.play.js:1008</code></a>
+        <a href="../files/v3_p5.play.js.html#l1190"><code>v3&#x2F;p5.play.js:1190</code></a>
         </p>
 
 
@@ -2011,7 +1824,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l688"><code>v3&#x2F;p5.play.js:688</code></a>
+        <a href="../files/v3_p5.play.js.html#l857"><code>v3&#x2F;p5.play.js:857</code></a>
         </p>
 
 
@@ -2036,7 +1849,7 @@ when rubbing against another physics body.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l707"><code>v3&#x2F;p5.play.js:707</code></a>
+        <a href="../files/v3_p5.play.js.html#l880"><code>v3&#x2F;p5.play.js:880</code></a>
         </p>
 
 
@@ -2062,7 +1875,7 @@ inaccurate physics simulation.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l728"><code>v3&#x2F;p5.play.js:728</code></a>
+        <a href="../files/v3_p5.play.js.html#l901"><code>v3&#x2F;p5.play.js:901</code></a>
         </p>
 
 
@@ -2087,7 +1900,7 @@ inaccurate physics simulation.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l181"><code>v3&#x2F;p5.play.js:181</code></a>
+        <a href="../files/v3_p5.play.js.html#l218"><code>v3&#x2F;p5.play.js:218</code></a>
         </p>
 
 
@@ -2115,7 +1928,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l740"><code>v3&#x2F;p5.play.js:740</code></a>
+        <a href="../files/v3_p5.play.js.html#l913"><code>v3&#x2F;p5.play.js:913</code></a>
         </p>
 
 
@@ -2140,7 +1953,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l768"><code>v3&#x2F;p5.play.js:768</code></a>
+        <a href="../files/v3_p5.play.js.html#l941"><code>v3&#x2F;p5.play.js:941</code></a>
         </p>
 
 
@@ -2165,7 +1978,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l780"><code>v3&#x2F;p5.play.js:780</code></a>
+        <a href="../files/v3_p5.play.js.html#l953"><code>v3&#x2F;p5.play.js:953</code></a>
         </p>
 
 
@@ -2190,7 +2003,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l963"><code>v3&#x2F;p5.play.js:963</code></a>
+        <a href="../files/v3_p5.play.js.html#l1125"><code>v3&#x2F;p5.play.js:1125</code></a>
         </p>
 
 
@@ -2215,7 +2028,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l124"><code>v3&#x2F;p5.play.js:124</code></a>
+        <a href="../files/v3_p5.play.js.html#l157"><code>v3&#x2F;p5.play.js:157</code></a>
         </p>
 
 
@@ -2241,7 +2054,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l797"><code>v3&#x2F;p5.play.js:797</code></a>
+        <a href="../files/v3_p5.play.js.html#l970"><code>v3&#x2F;p5.play.js:970</code></a>
         </p>
 
 
@@ -2266,7 +2079,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l821"><code>v3&#x2F;p5.play.js:821</code></a>
+        <a href="../files/v3_p5.play.js.html#l994"><code>v3&#x2F;p5.play.js:994</code></a>
         </p>
 
 
@@ -2291,7 +2104,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l647"><code>v3&#x2F;p5.play.js:647</code></a>
+        <a href="../files/v3_p5.play.js.html#l802"><code>v3&#x2F;p5.play.js:802</code></a>
         </p>
 
 
@@ -2316,7 +2129,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l833"><code>v3&#x2F;p5.play.js:833</code></a>
+        <a href="../files/v3_p5.play.js.html#l1006"><code>v3&#x2F;p5.play.js:1006</code></a>
         </p>
 
 
@@ -2341,7 +2154,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l133"><code>v3&#x2F;p5.play.js:133</code></a>
+        <a href="../files/v3_p5.play.js.html#l166"><code>v3&#x2F;p5.play.js:166</code></a>
         </p>
 
 
@@ -2367,7 +2180,7 @@ reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l201"><code>v3&#x2F;p5.play.js:201</code></a>
+        <a href="../files/v3_p5.play.js.html#l469"><code>v3&#x2F;p5.play.js:469</code></a>
         </p>
 
 
@@ -2394,7 +2207,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l869"><code>v3&#x2F;p5.play.js:869</code></a>
+        <a href="../files/v3_p5.play.js.html#l1034"><code>v3&#x2F;p5.play.js:1034</code></a>
         </p>
 
 
@@ -2419,7 +2232,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l885"><code>v3&#x2F;p5.play.js:885</code></a>
+        <a href="../files/v3_p5.play.js.html#l1050"><code>v3&#x2F;p5.play.js:1050</code></a>
         </p>
 
 
@@ -2458,7 +2271,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l901"><code>v3&#x2F;p5.play.js:901</code></a>
+        <a href="../files/v3_p5.play.js.html#l1063"><code>v3&#x2F;p5.play.js:1063</code></a>
         </p>
 
 
@@ -2483,7 +2296,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l306"><code>v3&#x2F;p5.play.js:306</code></a>
+        <a href="../files/v3_p5.play.js.html#l344"><code>v3&#x2F;p5.play.js:344</code></a>
         </p>
 
 
@@ -2513,7 +2326,7 @@ collider.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l255"><code>v3&#x2F;p5.play.js:255</code></a>
+        <a href="../files/v3_p5.play.js.html#l287"><code>v3&#x2F;p5.play.js:287</code></a>
         </p>
 
 
@@ -2539,7 +2352,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l286"><code>v3&#x2F;p5.play.js:286</code></a>
+        <a href="../files/v3_p5.play.js.html#l324"><code>v3&#x2F;p5.play.js:324</code></a>
         </p>
 
 
@@ -2564,7 +2377,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l192"><code>v3&#x2F;p5.play.js:192</code></a>
+        <a href="../files/v3_p5.play.js.html#l229"><code>v3&#x2F;p5.play.js:229</code></a>
         </p>
 
 
@@ -2590,7 +2403,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l973"><code>v3&#x2F;p5.play.js:973</code></a>
+        <a href="../files/v3_p5.play.js.html#l1135"><code>v3&#x2F;p5.play.js:1135</code></a>
         </p>
 
 
@@ -2615,7 +2428,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l985"><code>v3&#x2F;p5.play.js:985</code></a>
+        <a href="../files/v3_p5.play.js.html#l1154"><code>v3&#x2F;p5.play.js:1154</code></a>
         </p>
 
 
@@ -2640,7 +2453,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l927"><code>v3&#x2F;p5.play.js:927</code></a>
+        <a href="../files/v3_p5.play.js.html#l1089"><code>v3&#x2F;p5.play.js:1089</code></a>
         </p>
 
 
@@ -2665,7 +2478,7 @@ and vertically.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/v3_p5.play.js.html#l945"><code>v3&#x2F;p5.play.js:945</code></a>
+        <a href="../files/v3_p5.play.js.html#l1107"><code>v3&#x2F;p5.play.js:1107</code></a>
         </p>
 
 

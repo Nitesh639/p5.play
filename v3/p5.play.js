@@ -3924,6 +3924,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 	const _loadImage = this.loadImage;
 
+	/**
+	 * Just like the p5.js loadImage function except it also accepts
+	 * width and height parameters in addition to a callback.
+	 * It also caches images so that they are only loaded once.
+	 * It also adds a url property to the image object.
+	 *
+	 * @method loadImage
+	 * @param {string} url
+	 * @param {number} [width]
+	 * @param {number} [height]
+	 * @param {function} [callback]
+	 */
 	this.loadImage = function () {
 		let args = arguments;
 		let url = args[0];
