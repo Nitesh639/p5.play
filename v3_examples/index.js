@@ -45,12 +45,12 @@ let examples = {
 		drop: 'drop',
 		hourglass: 'hourglass',
 		tumbler: 'tumbler',
-		pickup: 'Pickup'
+		pickup: 'pickup'
 	},
 	Shapes: {
-		hexagon: 'Hexagon',
-		polygons: 'Polygons',
-		star: 'Star'
+		hexagon: 'hexagon',
+		polygons: 'polygons',
+		star: 'star'
 	},
 	Tests: {
 		tunneling: 'tunneling',
@@ -58,7 +58,7 @@ let examples = {
 		fullBounce: 'full bounce [BUG]'
 	},
 	Tiles: {
-		tiles: 'Tiles [TODO]'
+		tiles: 'tiles [TODO]'
 	},
 	Games: {
 		pong: 'Pong',

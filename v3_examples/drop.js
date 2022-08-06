@@ -6,7 +6,7 @@ function preload() {
 
 function setup() {
 	createCanvas(800, 400);
-	new World(0, 10); // creates a world with gravity
+	world.gravity = 10;
 
 	// angled platforms to drop sprites onto
 	// Sprite(x, y, [length, angle], colliderType)

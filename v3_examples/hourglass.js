@@ -2,7 +2,7 @@ let hourglass;
 
 function setup() {
 	createCanvas(400, 400);
-	new World(0, 9.8);
+	world.gravity = 10;
 
 	let centerX = width * 0.5;
 	let centerY = height * 0.5;

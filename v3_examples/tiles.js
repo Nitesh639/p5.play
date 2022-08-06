@@ -1,10 +1,10 @@
 let world, player, tileSize, logo;
+let gridSize = 32;
 
 function setup() {
 	createCanvas(384, 200);
-	gridSize = 32;
-	world = new World(0, 0, gridSize);
 
+	allSprites.tileSize = 32;
 	allSprites.rotationLocked = true;
 
 	player = new Sprite(1, 1);
