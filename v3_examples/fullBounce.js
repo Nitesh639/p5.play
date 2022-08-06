@@ -4,7 +4,7 @@ let gridSize = 32;
 function setup() {
 	createCanvas(800, 400);
 	// error can be fixed by setting gravity to 10
-	world.gravity = 9.8;
+	world.gravity.y = 9.8;
 
 	ball = new Sprite(400, 200, 8);
 	ball.bounciness = 1;

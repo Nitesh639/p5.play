@@ -2,7 +2,7 @@ let x, y, sides, len, angle;
 
 function setup() {
 	createCanvas(800, 400);
-	world.gravity = 10;
+	world.gravity.y = 10;
 
 	x = width * 0.5;
 	y = height * 0.5;

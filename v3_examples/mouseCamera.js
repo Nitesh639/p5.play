@@ -1,4 +1,4 @@
-//mouse events on sprites while using the camera
+// mouse events on sprites while using the camera
 // rollover sprites to trigger mouse events
 
 let s1, s2;
@@ -34,7 +34,7 @@ function draw() {
 
 	camera.off();
 
-	//camera is off - this sprite is drawn in the screen space like a UI
+	// camera is off - this sprite is drawn in the screen space like a UI
 
 	if (s2.mouseIsOver) {
 		s2.shapeColor = color('#ff0000');

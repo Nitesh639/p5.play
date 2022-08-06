@@ -1,78 +1,81 @@
-//virtual camera
-//move the mouse around
-//the sprite follows the mouse but appears at the center of the sketch
-//because the camera is following it
+// virtual camera
+// move the mouse around
+// the sprite follows the mouse but appears at the center of the sketch
+// because the camera is following it
 
 let ghost;
 let bg;
 let frame;
-//the scene is twice the size of the canvas
+// the scene is twice the size of the canvas
 let SCENE_W = 1600;
 let SCENE_H = 800;
 
-function setup() {
-	createCanvas(800, 400);
+function preload() {
+	ghost = new Sprite(400, 200, 50, 100);
 
-	//create a sprite and add the 3 animations
-	ghost = createSprite(400, 200, 50, 100);
+	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
+	ghost.ani.offY = 18;
 
-	let myAnimation = ghost.addAnimation('floating', 'assets/ghost_standing0001.png', 'assets/ghost_standing0007.png');
-	myAnimation.offY = 18;
-
-	ghost.addAnimation('moving', 'assets/ghost_walk0001.png', 'assets/ghost_walk0004.png');
+	ghost.addAni('moving', 'assets/ghost_walk0001.png', 4);
 
 	bg = new Group();
-
-	//create some background for visual reference
-	for (let i = 0; i < 80; i++) {
-		//create a sprite and add the 3 animations
-		let rock = createSprite(random(-width, SCENE_W + width), random(-height, SCENE_H + height));
-		//cycles through rocks 0 1 2
-		rock.addAnimation('normal', 'assets/rocks' + (i % 3) + '.png');
-		bg.add(rock);
-	}
+	bg.addAni('rock0', 'assets/rocks0.png');
+	bg.addAni('rock1', 'assets/rocks1.png');
+	bg.addAni('rock2', 'assets/rocks2.png');
 
 	frame = loadImage('assets/frame.png');
 }
 
+function setup() {
+	createCanvas(800, 400);
+
+	// create some background for visual reference
+	for (let i = 0; i < 80; i++) {
+		// create a sprite and add the 3 animations
+		let rock = new bg.Sprite(random(-width, SCENE_W + width), random(-height, SCENE_H + height));
+		// cycles through rocks 0 1 2
+		rock.ani = 'rocks' + (i % 3);
+	}
+}
+
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
-	//mouse trailer, the speed is inversely proportional to the mouse distance
-	ghost.velocity.x = (camera.mouseX - ghost.position.x) / 20;
-	ghost.velocity.y = (camera.mouseY - ghost.position.y) / 20;
+	// mouse trailer, the speed is inversely proportional to the mouse distance
+	ghost.vel.x = (camera.mouseX - ghost.x) / 20;
+	ghost.vel.y = (camera.mouseY - ghost.y) / 20;
 
-	//a camera is created automatically at the beginning
+	// a camera is created automatically at the beginning
 
-	//.5 zoom is zooming out (50% of the normal size)
+	// .5 zoom is zooming out (50% of the normal size)
 	if (mouseIsPressed) camera.zoom = 0.5;
 	else camera.zoom = 1;
 
-	//set the camera position to the ghost position
-	camera.position.x = ghost.position.x;
-	camera.position.y = ghost.position.y;
+	// set the camera position to the ghost position
+	camera.x = ghost.x;
+	camera.y = ghost.y;
 
-	//limit the ghost movements
-	if (ghost.position.x < 0) ghost.position.x = 0;
-	if (ghost.position.y < 0) ghost.position.y = 0;
-	if (ghost.position.x > SCENE_W) ghost.position.x = SCENE_W;
-	if (ghost.position.y > SCENE_H) ghost.position.y = SCENE_H;
+	// limit the ghost movements
+	if (ghost.x < 0) ghost.x = 0;
+	if (ghost.y < 0) ghost.y = 0;
+	if (ghost.x > SCENE_W) ghost.x = SCENE_W;
+	if (ghost.y > SCENE_H) ghost.y = SCENE_H;
 
-	//draw the scene
-	//rocks first
-	drawSprites(bg);
+	// draw the scene
+	// rocks first
+	bg.draw();
 
-	//shadow using p5 drawing
+	// shadow using p5 drawing
 	noStroke();
 	fill(0, 0, 0, 20);
-	//shadow
-	ellipse(ghost.position.x, ghost.position.y + 90, 80, 30);
-	//character on the top
-	drawSprite(ghost);
+	// shadow
+	ellipse(ghost.x, ghost.y + 90, 80, 30);
+	// character on the top
+	ghost.draw();
 
-	//I can turn on and off the camera at any point to restore
-	//the normal drawing coordinates, the frame will be drawn at
-	//the absolute 0,0 (try to see what happens if you don't turn it off
+	// I can turn on and off the camera at any point to restore
+	// the normal drawing coordinates, the frame will be drawn at
+	// the absolute 0,0 (try to see what happens if you don't turn it off
 	camera.off();
 	image(frame, 0, 0);
 }

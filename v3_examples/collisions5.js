@@ -8,7 +8,7 @@
 let triangle, cloud, platform;
 
 function preload() {
-	world.gravity = 10; // vertical gravity of 10
+	world.gravity.y = 10; // vertical gravity of 10
 
 	triangle = new Sprite(300, 150, [88, -120, 3]);
 	triangle.addAni('assets/triangle.png');

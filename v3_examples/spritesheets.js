@@ -8,7 +8,7 @@ function preload() {
 	width = 800;
 	height = 400;
 
-	world.gravity = 10;
+	world.gravity.y = 10;
 
 	// Create the Player sprite and add it's animations
 	player = new Sprite(70, 200, 20, 94);

@@ -9,7 +9,7 @@ let JUMP = 15;
 
 function setup() {
 	createCanvas(800, 400);
-	world.gravity = 10;
+	world.gravity.y = 10;
 
 	ghost = createSprite(600, 200, 'kinematic');
 	ghost.addAnimation('normal', 'assets/ghost_spin0001.png', 'assets/ghost_spin0003.png');
