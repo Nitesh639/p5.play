@@ -37,7 +37,7 @@ let examples = {
 		keyPresses: 'keyboard and mouse input [TODO]'
 	},
 	Camera: {
-		camera: 'using the virtual camera [TODO]',
+		camera: 'using the virtual camera',
 		mouseCamera: 'mouse events with camera [TODO]'
 	},
 	Advanced: {

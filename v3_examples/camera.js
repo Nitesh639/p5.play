@@ -11,6 +11,8 @@ let SCENE_W = 1600;
 let SCENE_H = 800;
 
 function preload() {
+	allSprites.collider = 'none';
+
 	ghost = new Sprite(400, 200, 50, 100);
 
 	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
@@ -34,7 +36,7 @@ function setup() {
 		// create a sprite and add the 3 animations
 		let rock = new bg.Sprite(random(-width, SCENE_W + width), random(-height, SCENE_H + height));
 		// cycles through rocks 0 1 2
-		rock.ani = 'rocks' + (i % 3);
+		rock.ani = 'rock' + (i % 3);
 	}
 }
 
@@ -44,6 +46,17 @@ function draw() {
 	// mouse trailer, the speed is inversely proportional to the mouse distance
 	ghost.vel.x = (camera.mouseX - ghost.x) / 20;
 	ghost.vel.y = (camera.mouseY - ghost.y) / 20;
+
+	if (abs(ghost.vel.x) > 2) {
+		ghost.ani = 'moving';
+	} else {
+		ghost.ani = 'floating';
+	}
+	if (ghost.vel.x < 0) {
+		ghost.mirrorX = true;
+	} else {
+		ghost.mirrorX = false;
+	}
 
 	// a camera is created automatically at the beginning
 
