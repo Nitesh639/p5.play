@@ -38,9 +38,9 @@ let examples = {
 	},
 	Camera: {
 		camera: 'using the virtual camera',
-		mouseCamera: 'mouse events with camera [TODO]'
+		mouseCamera: 'mouse events with camera'
 	},
-	Advanced: {
+	Demos: {
 		ballPit: 'ball pit',
 		drop: 'drop',
 		hourglass: 'hourglass',

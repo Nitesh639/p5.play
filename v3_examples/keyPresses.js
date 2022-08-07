@@ -4,28 +4,27 @@
 
 let asterisk, ghost, platform;
 
-let GRAVITY = 1;
 let JUMP = 15;
 
 function setup() {
 	createCanvas(800, 400);
 	world.gravity.y = 10;
 
-	ghost = createSprite(600, 200, 'kinematic');
-	ghost.addAnimation('normal', 'assets/ghost_spin0001.png', 'assets/ghost_spin0003.png');
+	ghost = new Sprite(600, 200, 'kinematic');
+	ghost.addAni('assets/ghost_spin0001.png', 3);
 
-	asterisk = createSprite(200, 200, 64);
-	asterisk.addAnimation('normal', 'assets/asterisk_normal0001.png', 'assets/asterisk_normal0003.png');
-	asterisk.addAnimation('stretch', 'assets/asterisk_stretching0001.png', 'assets/asterisk_stretching0008.png');
+	asterisk = new Sprite(200, 200, 64);
+	asterisk.addAnimation('assets/asterisk_normal0001.png', 3);
+	asterisk.addAnimation('stretch', 'assets/asterisk_stretching0001.png', 8);
 
 	asterisk.jump = function () {
-		asterisk.changeAnimation('stretch');
-		asterisk.animation.rewind();
-		asterisk.velocity.y = -JUMP;
+		asterisk.ani = 'stretch';
+		asterisk.ani.rewind();
+		asterisk.vel.y = -JUMP;
 	};
 
-	platform = createSprite(200, 300, 'static');
-	platform.addAnimation('normal', 'assets/small_platform0001.png', 'assets/small_platform0003.png');
+	platform = new Sprite(200, 300, 'static');
+	platform.addAni('assets/small_platform0001.png', 3);
 }
 
 function draw() {
@@ -36,7 +35,7 @@ function draw() {
 	text('Press x and z', width / 2, 20);
 
 	if (asterisk.collide(platform)) {
-		asterisk.changeAnimation('normal');
+		asterisk.ani = 'normal';
 	}
 
 	/* TODO */
@@ -47,6 +46,15 @@ function draw() {
 	//mouseWentDown works the same way with mouse input
 	// if (keyWentDown('x') || mouseWentDown(LEFT)) {
 	// 	asterisk.jump();
+	// }
+
+	// if (pressed({ key: 'x', mouse: 'left', contro: 'a' })) {
+	// }
+
+	// if (released('z', 'right')) {
+	// }
+
+	// if (held('z', 'right')) {
 	// }
 
 	//same as keyWentDown

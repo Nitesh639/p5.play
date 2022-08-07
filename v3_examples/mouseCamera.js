@@ -6,23 +6,24 @@ let s1, s2;
 function setup() {
 	createCanvas(800, 400);
 
-	s1 = new Sprite(width / 2, height / 2, 200, 200);
+	s1 = new Sprite(width / 2, height / 2, 100, 100);
 
-	s1.onMouseOver = () => {
+	s1.mouseOver = () => {
 		s1.rotation += 10;
 	};
 
 	s2 = new Sprite(30, 30, 20, 20);
 
-	s2.onMouseOver = () => {
-		s2.rotation += 10;
+	s2.mouseOver = () => {
+		s2.rotation -= 10;
 	};
 }
 
 function draw() {
 	background(255);
 
-	camera.x++;
+	// camera pans left and right
+	camera.x = sin(frameCount) * 300 + 400;
 
 	if (s1.mouseIsOver) {
 		s1.shapeColor = '#ff0000';
@@ -43,7 +44,8 @@ function draw() {
 	}
 
 	s2.draw();
-}
 
-// TODO only use camera bounds to draw sprites if camera is active
-// TODO only draw allSprites if sprite.draw() is not called in draw()
+	if (mouseIsPressed) {
+		camera.rotation += 1;
+	}
+}
