@@ -31,5 +31,5 @@ function draw() {
 
 	// or by applying a force toward a point
 	// force (acceleration), pointx, pointy
-	ghost.attractionPoint(0.2, mouseX, mouseY);
+	ghost.attractionPoint(0.2, mouse.x, mouse.y);
 }

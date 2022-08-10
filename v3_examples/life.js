@@ -36,7 +36,7 @@ function draw() {
 
 // every mouse press
 function mousePressed() {
-	let splat = new Sprite(splatAni, mouseX, mouseY);
+	let splat = new Sprite(splatAni, mouse.x, mouse.y);
 	// set a self destruction timer (life)
 	splat.life = 40;
 }

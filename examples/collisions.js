@@ -27,8 +27,8 @@ function setup() {
 function draw() {
 	background(255, 255, 255);
 
-	asterisk.position.x = mouseX;
-	asterisk.position.y = mouseY;
+	asterisk.position.x = mouse.x;
+	asterisk.position.y = mouse.y;
 
 	//check and resolve the inteactions between sprites
 

@@ -39,8 +39,8 @@ function draw() {
 	background(255, 255, 255);
 
 	//mouse trailer, the speed is inversely proportional to the mouse distance
-	ghost.velocity.x = (camera.mouseX - ghost.position.x) / 20;
-	ghost.velocity.y = (camera.mouseY - ghost.position.y) / 20;
+	ghost.velocity.x = (camera.mouse.x - ghost.position.x) / 20;
+	ghost.velocity.y = (camera.mouse.y - ghost.position.y) / 20;
 
 	//a camera is created automatically at the beginning
 

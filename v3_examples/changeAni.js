@@ -36,13 +36,13 @@ function draw() {
 	background(255);
 
 	// if mouse is to the left
-	if (mouseX < ghost.x - 10) {
+	if (mouse.x < ghost.x - 10) {
 		// you can change the sprite's animation by setting .ani to the
 		// name of an animation
 		ghost.ani = 'moving';
 		ghost.mirrorX = true; // flip horizontally
 		ghost.vel.x = -2;
-	} else if (mouseX > ghost.x + 10) {
+	} else if (mouse.x > ghost.x + 10) {
 		// if mouse is to the right
 		ghost.ani = 'moving';
 		ghost.mirrorX = false; // unflip

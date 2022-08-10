@@ -40,5 +40,5 @@ function keyPressed() {
 }
 
 function mousePressed() {
-	console.log(getSpriteAt(mouseX, mouseY));
+	console.log(getSpriteAt(mouse.x, mouse.y));
 }

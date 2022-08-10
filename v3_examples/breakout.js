@@ -1,7 +1,7 @@
 // BREAKOUT!
 // move the mouse to control the paddle, click to start
 
-let walls, paddle, ball, bricks;
+let walls, paddle, ball, bricks, hasStarted;
 
 function setup() {
 	createCanvas(800, 600);
@@ -24,10 +24,11 @@ function setup() {
 	ball.bounciness = 1;
 	ball.friction = 0;
 
-	paddle = new Sprite(width / 2, height - 50, 100, 10, 'dynamic');
+	paddle = new Sprite(width / 2, height - 50, 100, 20, 'dynamic');
 	paddle.rotationLocked = true;
 
 	bricks = new Group();
+	bricks.tile = '=';
 	bricks.w = 40;
 	bricks.h = 20;
 
@@ -37,48 +38,55 @@ function setup() {
 
 	ball.collide(paddle, (ball, paddle) => {
 		ball.direction += (ball.x - paddle.x) / 2;
-		ball.speed = 10;
+		ball.speed = 8;
 	});
 }
 
 function draw() {
 	background(247, 134, 131);
 
-	paddle.moveTowards(mouseX, paddle.y, 1);
-}
-
-function mousePressed() {
-	// start or restart the game
-	bricks.removeAll();
-
-	let brickLayout = [
-		'.....   ......',
-		'......  ......',
-		'..  ..  ..    ',
-		'..  ..  ..    ',
-		'......  ..... ',
-		'.....   ......',
-		'..          ..',
-		'..          ..',
-		'..      ......',
-		'..      ..... '
-	];
-
-	let brickMargin = 4;
-	let rows = brickLayout.length;
-	let cols = brickLayout[0].length;
-	let offsetX = width / 2 - ((cols - 1) * (brickMargin + bricks.w)) / 2;
-	let offsetY = 80;
-
-	for (let r = 0; r < rows; r++) {
-		for (let c = 0; c < cols; c++) {
-			if (brickLayout[r][c] == ' ') continue;
-			new bricks.Sprite(offsetX + c * (bricks.w + brickMargin), offsetY + r * (bricks.h + brickMargin));
+	if (hasStarted) {
+		// good games usually don't follow the laws of physics precisely
+		// here the ball direction is pushed more vertical
+		// if it becomes too horizontal
+		if ((ball.direction < 20 && ball.direction >= 0) || (ball.direction > -160 && ball.direction < -180)) {
+			ball.direction++;
+		}
+		if ((ball.direction < 0 && ball.direction > -20) || (ball.direction < 180 && ball.direction > 160)) {
+			ball.direction--;
 		}
 	}
 
-	ball.x = width / 2;
-	ball.y = height - 200;
-	ball.direction = 90 + random(-10, 10);
-	ball.speed = 10;
+	paddle.moveTowards(mouse.x, height - 50, 1);
+
+	if (mouse.pressed()) {
+		// start or restart the game
+		bricks.removeAll();
+
+		new Tiles(
+			[
+				'=====...======',
+				'======..======',
+				'==..==..==....',
+				'==..==..==....',
+				'======..=====.',
+				'=====...======',
+				'==..........==',
+				'==..........==',
+				'==......======',
+				'==......=====.'
+			],
+			110,
+			80,
+			bricks.w + 4,
+			bricks.h + 4
+		);
+
+		ball.x = width / 2;
+		ball.y = height - 200;
+		ball.direction = 90 + random(-10, 10);
+		ball.speed = 8;
+
+		hasStarted = true;
+	}
 }

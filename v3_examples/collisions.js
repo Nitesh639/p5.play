@@ -36,7 +36,7 @@ function setup() {
 function draw() {
 	background(255);
 
-	asterisk.moveTowards(mouseX, mouseY);
+	asterisk.moveTowards(mouse.x, mouse.y);
 
 	if (asterisk.overlap(circle)) {
 		asterisk.ani = 'round';

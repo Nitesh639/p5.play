@@ -37,8 +37,8 @@ function draw() {
 	background(255, 255, 255);
 
 	// if no arrow input set velocity to 0
-	asterisk.velocity.x = (mouseX - asterisk.position.x) / 10;
-	asterisk.velocity.y = (mouseY - asterisk.position.y) / 10;
+	asterisk.velocity.x = (mouse.x - asterisk.position.x) / 10;
+	asterisk.velocity.y = (mouse.y - asterisk.position.y) / 10;
 
 	// asterisk collides against all the sprites in the group obstacles
 	asterisk.collide(obstacles);

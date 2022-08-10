@@ -29,13 +29,13 @@ function draw() {
 	background(255, 255, 255);
 
 	//if mouse is to the left
-	if (mouseX < ghost.position.x - 10) {
+	if (mouse.x < ghost.position.x - 10) {
 		ghost.changeAnimation('moving');
 		//flip horizontally
 		ghost.mirrorX(-1);
 		//negative x velocity: move left
 		ghost.velocity.x = -2;
-	} else if (mouseX > ghost.position.x + 10) {
+	} else if (mouse.x > ghost.position.x + 10) {
 		ghost.changeAnimation('moving');
 		//unflip
 		ghost.mirrorX(1);

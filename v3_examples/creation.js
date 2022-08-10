@@ -29,7 +29,7 @@ function mousePressed() {
 	// let the variable "s" store
 	// a new sprite at the mouse's position,
 	// with a width of 30 and height of 30
-	let s = new Sprite(mouseX, mouseY, 30, 30);
+	let s = new Sprite(mouse.x, mouse.y, 30, 30);
 	// you can also use the createSprite function to make new sprites
 	// try editing the sprite's size!
 

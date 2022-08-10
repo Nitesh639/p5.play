@@ -58,7 +58,7 @@ function setup() {
 function draw() {
 	background(247, 134, 131);
 
-	paddle.position.x = constrain(mouseX, paddle.width / 2, width - paddle.width / 2);
+	paddle.position.x = constrain(mouse.x, paddle.width / 2, width - paddle.width / 2);
 
 	ball.bounce(wallTop);
 	ball.bounce(wallBottom);

@@ -52,7 +52,7 @@ function draw() {
 	}
 
 	//change the frame in relation to the mouse x position
-	let frame = round(map(mouseX, 0, width, 0, anotherAnimatedSprite.animation.getLastFrame(), true));
+	let frame = round(map(mouse.x, 0, width, 0, anotherAnimatedSprite.animation.getLastFrame(), true));
 	//note: frames must be integer numbers so I have to round the result of map
 
 	anotherAnimatedSprite.animation.changeFrame(frame);

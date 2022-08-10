@@ -44,14 +44,14 @@ function draw() {
 	//follow the mouse
 	//moving sprites with the velocity instead of the position directly
 	//improves the collision resolution
-	circle.velocity.x = (mouseX - circle.position.x) / 10;
-	circle.velocity.y = (mouseY - circle.position.y) / 10;
+	circle.velocity.x = (mouse.x - circle.position.x) / 10;
+	circle.velocity.y = (mouse.y - circle.position.y) / 10;
 
 	//setting the position directly is like teleporting an object, possibly
 	//inside other objects making the repositioning more arbitrary
 	//try this
-	//circle.position.x = mouseX;
-	//circle.position.y = mouseY;
+	//circle.position.x = mouse.x;
+	//circle.position.y = mouse.y;
 
 	circle.collide(skizo);
 	circle.collide(sun);

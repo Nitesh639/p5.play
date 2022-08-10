@@ -25,7 +25,7 @@ function draw() {
 
 	text(cursor, 10, 20);
 
-	boxes[cursor].moveTowards(mouseX, mouseY, 0.1);
+	boxes[cursor].moveTowards(mouse.x, mouse.y, 0.1);
 
 	boxes.cull(0, (box) => {
 		if (box == boxes[cursor]) return;

@@ -38,7 +38,7 @@ function draw() {
 	}
 
 	// change the frame in relation to the mouse's y position
-	let frame = round(map(mouseY, 0, height, 0, cloud.ani.lastFrame, true));
+	let frame = round(map(mouse.y, 0, height, 0, cloud.ani.lastFrame, true));
 	// note: frames must be integer numbers so I have to round the result of map
 
 	cloud.ani.changeFrame(frame);

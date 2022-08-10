@@ -39,7 +39,7 @@ function draw() {
 	// follow the mouse
 	// moving sprites with the velocity instead of the position directly
 	// improves the collision resolution
-	circle.moveTowards(mouseX, mouseY);
+	circle.moveTowards(mouse.x, mouse.y);
 
 	allSprites.debug = mouseIsPressed;
 }

@@ -51,8 +51,8 @@ function draw() {
 	background(255, 255, 255);
 
 	if (draggedSprite != null) {
-		draggedSprite.position.x = mouseX;
-		draggedSprite.position.y = mouseY;
+		draggedSprite.position.x = mouse.x;
+		draggedSprite.position.y = mouse.y;
 	}
 
 	//if a sprite is mouseActive true I can check if the mouse is over its collider
