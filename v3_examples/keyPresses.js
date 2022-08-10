@@ -48,3 +48,7 @@ function draw() {
 		ghost.rotationSpeed = -7;
 	}
 }
+
+function mousePressed() {
+	console.log('mouse pressed');
+}
