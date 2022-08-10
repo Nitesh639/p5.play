@@ -4532,8 +4532,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 // camera push called before p5.js draw()
 p5.prototype.registerMethod('pre', function () {
-	this.cameraPush();
-
 	this.mouse.x = this.mouseX;
 	this.mouse.y = this.mouseY;
 

@@ -43,6 +43,8 @@ function setup() {
 function draw() {
 	background(255);
 
+	camera.on();
+
 	// mouse trailer, the speed is inversely proportional to the mouse distance
 	ghost.vel.x = (camera.mouse.x - ghost.x) / 20;
 	ghost.vel.y = (camera.mouse.y - ghost.y) / 20;
@@ -78,6 +80,11 @@ function draw() {
 	// rocks first
 	bg.draw();
 
+	stroke(100);
+	strokeWeight(10);
+	noFill();
+	rect(-ghost.hw, ghost.hh, SCENE_W + ghost.w, SCENE_H + ghost.hh);
+
 	// shadow using p5 drawing
 	noStroke();
 	fill(0, 0, 0, 20);
@@ -90,5 +97,6 @@ function draw() {
 	// the normal drawing coordinates, the frame will be drawn at
 	// the absolute 0,0 (try to see what happens if you don't turn it off
 	camera.off();
+
 	image(frame, 0, 0);
 }
