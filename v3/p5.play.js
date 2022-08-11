@@ -4105,7 +4105,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		}
 		if (args.length < 3) args[2] = 'p2d';
 		_createCanvas.call(pInst, ...args);
-		this.canvas.tabIndex = 1;
+		this.canvas.tabIndex = 0;
 		this.world.resize();
 		if (!userDisabledP5Errors) p5.disableFriendlyErrors = false;
 	};
@@ -4534,22 +4534,6 @@ p5.prototype.registerMethod('pre', function () {
 	if (this.frameCount == 1) {
 		// this stops the right click menu from appearing
 		this.canvas.addEventListener('contextmenu', (event) => event.preventDefault());
-
-		this.canvas.addEventListener('keydown', function (e) {
-			if (
-				(e.key == ' ' ||
-					e.key == '/' ||
-					e.key == 'ArrowUp' ||
-					e.key == 'ArrowDown' ||
-					e.key == 'ArrowLeft' ||
-					e.key == 'ArrowRight') &&
-				e.target == document.body
-			) {
-				e.preventDefault();
-			}
-
-			kb[e.key]++;
-		});
 
 		const _mousePressed = this.mousePressed;
 
