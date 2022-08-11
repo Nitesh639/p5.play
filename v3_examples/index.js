@@ -1,3 +1,70 @@
+const p5functions = [
+	'preload',
+	'setup',
+	'draw',
+	'keyPressed',
+	'keyReleased',
+	'keyTyped',
+	'mouseMoved',
+	'mouseDragged',
+	'mousePressed',
+	'mouseReleased',
+	'mouseClicked',
+	'touchStarted',
+	'touchMoved',
+	'touchEnded'
+];
+
+let editor;
+let myP5 = document.getElementById('myP5');
+let sketch;
+
+function playCode(code, elem) {
+	function s(p) {
+		for (let f of p5functions) {
+			code = code.replace('function ' + f + '()', 'p.' + f + ' = function()');
+		}
+		with (p) eval(code);
+	}
+	elem.innerHTML = ''; // avoid duplicate canvases
+	return new p5(s, elem);
+}
+
+function playEditor() {
+	if (sketch) sketch.remove();
+	sketch = playCode(editor.getValue(), myP5);
+}
+
+function startMain() {
+	ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/');
+	editor = ace.edit('editor');
+	editor.session.on('changeMode', function (e, session) {
+		if ('ace/mode/javascript' === session.getMode().$id) {
+			if (!!session.$worker) {
+				session.$worker.send('setOptions', [
+					{
+						esversion: 11,
+						esnext: false
+					}
+				]);
+			}
+		}
+	});
+	editor.session.setMode('ace/mode/javascript');
+	editor.setTheme('ace/theme/xcode');
+	editor.getSession().setMode('ace/mode/javascript');
+	editor.getSession().setUseWrapMode(true);
+	//editor.setHighlightActiveLine(false);
+	editor.renderer.setShowPrintMargin(false);
+	//editor.renderer.setShowGutter(false);
+	//editor.gotoLine(0);
+	// editor.setAutoScrollEditorIntoView(true);
+	editor.setOptions({
+		maxLines: 28,
+		tabSize: 2
+	});
+}
+
 let args = {};
 {
 	let params = new URLSearchParams(location.href.split('?')[1]);

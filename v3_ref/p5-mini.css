@@ -1,0 +1,16 @@
+.p5-mini {
+	display: flex;
+	align-items: center;
+	border: 1px solid #ccc;
+	border-radius: 10px;
+}
+
+.p5m-preview {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+}
+
+.p5m-editor {
+	flex: 2;
+}

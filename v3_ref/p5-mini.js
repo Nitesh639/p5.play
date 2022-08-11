@@ -1,0 +1,123 @@
+if (typeof window.p5m == 'undefined') window.p5m = {};
+ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.9.5/');
+ace.config.loadModule('ace/ext/language_tools', function () {
+	const log = console.log;
+
+	let completions = [
+		{ value: 'new Sprite', score: 2, meta: '(ani, x, y, w, h, collider)' },
+		{ value: 'Sprite', score: 1, meta: '(ani, x, y, w, h, collider)' },
+		{ value: 'new Group', score: 1, meta: '()' },
+		{ value: 'Group', score: 1, meta: '()' },
+		{ value: 'createCanvas', score: 1, meta: '(w, h)' },
+		{ value: 'ani', score: 1, meta: 'SpriteAnimation' },
+		{ value: 'createSprite', score: 1, meta: '(ani, x, y, w, h, collider)' },
+		{ value: 'createGroup', score: 1, meta: '()' }
+	];
+
+	const p5functions = [
+		'preload',
+		'setup',
+		'draw',
+		'keyPressed',
+		'keyReleased',
+		'keyTyped',
+		'mouseMoved',
+		'mouseDragged',
+		'mousePressed',
+		'mouseReleased',
+		'mouseClicked',
+		'touchStarted',
+		'touchMoved',
+		'touchEnded'
+	];
+
+	function playCode(code, elem) {
+		function s(p) {
+			for (let f of p5functions) {
+				code = code.replace('function ' + f + '()', 'p.' + f + ' = function()');
+			}
+			with (p) eval(code);
+		}
+		elem.innerHTML = ''; // avoid duplicate canvases
+		return new p5(s, elem);
+	}
+
+	p5m.minis = [];
+
+	class MiniEditor {
+		constructor(script, id) {
+			let div = document.createElement('div');
+			div.className = 'p5-mini';
+			div.id = 'p5m-' + id;
+			script.replaceWith(div);
+
+			let preview = document.createElement('div');
+			preview.className = 'p5m-preview';
+			div.append(preview);
+			this.preview = preview;
+
+			let logo = document.createElement('img');
+			logo.src = '';
+
+			let ed = document.createElement('div');
+			ed.className = 'p5m-editor';
+			ed.id = 'p5m-editor-' + id;
+			ed.innerHTML = script.innerHTML;
+			div.append(ed);
+
+			let editor = ace.edit('p5m-editor-' + id);
+			editor.setOptions({
+				maxLines: 15,
+				showFoldWidgets: false,
+				tabSize: 2,
+				enableBasicAutocompletion: [
+					{
+						getCompletions: (editor, session, pos, prefix, callback) => {
+							// note, won't fire if caret is at a word that does not have these letters
+							callback(null, completions);
+						}
+					}
+				],
+				enableLiveAutocompletion: true
+			});
+			editor.session.on('changeMode', function (e, session) {
+				if ('ace/mode/javascript' === session.getMode().$id) {
+					if (!!session.$worker) {
+						session.$worker.send('setOptions', [
+							{
+								esversion: 11,
+								esnext: false
+							}
+						]);
+					}
+				}
+			});
+			editor.session.setMode('ace/mode/javascript');
+
+			editor.setTheme('ace/theme/xcode');
+			editor.session.setUseWrapMode(true);
+			editor.renderer.setShowPrintMargin(false);
+
+			this.editor = editor;
+			this.sketch = null;
+
+			this.play();
+		}
+
+		play() {
+			if (this.sketch) this.sketch.remove();
+			this.sketch = playCode(this.editor.getValue(), this.preview);
+		}
+
+		reset() {}
+	}
+
+	let els = [...document.getElementsByTagName('script')];
+	for (let el of els) {
+		let head = el.outerHTML.slice(0, 30);
+		log(head);
+		if (head.includes('text/p5')) {
+			p5m.minis.push(new MiniEditor(el, p5m.minis.length));
+		}
+	}
+});

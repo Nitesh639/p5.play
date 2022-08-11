@@ -3,11 +3,78 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>Document</title>
+	<title>p5.play : Sprite</title>
+	<link rel="stylesheet" href="p5-mini.css" />
+	<link rel="stylesheet" href="style.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.js"></script>
+	<script src="../v3/planck.js"></script>
+	<script src="../v3/p5.play.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/ace.min.js"></script>
 </head>
 
 <body>
-	<script src="https://toolness.github.io/p5.js-widget/p5-widget.js"></script>
+	<div>
+		<h3>rotation</h3>
+		<script type="text/p5">
+let sprite;
+
+function setup() {
+	sprite = new Sprite();
+	sprite.rotationSpeed = 1;
+}
+
+function draw() {
+	background(255, 0, 200);
+}
+</script>
+	</div>
+	<div>
+		<h3>velocity</h3>
+		<script type="text/p5">
+let sprite;
+
+function setup() {
+	sprite = new Sprite();
+	sprite.velocity.x = 1;
+}
+
+function draw() {
+	background(0, 255, 200);
+}
+</script>
+	</div>
+	<div>
+		<h3>velocity</h3>
+		<script type="text/p5">
+let sprite;
+
+function setup() {
+	sprite = new Sprite();
+	sprite.velocity.x = .1;
+}
+
+function draw() {
+	background(0, 255, 200);
+}
+</script>
+	</div>
+	<div>
+		<h3>velocity</h3>
+		<script type="text/p5">
+let sprite;
+
+function setup() {
+	sprite = new Sprite();
+}
+
+function draw() {
+	background(0, 255, 200);
+	sprite.x+=.1;
+}
+</script>
+	</div>
+
+	<script src="p5-mini.js"></script>
 </body>
 
 </html>

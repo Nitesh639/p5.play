@@ -35,7 +35,7 @@ function draw() {
 	if (asterisk.collide(platform)) {
 		asterisk.ani = 'normal';
 	}
-	console.log(mouse.left);
+
 	if (kb.pressed('x') || mouse.pressed('left') || contro.pressed('a')) {
 		asterisk.jump();
 	}
@@ -47,8 +47,4 @@ function draw() {
 	if (kb.holding('z') || mouse.holding('right')) {
 		ghost.rotationSpeed = -7;
 	}
-}
-
-function mousePressed() {
-	console.log('mouse pressed');
 }
