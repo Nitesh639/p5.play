@@ -45,17 +45,18 @@ function setup() {
 function draw() {
 	background(247, 134, 131);
 
-	if (hasStarted) {
-		// good games usually don't follow the laws of physics precisely
-		// here the ball direction is pushed more vertical
-		// if it becomes too horizontal
-		if ((ball.direction < 20 && ball.direction >= 0) || (ball.direction > -160 && ball.direction < -180)) {
-			ball.direction++;
-		}
-		if ((ball.direction < 0 && ball.direction > -20) || (ball.direction < 180 && ball.direction > 160)) {
-			ball.direction--;
-		}
-	}
+	// TODO make this work!
+	// if (hasStarted) {
+	// 	// good games usually don't follow the laws of physics precisely
+	// 	// here the ball direction is pushed more vertical
+	// 	// if it becomes too horizontal
+	// 	if ((ball.direction < 20 && ball.direction >= 0) || (ball.direction > -160 && ball.direction < -180)) {
+	// 		ball.direction++;
+	// 	}
+	// 	if ((ball.direction < 0 && ball.direction > -20) || (ball.direction < 180 && ball.direction > 160)) {
+	// 		ball.direction--;
+	// 	}
+	// }
 
 	paddle.moveTowards(mouse.x, height - 50, 1);
 

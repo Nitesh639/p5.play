@@ -43,15 +43,15 @@ function draw() {
 	image(net, width / 2 - 1, 0);
 
 	if (isKeyDown('w') && paddleL.y > wallTop.y) {
-		paddleL.y -= 10;
+		paddleL.y -= 12;
 	} else if (isKeyDown('s') && paddleL.y < wallBottom.y) {
-		paddleL.y += 10;
+		paddleL.y += 12;
 	}
 
 	if (isKeyDown('i') && paddleR.y > wallTop.y) {
-		paddleR.y -= 10;
+		paddleR.y -= 12;
 	} else if (isKeyDown('k') && paddleR.y < wallBottom.y) {
-		paddleR.y += 10;
+		paddleR.y += 12;
 	}
 
 	// if the ball goes off the screen, reset it

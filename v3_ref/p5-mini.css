@@ -1,16 +1,71 @@
 .p5-mini {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	border: 1px solid #ccc;
+	border: 2px solid #ccc;
 	border-radius: 10px;
 }
 
+.p5-mini.horiz {
+	flex-direction: row;
+}
+
+.p5m-title {
+	padding: 4px;
+	text-align: left;
+}
+
+.p5-mini.horiz .p5m-title {
+	width: 200px;
+}
+
+.p5-mini.vert .p5m-title {
+	width: 100%;
+}
+
+.p5m-title span {
+	/* justify-content: center; */
+	padding-left: 8px;
+	font-weight: bold;
+}
+
+.p5m-logo {
+	/* position: absolute; */
+	height: 16px;
+	margin-top: 2px;
+	padding-left: 8px;
+	float: left;
+}
+
 .p5m-preview {
-	flex: 1;
 	display: flex;
 	justify-content: center;
+	border: 2px solid #ccc;
+}
+
+.p5-mini.vert .p5m-preview {
+	width: 100%;
+	border-left: 0;
+	border-right: 0;
+}
+
+.p5-mini.horiz .p5m-preview {
+	height: 100%;
+	border-top: 0;
+	border-bottom: 0;
+	margin: 0;
+	padding: 0;
 }
 
 .p5m-editor {
-	flex: 2;
+	width: 100%;
+	/* flex: 2; */
+}
+
+.p5-mini.horiz .p5m-editor {
+	height: 100% !important;
+}
+
+.ace_text-input {
+	overflow: scroll;
 }

@@ -43,32 +43,61 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 	}
 
 	p5m.minis = [];
+	p5m.bases = [];
 
 	class MiniEditor {
 		constructor(script, id) {
+			let code = script.innerHTML.trim();
+
+			let attrs = script.getAttributeNames();
+			let baseIdx = attrs.findIndex((v) => v.startsWith('base'));
+			if (baseIdx != -1) {
+				p5m.bases.push(code.slice(0, code.lastIndexOf('}')));
+			}
+			let props = {};
+			for (let prop of attrs) {
+				props[prop] = script.getAttribute(prop) || true;
+			}
+			log(props);
+
+			this.base = props.base;
+
 			let div = document.createElement('div');
 			div.className = 'p5-mini';
+			if (props.horiz) div.className += ' horiz';
+			else div.className += ' vert';
 			div.id = 'p5m-' + id;
+			div.style = script.style.cssText;
 			script.replaceWith(div);
+
+			let title = document.createElement('div');
+			title.className = 'p5m-title';
+			let logo = document.createElement('img');
+			logo.className = 'p5m-logo';
+			logo.src = 'p5js.svg';
+			title.append(logo);
+			let span = document.createElement('span');
+			span.innerHTML += props.name || props.title || 'sketch';
+			title.append(span);
+			div.append(title);
 
 			let preview = document.createElement('div');
 			preview.className = 'p5m-preview';
 			div.append(preview);
 			this.preview = preview;
 
-			let logo = document.createElement('img');
-			logo.src = '';
-
 			let ed = document.createElement('div');
 			ed.className = 'p5m-editor';
 			ed.id = 'p5m-editor-' + id;
-			ed.innerHTML = script.innerHTML;
+			ed.innerHTML = code;
 			div.append(ed);
 
 			let editor = ace.edit('p5m-editor-' + id);
 			editor.setOptions({
+				minLines: 1,
 				maxLines: 15,
 				showFoldWidgets: false,
+				showGutter: props.lines || false,
 				tabSize: 2,
 				enableBasicAutocompletion: [
 					{
@@ -106,7 +135,11 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 
 		play() {
 			if (this.sketch) this.sketch.remove();
-			this.sketch = playCode(this.editor.getValue(), this.preview);
+			let code = this.editor.getValue().trim();
+			if (!code.includes('function draw')) {
+				code = p5m.bases[this.base || 0] + code + '}';
+			}
+			this.sketch = playCode(code, this.preview);
 		}
 
 		reset() {}
@@ -115,7 +148,6 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 	let els = [...document.getElementsByTagName('script')];
 	for (let el of els) {
 		let head = el.outerHTML.slice(0, 30);
-		log(head);
 		if (head.includes('text/p5')) {
 			p5m.minis.push(new MiniEditor(el, p5m.minis.length));
 		}
