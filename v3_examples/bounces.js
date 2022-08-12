@@ -35,7 +35,7 @@ function setup() {
 	for (let i = 0; i < 20; i++) {
 		// new circle with a random position on the screen
 		let circle = new circles.Sprite(random(0, width), random(0, height));
-
+		circle.scaleBy(circle.scale);
 		// mass determines the force exchange in case of bounce
 		circle.mass = circle.scale;
 	}

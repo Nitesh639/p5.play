@@ -20,20 +20,23 @@
 		<a href="sprite.html" class="active">Sprite</a>
 		<a href="group.html">Group</a>
 		<a href="sprite_animation.html">SpriteAnimation</a>
+		<a href="tiles.html">Tiles</a>
+		<a href="joints.html">Joints</a>
 	</nav>
 	<div class="main">
+		<div class="break"></div>
 		<div>
 			<h2>What is a sprite?</h2>
 			<p>A sprite is a ghost!</p>
-			<p>Video game developers use the word "sprite" to
-				refer to characters, items, or anything else that
-				moves above a background.</p>
-			<p>Try
-				editing the properties of the simple collider sprites in the mini p5.js sketches below and press play!</p>
+			<p>Video game developers use the word "sprite" to refer to characters, items,
+				or anything else that moves above a background.</p>
+			<p>Try editing the properties of the square and circle sprites in the mini
+				p5.js sketches below and press play!
+			</p>
 		</div>
-		<div>
-			<h2>simple colliders</h2>
-			<script type="text/p5" name="square" base-0 horiz lines="9">
+		<div class="minis horiz">
+			<div>
+				<script type="text/p5" name="square" base-0 horiz lines="9">
 let sprite;
 
 function setup() {
@@ -48,8 +51,9 @@ function draw() {
 	clear();
 }
 	</script>
-			<br>
-			<script type="text/p5" name="circle" base-1 horiz lines="8">
+			</div>
+			<div>
+				<script type="text/p5" name="circle" base-1 horiz lines="8">
 let sprite;
 
 function setup() {
@@ -63,8 +67,9 @@ function draw() {
 	clear();
 }
 		</script>
+			</div>
 		</div>
-		<h2>sprite properties</h2>
+		<div class="break"></div>
 		<div class="minis">
 			<div>
 				<script type="text/p5" name="x">
@@ -132,7 +137,137 @@ sprite.speed = cos(frameCount);
 			</script>
 			</div>
 		</div>
+		<div class="break"></div>
+		<div>
+			<h2>Sprite physics</h2>
+			<p>A sprite's collider is used to detect overlaps and collide with other sprites.</p>
+			<p>By default, sprites have a dynamic physics collider that allows the sprite to move freely and be affected by
+				gravity.</p>
+			<p>There's another collider type called 'static'. Sprites that have a static collider can't be moved by other
+				sprites and aren't affected by gravity.</p>
+			<p>You might have to replay these mini-sketches to see what happened!</p>
+		</div>
+		<div>
+			<script type="text/p5" name="dynamic and static colliders" base-2 horiz lines="16">
+let ball, floor;
+
+function setup() {
+	createCanvas(200, 200);
+	world.gravity.y = 10;
+
+	ball = new Sprite();
+	ball.diameter = 50;
+	ball.y = 30;
+
+	floor = new Sprite();
+	floor.collider = 'static';
+	floor.y = 190;
+	floor.w = 400;
+	floor.h = 5;
+}
+
+function draw() {
+	clear();
+}
+			</script>
+		</div>
+		<div class="break"></div>
+		<div class="minis">
+			<div>
+				<script type="text/p5" name="bounciness" base="2">
+// number between 0 and 1
+ball.bounciness = 1;
+				</script>
+			</div>
+			<div>
+				<script type="text/p5" name="sloped floor" base="2">
+floor.rotation = 2;
+				</script>
+			</div>
+		</div>
+
+		<div class="minis">
+			<div>
+				<script type="text/p5" name="anti-gravity" base="2">
+					world.gravity.y = -1;
+				</script>
+			</div>
+			<div>
+				<script type="text/p5" name="whoops!" base="2">
+ball.collider = 'static';
+floor.collider = 'dynamic';
+				</script>
+			</div>
+		</div>
+		<div class="break"></div>
+		<div>
+			<h2>Sprite movement</h2>
+			<p>There are a few ways to move a sprite. Note that directly changing a sprite's position teleports it.
+			</p>
+			<p>If you want a sprite to interact with other sprites while it's moving, change
+				the sprite's x/y velocity, speed/direction, or use the move or moveTowards methods.</p>
+			<p>Use your mouse to interact with these mini-sketches!</p>
+		</div>
+		<div>
+			<script type="text/p5" name="moveTowards" horiz>
+let player;
+
+function setup() {
+	createCanvas(200, 200);
+
+	player = new Sprite();
+	player.diameter = 50;
+}
+
+function draw() {
+	clear();
+	player.moveTowards(mouse.x, mouse.y);
+}
+			</script>
+		</div>
+		<div class="break"></div>
+		<div>
+			<script type="text/p5" name="move" horiz>
+let player;
+
+function setup() {
+	createCanvas(200, 200);
+
+	player = new Sprite();
+	player.diameter = 50;
+}
+
+function draw() {
+	clear();
+	if (mouse.held()) {
+		player.move(mouse.x, mouse.y, 8);
+	}
+}
+			</script>
+		</div>
+		<div>
+			<script type="text/p5" name="teleport" horiz>
+		let player;
+		
+		function setup() {
+			createCanvas(200, 200);
+		
+			player = new Sprite();
+			player.diameter = 50;
+		}
+		
+		function draw() {
+			clear();
+			if (mouse.held()) {
+				player.x = mouse.x;
+				player.y = mouse.y;
+			}
+		}
+					</script>
+		</div>
+		<div class="break"></div>
 	</div>
+
 
 	<script src="p5-mini.js"></script>
 </body>

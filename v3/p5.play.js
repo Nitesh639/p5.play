@@ -413,14 +413,21 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				this.mouse = new SpriteMouse();
 			} else {
 				this.w = w || (this.tileSize > 1 ? 1 : 50);
-				this.h = h || this.w;
+				this.h = h;
 			}
+
+			/**
+			 * Scales the appearance of the sprite but not its collider.
+			 *
+			 * @property scale
+			 * @type {Number}
+			 */
+			this.scale = 1;
 
 			this.previousPosition = { x, y };
 			this.dest = { x, y };
 			this.vel.x = 0;
 			this.vel.y = 0;
-			this.scale = 1;
 			this._destIdx = 0;
 			this.drag = 0;
 			this.debug = false;
@@ -517,8 +524,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			offsetX ??= 0;
 			offsetY ??= 0;
-			w ??= this.w;
-			h ??= this.h;
+			w ??= this._w;
+			h ??= this._h;
 
 			if (Array.isArray(w)) {
 				path = w;
@@ -640,11 +647,13 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				this.shape = 'combo';
 			}
 			if (shape == 'circle') this._diameter = w;
+			else {
+				this._h = h;
+				this._hh = h * 0.5;
+			}
 
 			this._w = w;
 			this._hw = w * 0.5;
-			this._h = h;
-			this._hh = h * 0.5;
 		}
 
 		/**
@@ -1051,6 +1060,12 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			else this._rotationSpeed = val;
 		}
 
+		/**
+		 * Scales the sprite's visual size and physics body.
+		 *
+		 * @method scale
+		 * @param {Number}
+		 */
 		scaleBy(val) {
 			if (val == 1) return;
 			this._w *= val;
@@ -1058,7 +1073,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this._h *= val;
 			this._hh *= val;
 			this._resizeCollider();
-			this.scale = undefined;
+			this.scale = val;
 		}
 
 		get shapeColor() {
@@ -1114,9 +1129,20 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		set static(val) {
 			if (val) this.collider = 'static';
 		}
-		// set torque(val) {
-		// 	this.body.applyTorque(val, true);
-		// }
+
+		/**
+		 * Apply a torque on the sprite's physics body.
+		 * Torque is the force that causes rotation.
+		 * A positive torque will rotate the sprite clockwise.
+		 * A negative torque will rotate the sprite counter-clockwise.
+		 *
+		 * @property torque
+		 * @param {Number} torque The amount of torque to apply.
+		 */
+		set torque(val) {
+			this.body.applyTorque(val, true);
+		}
+
 		// get transform() {
 		// 	const t = this.body.getTransform();
 		// 	return { position: scaleFrom(t.p), angle: asin(t.q.s) };
@@ -1142,9 +1168,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.body) {
 				let pos = new pl.Vec2((val * this.tileSize) / plScale, this.body.getPosition().y);
 				this.body.setPosition(pos);
-			} else {
-				this._pos.x = val;
 			}
+			this._pos.x = val;
 		}
 		/**
 		 * The vertical position of the sprite.
@@ -1160,9 +1185,8 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			if (this.body) {
 				let pos = new pl.Vec2(this.body.getPosition().x, (val * this.tileSize) / plScale);
 				this.body.setPosition(pos);
-			} else {
-				this._pos.y = val;
 			}
+			this._pos.y = val;
 		}
 		/**
 		 * Set the position vector {x, y}
@@ -1217,9 +1241,14 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 		 * @type {Number}
 		 */
 		get h() {
+			if (this.shape == 'circle') return this._w;
 			return this._h;
 		}
 		set h(val) {
+			if (this.shape == 'circle') {
+				this.w = val;
+				return;
+			}
 			if (val == this._h) return;
 			this._h = val;
 			this._hh = val * 0.5;
@@ -1268,8 +1297,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			}
 			this._w = val;
 			this._hw = val * 0.5;
-			this._h = val;
-			this._hh = val * 0.5;
 		}
 		/**
 		 * The diameter of a circular sprite.
@@ -1283,8 +1310,16 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			this.d = val;
 		}
 
+		get r() {
+			return this._hw;
+		}
+
+		set r(val) {
+			throw new Error("Unable to change the value of radius directly, change the sprite's diameter instead");
+		}
+
 		get radius() {
-			return this.d * 0.5;
+			return this._hw;
 		}
 		set radius(val) {
 			throw new Error("Unable to change the value of radius directly, change the sprite's diameter instead");
