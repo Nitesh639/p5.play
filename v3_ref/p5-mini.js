@@ -81,7 +81,7 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			title.className = 'p5m-title';
 			let logo = document.createElement('img');
 			logo.className = 'p5m-logo';
-			logo.src = 'p5js.svg';
+			logo.src = 'https://p5js.org/assets/img/p5js.svg';
 			title.append(logo);
 			let span = document.createElement('span');
 			span.innerHTML += props.name || props.title || 'sketch';

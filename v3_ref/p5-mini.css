@@ -23,13 +23,11 @@
 }
 
 .p5m-title span {
-	/* justify-content: center; */
 	padding-left: 8px;
 	font-weight: bold;
 }
 
 .p5m-logo {
-	/* position: absolute; */
 	height: 16px;
 	margin-top: 2px;
 	padding-left: 8px;
@@ -47,7 +45,6 @@
 
 .p5m-editor {
 	width: 100%;
-	/* flex: 2; */
 }
 
 .p5-mini.vert .p5m-editor {
