@@ -88,9 +88,14 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			title.append(span);
 			div.append(title);
 
+			let editBtn = document.createElement('button');
+			editBtn.className = 'p5m-edit';
+			editBtn.innerHTML = '{ }';
+			editBtn.onclick = () => this.editor.focus();
+			title.append(editBtn);
+
 			let playBtn = document.createElement('button');
 			playBtn.className = 'p5m-play';
-			playBtn.innerHTML = 'Play';
 			playBtn.onclick = () => this.play();
 			title.append(playBtn);
 

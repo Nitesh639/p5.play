@@ -4,6 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<title>p5.play : Sprite</title>
+	<link rel="icon" href="../favicon.ico" />
 	<link rel="stylesheet" href="p5-mini.css" />
 	<link rel="stylesheet" href="style.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.js"></script>
@@ -13,27 +14,34 @@
 </head>
 
 <body>
-	<h1>p5.play : Sprite</h1>
+	<nav>
+		<a href="../index.html"><img src="../favicon.png">p5.play</a>
+		<span>:</span>
+		<a href="sprite.html" class="active">Sprite</a>
+		<a href="group.html">Group</a>
+		<a href="sprite_animation.html">SpriteAnimation</a>
+	</nav>
 	<div class="main">
 		<div>
-			<h2>what is a sprite?</h2>
-			<p>Sprites are ghosts!</p>
-			<p>Video game developers use the word sprite to
+			<h2>What is a sprite?</h2>
+			<p>A sprite is a ghost!</p>
+			<p>Video game developers use the word "sprite" to
 				refer to characters, items, or anything else that
 				moves above a background.</p>
-			<p>Sprites have attributes such as their position, size, shape, etc.
-				Take a look at the mini p5.js sketches below.</p>
 			<p>Try
-				editing the properties of the simple collider sprites!</p>
+				editing the properties of the simple collider sprites in the mini p5.js sketches below and press play!</p>
 		</div>
 		<div>
 			<h2>simple colliders</h2>
-			<script type="text/p5" name="square" base-0 horiz lines="7">
+			<script type="text/p5" name="square" base-0 horiz lines="9">
 let sprite;
 
 function setup() {
 	createCanvas(200, 100);
+
 	sprite = new Sprite();
+	sprite.width = 50;
+	sprite.height = 50;
 }
 
 function draw() {
@@ -41,12 +49,14 @@ function draw() {
 }
 	</script>
 			<br>
-			<script type="text/p5" name="circle" base-1 horiz lines="7">
+			<script type="text/p5" name="circle" base-1 horiz lines="8">
 let sprite;
 
 function setup() {
 	createCanvas(200, 100);
-	sprite = new Sprite(100, 50, 50);
+
+	sprite = new Sprite();
+	sprite.diameter = 50;
 }
 
 function draw() {
@@ -54,70 +64,73 @@ function draw() {
 }
 		</script>
 		</div>
-	</div>
-	<h2>sprite properties</h2>
-	<div class="minis">
-		<div>
-			<script type="text/p5" name="x">
+		<h2>sprite properties</h2>
+		<div class="minis">
+			<div>
+				<script type="text/p5" name="x">
 				sprite.x = 150;
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="y">
+			</div>
+			<div>
+				<script type="text/p5" name="y" base="1">
 				sprite.y = 30;
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="width">
-				sprite.w = 120;
-			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="height">
-				sprite.h = 10;
-			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="velocity.x">
+			</div>
+			<div>
+				<script type="text/p5" name="velocity.x" base="1">
 				sprite.vel.x = cos(frameCount);
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="velocity.y">
+			</div>
+			<div>
+				<script type="text/p5" name="velocity.y">
 				sprite.vel.y = cos(frameCount);
 			</script>
+			</div>
+			<div>
+				<script type="text/p5" name="rotationSpeed">
+							sprite.rotationSpeed = 1;
+						</script>
+			</div>
+			<div>
+				<script type="text/p5" name="shapeColor" base="1">
+			let c = color(0, 255, 0);
+			sprite.shapeColor = c;
+						</script>
+			</div>
 		</div>
-		<div>
-			<script type="text/p5" name="diameter" base="1">
+
+		<div class="minis">
+			<div>
+				<script type="text/p5" name="width">
+								sprite.w = 200;
+							</script>
+			</div>
+			<div>
+				<script type="text/p5" name="height">
+								sprite.h = 80;
+							</script>
+			</div>
+			<div>
+				<script type="text/p5" name="diameter" base="1">
 				sprite.d = 75;
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="rotation">
+			</div>
+			<div>
+				<script type="text/p5" name="rotation">
 				sprite.rotation = 45;
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="rotationSpeed">
-				sprite.rotationSpeed = 1;
-			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="shapeColor">
-let c = color(0, 255, 0);
-sprite.shapeColor = c;
-			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="speed">
+			</div>
+			<div>
+				<script type="text/p5" name="speed">
 sprite.direction = 45;
 sprite.speed = cos(frameCount);
 			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="visible">
+			</div>
+			<div>
+				<script type="text/p5" name="visible">
 				sprite.visible = false;
 			</script>
+			</div>
 		</div>
 	</div>
 

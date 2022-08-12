@@ -36,6 +36,9 @@ function setup() {
 function draw() {
 	background(255);
 
+	shapeShifter.w = shapeShifter.ani.w;
+	shapeShifter.h = shapeShifter.ani.h;
+
 	// follow the mouse
 	// moving sprites with the velocity instead of the position directly
 	// improves the collision resolution
