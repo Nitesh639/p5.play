@@ -22,12 +22,13 @@
 				refer to characters, items, or anything else that
 				moves above a background.</p>
 			<p>Sprites have attributes such as their position, size, shape, etc.
-				Take a look at the mini p5.js sketches below. Try
+				Take a look at the mini p5.js sketches below.</p>
+			<p>Try
 				editing the properties of the simple collider sprites!</p>
 		</div>
 		<div>
 			<h2>simple colliders</h2>
-			<script type="text/p5" name="square" base-0 horiz style="height:100px;">
+			<script type="text/p5" name="square" base-0 horiz lines="7">
 let sprite;
 
 function setup() {
@@ -40,7 +41,7 @@ function draw() {
 }
 	</script>
 			<br>
-			<script type="text/p5" name="circle" base-1 horiz style="height:100px;">
+			<script type="text/p5" name="circle" base-1 horiz lines="7">
 let sprite;
 
 function setup() {
@@ -108,7 +109,7 @@ sprite.shapeColor = c;
 			</script>
 		</div>
 		<div>
-			<script type="text/p5" name="speed and direction">
+			<script type="text/p5" name="speed">
 sprite.direction = 45;
 sprite.speed = cos(frameCount);
 			</script>

@@ -58,7 +58,14 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			for (let prop of attrs) {
 				props[prop] = script.getAttribute(prop) || true;
 			}
-			log(props);
+
+			let lines = props.lines || 0;
+			if (!lines) {
+				for (let c of code) {
+					if (c == '\n') lines++;
+				}
+				lines++;
+			}
 
 			this.base = props.base;
 
@@ -81,23 +88,33 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			title.append(span);
 			div.append(title);
 
+			let playBtn = document.createElement('button');
+			playBtn.className = 'p5m-play';
+			playBtn.innerHTML = 'Play';
+			playBtn.onclick = () => this.play();
+			title.append(playBtn);
+
+			let main = document.createElement('div');
+			main.className = 'p5m-main';
+			div.append(main);
+
 			let preview = document.createElement('div');
 			preview.className = 'p5m-preview';
-			div.append(preview);
+			main.append(preview);
 			this.preview = preview;
 
 			let ed = document.createElement('div');
 			ed.className = 'p5m-editor';
 			ed.id = 'p5m-editor-' + id;
 			ed.innerHTML = code;
-			div.append(ed);
+			main.append(ed);
 
 			let editor = ace.edit('p5m-editor-' + id);
 			editor.setOptions({
 				minLines: 1,
-				maxLines: 15,
+				maxLines: lines,
 				showFoldWidgets: false,
-				showGutter: props.lines || false,
+				showGutter: props.gutter || false,
 				tabSize: 2,
 				enableBasicAutocompletion: [
 					{

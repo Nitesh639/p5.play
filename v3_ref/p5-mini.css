@@ -1,26 +1,24 @@
 .p5-mini {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
 	border: 2px solid #ccc;
 	border-radius: 10px;
 }
 
-.p5-mini.horiz {
+.p5m-main {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+
+.p5-mini.horiz .p5m-main {
 	flex-direction: row;
 }
 
 .p5m-title {
 	padding: 4px;
 	text-align: left;
-}
-
-.p5-mini.horiz .p5m-title {
-	width: 200px;
-}
-
-.p5-mini.vert .p5m-title {
-	width: 100%;
+	border-bottom: 2px solid #ccc;
 }
 
 .p5m-title span {
@@ -40,21 +38,10 @@
 .p5m-preview {
 	display: flex;
 	justify-content: center;
-	border: 2px solid #ccc;
 }
 
 .p5-mini.vert .p5m-preview {
 	width: 100%;
-	border-left: 0;
-	border-right: 0;
-}
-
-.p5-mini.horiz .p5m-preview {
-	height: 100%;
-	border-top: 0;
-	border-bottom: 0;
-	margin: 0;
-	padding: 0;
 }
 
 .p5m-editor {
@@ -62,10 +49,15 @@
 	/* flex: 2; */
 }
 
-.p5-mini.horiz .p5m-editor {
-	height: 100% !important;
+.p5-mini.vert .p5m-editor {
+	border-top: 2px solid #ccc;
 }
 
-.ace_text-input {
-	overflow: scroll;
+.p5-mini.horiz .p5m-editor {
+	border-left: 2px solid #ccc;
+}
+
+.p5m-play {
+	float: right;
+	background: transparent;
 }
