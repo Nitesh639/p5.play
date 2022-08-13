@@ -56,6 +56,17 @@ p {
 	height: 1%;
 }
 
+.big.break {
+	height: 0;
+	margin-top: 4%;
+	margin-bottom: 4%;
+	border: #ed225d 2px solid;
+}
+
+.top.break {
+	margin-top: 2%;
+}
+
 .minis {
 	display: flex;
 	justify-content: space-between;
@@ -75,4 +86,18 @@ p {
 
 .ace_hidden-cursors {
 	opacity: 0;
+}
+
+.main nav {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	height: 100px;
+}
+
+.main nav a {
+	margin: auto;
+	padding: 10px;
+	border: #ed225d 2px dashed;
+	border-radius: 5px;
 }
