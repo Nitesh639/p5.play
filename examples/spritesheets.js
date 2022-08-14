@@ -87,6 +87,8 @@ function draw() {
 	if (player.ani.name == 'walk' && abs(player.vel.x) < 0.1 && (player.ani.frame == 11 || player.ani.frame == 6)) {
 		player.ani = 'stand';
 	}
+
+	allSprites.debug = true;
 }
 
 function keyPressed() {
