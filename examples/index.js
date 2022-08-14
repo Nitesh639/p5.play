@@ -97,6 +97,7 @@ let examples = {
 		bounces: 'bounces',
 		collisions5: 'point and pixel overlap [TODO]',
 		displace: 'group displacement',
+		pickup: 'pickup',
 		culling: 'culling offscreen sprites'
 	},
 	'User Input': {
@@ -107,12 +108,11 @@ let examples = {
 		camera: 'using the virtual camera',
 		mouseCamera: 'mouse events with camera'
 	},
-	Demos: {
+	Advanced: {
 		ballPit: 'ball pit',
 		drop: 'drop',
 		hourglass: 'hourglass',
-		tumbler: 'tumbler',
-		pickup: 'pickup'
+		tumbler: 'tumbler'
 	},
 	Shapes: {
 		hexagon: 'hexagon',

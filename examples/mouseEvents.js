@@ -4,7 +4,7 @@
 let asterisk, ghost, draggedSprite;
 
 function preload() {
-	ghost = new Sprite(200, 200);
+	ghost = new Sprite(200, 200, 110);
 	ghost.addAni('assets/ghost_spin0001.png', 3);
 
 	asterisk = new Sprite(600, 200, 110);
