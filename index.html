@@ -1,72 +1,134 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-	<title>p5.play - a game library for p5.js</title>
-	<meta name="description" content="Make online games and playful applications with this library" />
-	<meta property="og:title" content="p5.play - a game library for p5.js" />
-	<meta property="og:image" content="http://p5play.molleindustria.org/og-image.jpg" />
-	<meta property="og:description" content="Make online games and playful applications with this library" />
-
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.1.9/p5.js" type="text/javascript"></script>
-	<script src="lib/p5.play.js" type="text/javascript"></script>
-	<link href="http://fonts.googleapis.com/css?family=Open+Sans:400,600" rel="stylesheet" type="text/css" />
-	<script src="asteroidsHome.js" type="text/javascript"></script>
-
-	<link rel="stylesheet" type="text/css" href="style.css" />
-	<link rel="icon" href="favicon.ico" />
+	<meta charset="UTF-8">
+	<title>p5.play</title>
+	<link rel="icon" href="favicon.png" />
+	<link rel="stylesheet" href="ref/p5-mini.css" />
+	<link rel="stylesheet" href="ref/style.css">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.js"></script>
+	<script src="v3/planck.js"></script>
+	<script src="v3/p5.play.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/ace.min.js"></script>
 </head>
 
 <body>
-	<div id="bgCanvas"></div>
+	<nav>
+		<a href="index.html" class="active"><img src="../logo.svg" class="logo">p5.play</a>
+		<span>:</span>
+		<a href="ref/sprite.html">Sprite</a>
+		<a href="ref/group.html">Group</a>
+		<a href="ref/sprite_animation.html">SpriteAnimation</a>
+		<a href="ref/tiles.html">Tiles</a>
+		<a href="ref/joints.html">Joints</a>
+		<span>:</span>
+		<a href=""><img src="https://github.githubassets.com/favicons/favicon.svg" class="github" alt="GitHub"></a>
+		<a href=""><img src="https://static.npmjs.com/1996fcfdf7ca81ea795f67f093d7f449.png" alt="npm"></a>
+		<a href=""></a>
+	</nav>
+	<div class="main">
+		<div class="top big break"></div>
+		<div>
+			<h3>
+				<a href="https://github.com/molleindustria/p5.play" style="font-size: 48px;">p5.play</a> is a 2D game engine
+				made by Computer Science teachers to help you
+				turn
+				your game ideas
+				into JavaScript code!
+			</h3>
 
-	<div id="container">
-		<div id="logo"></div>
+			<p>
+				It uses <a href="http://p5js.org/" target="_blank">p5.js</a> for graphics rendering. We share the Processing
+				Foundation's goal of make coding more accessible for artists, designers, educators, and beginners. Behind the
+				scenes p5.play version 3 uses <a href="https://piqnt.com/planck.js/" target="_blank">planck</a> (Box2D), a
+				physics
+				simulator that's been used in popular 2D games like Angry Birds and Tiny Wings.
+			</p>
 
-		<div id="navMenu">
-			<a href="https://github.com/molleindustria/p5.play/archive/refs/tags/2.3.0.zip" target="_blank">v2 Download</a>
-			* <a href="examples/index.html" target="_blank">v2 Examples</a> *
-			<a href="docs/index.html" target="_blank">v2 Reference</a> *
-			<a href="https://github.com/molleindustria/p5.play/wiki/Get-Started" target="_blank">Get Started</a> *
-			<a href="https://github.com/molleindustria/p5.play/" target="_blank">Source</a>
-			<br />
-			<a href="https://github.com/molleindustria/p5.play/archive/master.zip" target="_blank">v3 BETA Download</a> *
-			<a href="v3_examples/index.html" target="_blank">v3 Examples</a> *
-			<a href="v3_docs/classes/Sprite.html" target="_blank">v3 Reference</a>
+			<p>
+				Ready to learn how to use p5.play to prototype, develop, and publish your own games?
+			</p>
+			<p>
+				First take a look at the
+				interactive reference page for <a href="sprite.html">Sprite</a>. You can use this
+				<a href="https://editor.p5js.org/quinton-ashley/sketches/szN_XdV5O" target="_blank">template sketch</a> to
+				start making your own games with p5.play. You can view the open source code on <a
+					href="https://github.com/molleindustria/p5.play">GitHub</a> and <a
+					href="https://www.npmjs.com/package/p5.play">npm</a>.
+			</p>
 		</div>
+		<div class="minis horiz">
+			<div>
+				<script type="text/p5" name="tumbler" base-0 horiz lines="0">
+let tumbler, x, y, sides, len, angle;
 
-		<p>
-			<strong>p5.play</strong> is a 2D game engine made by Computer Science teachers to help you turn your game ideas
-			into JavaScript code!
-		</p>
+function setup() {
+	createCanvas(500, 400);
+	world.gravity.y = 10;
 
-		<p>
-			It uses <a href="http://p5js.org/" target="_blank">p5.js</a> for graphics rendering. We share the Processing
-			Foundation's goal of make coding more accessible for artists, designers, educators, and beginners. Behind the
-			scenes p5.play version 3 uses <a href="https://piqnt.com/planck.js/" target="_blank">planck</a> (Box2D), a physics
-			simulator that's been used in popular 2D games like Angry Birds and Tiny Wings.
-		</p>
+	x = width * 0.5;
+	y = height * 0.5;
+	sides = 5;
+	len = height / sides;
+	angle = 360 / sides;
 
-		<p>
-			Ready to learn how to use p5.play to prototype, develop, and publish games?
-			<a href="https://github.com/molleindustria/p5.play/wiki/p5.play-Version-3">Version 3 will feature major
-				improvements over v2</a>
-			, it is in late beta testing and will be released in August 2022. Look at some of the editable examples on this
-			website. When you're ready to start your own game you can use this
-			<a href="https://editor.p5js.org/quinton-ashley/sketches/szN_XdV5O" target="_blank">starter template sketch</a>.
-		</p>
+	let s = [len, angle, len, -angle, len, angle, sides];
+	tumbler = new Sprite(x, y, s, 'kinematic');
+	tumbler.rotationSpeed = 0.5;
 
-		<p>
-			Currently led by <strong>Quinton Ashley</strong> |
-			<a href="http://quintos.org/" target="_blank">quintos.org</a> |
-			<a href="https://twitter.com/qashto" target="_blank">@qashto</a>
-		</p>
-		<p>
-			Initiated by <strong>Paolo Pedercini</strong> |
-			<a href="http://molleindustria.org/" target="_blank">molleindustria.org</a> |
-			<a href="https://twitter.com/molleindustria" target="_blank">@molleindustria</a>
-		</p>
+	allSprites.remove(tumbler);
+	dropSprite();
+}
+
+function draw() {
+	clear();
+	text('Click to add items to the tumbler', 20, 20);
+
+	push();
+	strokeWeight(8);
+	strokeJoin(ROUND);
+	stroke('#ed225d');
+	tumbler.draw();
+	pop();
+
+	allSprites.draw();
+}
+
+function dropSprite() {
+	len = (height * random(0.1, 0.3)) / sides;
+	let penta = new Sprite(mouse.x || x, mouse.y || y, [len, angle, sides]);
+	penta.shapeColor = '#c0eeff';
+}
+
+function mousePressed() {
+	dropSprite();
+}
+	</script>
+			</div>
+		</div>
+		<div class="big break"></div>
+		<footer>
+			<div>
+				Currently led by <strong>Quinton Ashley</strong> |
+				<a href="http://quintos.org/" target="_blank">quintos.org</a> |
+				<a href="https://twitter.com/qashto" target="_blank">@qashto</a>
+			</div>
+			<div>
+				Initiated by <strong>Paolo Pedercini</strong> |
+				<a href="http://molleindustria.org/" target="_blank">molleindustria.org</a> |
+				<a href="https://twitter.com/molleindustria" target="_blank">@molleindustria</a>
+			</div>
+		</footer>
+		<div class="big break"></div>
+		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
+			version of p5.play?
+			<a href="v2/index.html">Click here</a>.
+		</div>
+		<div class="break"></div>
 	</div>
+
+	<script src="ref/p5-mini.js"></script>
 </body>
 
 </html>

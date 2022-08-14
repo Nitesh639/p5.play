@@ -5,8 +5,8 @@
 	"url": "http://molleindustria.org/",
 	"logo": "../favicon.ico",
 	"options": {
-		"outdir": "v3_docs",
-		"exclude": "docs,examples,lib,test,theme,v3_docs,v3_examples",
+		"outdir": "docs",
+		"exclude": "docs,examples,lib,test,theme,docs,examples,v2",
 		"themedir": "theme",
 		"helpers": ["theme/helpers/helpers.js"]
 	}

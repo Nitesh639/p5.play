@@ -1,3 +1,70 @@
+const p5functions = [
+	'preload',
+	'setup',
+	'draw',
+	'keyPressed',
+	'keyReleased',
+	'keyTyped',
+	'mouseMoved',
+	'mouseDragged',
+	'mousePressed',
+	'mouseReleased',
+	'mouseClicked',
+	'touchStarted',
+	'touchMoved',
+	'touchEnded'
+];
+
+let editor;
+let myP5 = document.getElementById('myP5');
+let sketch;
+
+function playCode(code, elem) {
+	function s(p) {
+		for (let f of p5functions) {
+			code = code.replace('function ' + f + '()', 'p.' + f + ' = function()');
+		}
+		with (p) eval(code);
+	}
+	elem.innerHTML = ''; // avoid duplicate canvases
+	return new p5(s, elem);
+}
+
+function playEditor() {
+	if (sketch) sketch.remove();
+	sketch = playCode(editor.getValue(), myP5);
+}
+
+function startMain() {
+	ace.config.set('basePath', 'https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/');
+	editor = ace.edit('editor');
+	editor.session.on('changeMode', function (e, session) {
+		if ('ace/mode/javascript' === session.getMode().$id) {
+			if (!!session.$worker) {
+				session.$worker.send('setOptions', [
+					{
+						esversion: 11,
+						esnext: false
+					}
+				]);
+			}
+		}
+	});
+	editor.session.setMode('ace/mode/javascript');
+	editor.setTheme('ace/theme/xcode');
+	editor.getSession().setMode('ace/mode/javascript');
+	editor.getSession().setUseWrapMode(true);
+	//editor.setHighlightActiveLine(false);
+	editor.renderer.setShowPrintMargin(false);
+	//editor.renderer.setShowGutter(false);
+	//editor.gotoLine(0);
+	// editor.setAutoScrollEditorIntoView(true);
+	editor.setOptions({
+		maxLines: 28,
+		tabSize: 2
+	});
+}
+
 let args = {};
 {
 	let params = new URLSearchParams(location.href.split('?')[1]);
@@ -8,44 +75,63 @@ let args = {};
 
 let examples = {
 	Sprites: {
-		sprite: 'creation',
-		sprite2: 'appearance',
-		sprite3: 'change animation',
-		sprites_with_sheet: 'Sprite Sheets',
-		sprite4: 'movements',
-		sprite5: 'access and deletion',
-		sprite6: 'lifespan and visibility',
-		sprite7: 'depth and drawing order',
-		sprite8: 'groups',
-		sprite9: 'custom draw function'
+		creation: 'creation',
+		appearance: 'appearance',
+		spritesheets: 'sprite sheets',
+		movements: 'movements',
+		life: 'lifespan and visibility',
+		layer: 'layer and drawing order',
+		groups: 'groups',
+		customDraw: 'custom draw function'
 	},
 	Animation: {
-		animation: 'creation',
-		animation_sprite_sheet: 'sprite sheet',
-		animation2: 'control'
+		aniImages: 'image based',
+		aniSpriteSheet: 'sprite sheet based',
+		changeAni: 'change animation',
+		aniControl: 'control'
 	},
-	Collisions: {
-		collisions: 'overlap, collide, displace',
-		collisions2: 'group collisions and events',
-		collisions3: 'custom colliders',
-		collisions4: 'bouncing',
-		collisions5: 'point and pixel overlap',
-		culling: 'Culling offscreen sprites'
+	Physics: {
+		collisions: 'collide, overlap, displace',
+		groupCollisions: 'group collisions and events',
+		customColliders: 'custom colliders',
+		bounces: 'bounces',
+		collisions5: 'point and pixel overlap [TODO]',
+		displace: 'group displacement',
+		culling: 'culling offscreen sprites'
 	},
 	'User Input': {
-		mouseEvents: 'Mouse events on sprites',
-		keyPresses: 'Keyboard and mouse input'
+		mouseEvents: 'mouse events on sprites',
+		keyPresses: 'keyboard and mouse input [TODO]'
 	},
-	Advanced: {
-		camera: 'Using the virtual camera',
-		mouseCamera: 'Mouse events on sprites with camera',
-		extends: 'Extending the Sprite class'
+	Camera: {
+		camera: 'using the virtual camera',
+		mouseCamera: 'mouse events with camera'
+	},
+	Demos: {
+		ballPit: 'ball pit',
+		drop: 'drop',
+		hourglass: 'hourglass',
+		tumbler: 'tumbler',
+		pickup: 'pickup'
+	},
+	Shapes: {
+		hexagon: 'hexagon',
+		polygons: 'polygons',
+		star: 'star'
+	},
+	Tests: {
+		tunneling: 'tunneling',
+		slowBounce: 'slow bounce',
+		fullBounce: 'full bounce [BUG]'
+	},
+	Tiles: {
+		tiles: 'tiles [TODO]'
 	},
 	Games: {
 		pong: 'Pong',
 		asteroids: 'Asteroids',
 		breakout: 'Breakout',
-		flappyBird: 'Flappy Bird'
+		flappyBird: 'Flappy Bird [TODO]'
 	}
 };
 
@@ -68,7 +154,7 @@ ul.innerHTML += ih;
 let originalCode;
 
 $(async () => {
-	let file = args.fileName || 'animation.js';
+	let file = args.fileName || 'creation.js';
 	originalCode = `console.log('running ${file}');\n\n`;
 	originalCode += await (await fetch(file)).text();
 	startMain();
@@ -77,7 +163,7 @@ $(async () => {
 	playEditor();
 });
 
-function reset() {
+function undoAllChanges() {
 	editor.setValue(originalCode, -1);
 	playEditor();
 }

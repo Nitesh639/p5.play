@@ -2674,14 +2674,18 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	 * player can collect.
 	 *
 	 * Group extends Array. You can use them in for loops just like arrays
-	 * since they inherit all the properties of standard arrays such as
-	 * group.length
+	 * since they inherit all the functions and properties of standard
+	 * arrays such as group.length
 	 *
-	 * Since groups contain only references, a sprite can be in multiple
-	 * groups and deleting a group doesn't affect the sprites themselves.
+	 * Since groups just contain references, a sprite can be in multiple
+	 * groups and deleting a group doesn't delete the sprites themselves.
 	 *
 	 * sprite.remove() removes the sprite from all the groups
-	 * it belongs to.
+	 * it belongs to. group.removeAll() removes all the sprites from
+	 * a group.
+	 *
+	 * The top level group is a p5 instance level variable named
+	 * 'allSprites' that contains all the sprites.
 	 *
 	 * @class Group
 	 * @constructor
@@ -4637,6 +4641,8 @@ p5.prototype.registerMethod('post', function p5playPostDraw() {
 		this.updateSprites();
 		this.p5play.autoUpdateSprites = true;
 	}
+
+	this.allSprites.cull(10000);
 
 	this.cameraPop();
 });

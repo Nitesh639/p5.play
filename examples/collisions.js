@@ -1,61 +1,50 @@
-//Collision detection and resolution
-//move the mouse, the sprite responds to overlapings, collision,
-//and displaces another sprite
+// Collision detection and resolution
+
+// Move the mouse, the asterisk responds to overlaps with the gray circle
+// it collides with the box and displaces the cloud
 
 let box, asterisk, cloud, circle;
 
+function preload() {
+	circle = new Sprite(400, 200, 100, 'static');
+	circle.addAni('assets/plain_circle.png');
+	circle.overlap(allSprites);
+
+	box = new Sprite(200, 200, 75, 120, 'static');
+	box.addAni('assets/box0001.png', 3);
+
+	cloud = new Sprite(600, 200, 100);
+	cloud.addAni('assets/cloud_breathing0001.png', 9);
+	cloud.ani.frameDelay = 10;
+	// higher drag increases the force required to displace a sprite
+	cloud.drag = 100;
+	// increasing rotationDrag or angularDrag increases the force
+	// required to rotate a sprite
+	cloud.rotationDrag = 100;
+
+	asterisk = new Sprite(400, 200, 120);
+	// if you don't give the animation a name, the name "default" will be used
+	asterisk.addAni('assets/asterisk_normal0001.png', 3);
+	asterisk.addAni('round', 'assets/asterisk_circle0006.png', 8);
+	asterisk.rotationDrag = 2;
+}
+
 function setup() {
 	createCanvas(800, 400);
-
-	//create 4 sprites
-	circle = createSprite(400, 200);
-	//compact way to add an image
-	circle.addImage(loadImage('assets/plain_circle.png'));
-
-	box = createSprite(200, 200);
-	box.addAnimation('normal', 'assets/box0001.png', 'assets/box0003.png');
-
-	cloud = createSprite(600, 200);
-	cloud.addAnimation('normal', 'assets/cloud_breathing0001.png', 'assets/cloud_breathing0009.png');
-
-	asterisk = createSprite(200, 200);
-	asterisk.addAnimation('normal', 'assets/asterisk_normal0001.png', 'assets/asterisk_normal0003.png');
-
-	asterisk.addAnimation('round', 'assets/asterisk_circle0006.png', 'assets/asterisk_circle0008.png');
 }
 
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
-	asterisk.position.x = mouse.x;
-	asterisk.position.y = mouse.y;
+	asterisk.moveTowards(mouse.x, mouse.y);
 
-	//check and resolve the inteactions between sprites
-
-	//sprite.overlap() returns true if overlapping occours
-	//note: by default the check is performed on the images bounding box
-	//press mouse button to visualize them
 	if (asterisk.overlap(circle)) {
-		asterisk.changeAnimation('round');
+		asterisk.ani = 'round';
 	} else {
-		asterisk.changeAnimation('normal');
+		asterisk.ani = 'default';
 	}
 
-	//collide also returns a true/false but it can simply be used to
-	//resolve collisions.
-	//If overlapping with box asterisk will be placed
-	//in the closest non overlapping position
-	asterisk.collide(box);
-
-	//displace is the opposite of collide, the sprite in the parameter will
-	//be pushed away but the sprite calling the function
-	asterisk.displace(cloud);
-
-	//if debug is set to true bounding boxes, centers and depths are visualized
-	asterisk.debug = mouseIsPressed;
-	circle.debug = mouseIsPressed;
-	box.debug = mouseIsPressed;
-	cloud.debug = mouseIsPressed;
-
-	drawSprites();
+	// if debug is set to true the sprite's physic's body, center,
+	// and layer are visualized
+	allSprites.debug = mouseIsPressed;
 }

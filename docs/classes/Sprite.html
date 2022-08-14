@@ -22,12 +22,12 @@
             <li class="divider-vertical"></li>
             <li>
                 <p class="navbar-text">
-                    API Docs for Version: <b>2.3.0</b>
+                    API Docs for Version: <b>3</b>
                 </p>
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.js", "classes/Quadtree", "classes/Sprite", "classes/SpriteAnimation", "classes/SpriteSheet", "modules/p5.play"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/Sprite", "classes/SpriteAnimation"]'>
         </form>
     </div>
 </div>
@@ -40,10 +40,8 @@
         <ul id="api-classes" class="nav nav-list">
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
-                <li><a href="../classes/p5.js.html">p5.js</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
-                <li><a href="../classes/SpriteSheet.html">SpriteSheet</a></li>
         </ul>
     </div>
     </div>
@@ -82,20 +80,25 @@
 
 
 
-	<div class="well well-small">
-            Module: <a href="../modules/p5.play.html">p5.play</a>
-    </div>
 
 
 
 <div class="yuidoc-class-description">
-<p>A Sprite is the main building block of p5.play:
-an element able to store images or animations with a set of
-properties such as position and visibility.
-A Sprite can have a collider that defines the active area to detect
-collisions or overlappings with other sprites and mouse interactions.</p>
-<p>Sprites are added to the allSprites group and given a depth value that
-puts it in front of all other sprites by default.</p>
+<p>What is a sprite? Sprites are ghosts!</p>
+<p>Video game developers use the word sprite to refer to
+characters, items, enemies, or any other objects that
+move above a background.</p>
+<p>In p5.play a sprite can be anything. Sprites have
+properties such as: position, width, height, and speed.
+They can be displayed using a simple shape, image, or animation.</p>
+<p>By default sprites have a dynamic physics collider.
+Colliders are used to resolve overlaps or collisions
+with other sprites.</p>
+<p>Every sprite you create is added to the allSprites
+group and put on the top layer, in front of all other
+previously created sprites.</p>
+<p>Look at all the examples to learn how to create many different
+kinds of sprites.</p>
 
 </div>
 
@@ -107,79 +110,77 @@ puts it in front of all other sprites by default.</p>
 		<li>
 			<strong>Methods</strong>
 			<ul>
-				<li class=""><a href="#method-addAnimation"><span class="im">addAnimation</span>(<span class="ia">label</span><span class="ia">animation</span>)</a></li>
-				<li class=""><a href="#method-addImage"><span class="im">addImage</span>(<span class="ia">label</span><span class="ia">img</span>)</a></li>
 				<li class=""><a href="#method-addSpeed"><span class="im">addSpeed</span>(<span class="ia">speed</span><span class="ia">angle</span>)</a></li>
-				<li class=""><a href="#method-addToGroup"><span class="im">addToGroup</span>(<span class="ia">group</span>)</a></li>
-				<li class=""><a href="#method-attractionPoint"><span class="im">attractionPoint</span>(<span class="ia">magnitude</span><span class="ia">pointX</span><span class="ia">pointY</span>)</a></li>
-				<li class=""><a href="#method-bounce"><span class="im">bounce</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
+				<li class="deprectated"><a href="#method-addToGroup"><span class="im">addToGroup</span>(<span class="ia">group</span>)</a></li>
+				<li class=""><a href="#method-ani"><span class="im">ani</span>(<span class="ia">anis</span>)</a></li>
+				<li class="deprectated"><a href="#method-bounce"><span class="im">bounce</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-changeAnimation"><span class="im">changeAnimation</span>(<span class="ia">label</span>)</a></li>
-				<li class=""><a href="#method-changeImage"><span class="im">changeImage</span>(<span class="ia">label</span>)</a></li>
 				<li class=""><a href="#method-collide"><span class="im">collide</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
-				<li class=""><a href="#method-displace"><span class="im">displace</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
-				<li class="private"><a href="#method-display"><span class="im">display</span>()</a></li>
+				<li class="deprectated"><a href="#method-displace"><span class="im">displace</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
 				<li class=""><a href="#method-draw"><span class="im">draw</span>()</a></li>
-				<li class=""><a href="#method-getAnimationLabel"><span class="im">getAnimationLabel</span>()</a></li>
-				<li class=""><a href="#method-getBoundingBox"><span class="im">getBoundingBox</span>()</a></li>
-				<li class=""><a href="#method-getDirection"><span class="im">getDirection</span>()</a></li>
-				<li class=""><a href="#method-getSpeed"><span class="im">getSpeed</span>()</a></li>
-				<li class=""><a href="#method-limitSpeed"><span class="im">limitSpeed</span>(<span class="ia">max</span>)</a></li>
-				<li class=""><a href="#method-mirrorX"><span class="im">mirrorX</span>(<span class="ia">dir</span>)</a></li>
-				<li class=""><a href="#method-mirrorY"><span class="im">mirrorY</span>(<span class="ia">dir</span>)</a></li>
-				<li class=""><a href="#method-mouseUpdate"><span class="im">mouseUpdate</span>()</a></li>
+				<li class=""><a href="#method-move"><span class="im">move</span>(<span class="ia">destX</span><span class="ia">destY</span><span class="ia">speed</span><span class="ia">cb</span>)</a></li>
+				<li class=""><a href="#method-moveTo"><span class="im">moveTo</span>()</a></li>
+				<li class=""><a href="#method-moveTowards"><span class="im">moveTowards</span>(<span class="ia">destX</span><span class="ia">destY</span><span class="ia">tracking</span>)</a></li>
 				<li class=""><a href="#method-overlap"><span class="im">overlap</span>(<span class="ia">target</span><span class="ia">callback</span>)</a></li>
-				<li class=""><a href="#method-overlapPixel"><span class="im">overlapPixel</span>(<span class="ia">pointX</span><span class="ia">pointY</span>)</a></li>
-				<li class=""><a href="#method-overlapPoint"><span class="im">overlapPoint</span>(<span class="ia">pointX</span><span class="ia">pointY</span>)</a></li>
 				<li class=""><a href="#method-remove"><span class="im">remove</span>()</a></li>
-				<li class=""><a href="#method-setCollider"><span class="im">setCollider</span>(<span class="ia">type</span><span class="ia">offsetX</span><span class="ia">offsetY</span><span class="ia">width</span><span class="ia">height</span>)</a></li>
-				<li class=""><a href="#method-setDefaultCollider"><span class="im">setDefaultCollider</span>()</a></li>
-				<li class=""><a href="#method-setSpeed"><span class="im">setSpeed</span>(<span class="ia">speed</span><span class="ia">angle</span>)</a></li>
-				<li class=""><a href="#method-setVelocity"><span class="im">setVelocity</span>(<span class="ia">x</span><span class="ia">y</span>)</a></li>
-				<li class=""><a href="#method-update"><span class="im">update</span>()</a></li>
+				<li class=""><a href="#method-removeColliders"><span class="im">removeColliders</span>()</a></li>
+				<li class=""><a href="#method-rotate"><span class="im">rotate</span>(<span class="ia">angle</span><span class="ia">speed</span>)</a></li>
+				<li class=""><a href="#method-rotateTowards"><span class="im">rotateTowards</span>(<span class="ia">angle</span><span class="ia">tracking</span>)</a></li>
+				<li class=""><a href="#method-scale"><span class="im">scale</span>(<span class="ia">UNKNOWN</span>)</a></li>
+				<li class="deprectated"><a href="#method-setSpeed"><span class="im">setSpeed</span>(<span class="ia">speed</span><span class="ia">direction</span>)</a></li>
+				<li class=""><a href="#method-toString"><span class="im">toString</span>()</a></li>
 			</ul>
 		</li>
 
 		<li>
 			<strong>Properties</strong>
 			<ul>
-				<li class="private"><a href="#prop-_drawnWithCamera"><span class="ip">_drawnWithCamera</span></a></li>
-				<li class="private"><a href="#prop-_rotation"><span class="ip">_rotation</span></a></li>
 				<li class=""><a href="#prop-animation"><span class="ip">animation</span></a></li>
 				<li class=""><a href="#prop-animations"><span class="ip">animations</span></a></li>
 				<li class=""><a href="#prop-autoResetAnimations"><span class="ip">autoResetAnimations</span></a></li>
-				<li class=""><a href="#prop-collider"><span class="ip">collider</span></a></li>
-				<li class=""><a href="#prop-currentAnimation"><span class="ip">currentAnimation</span></a></li>
-				<li class=""><a href="#prop-debug"><span class="ip">debug</span></a></li>
-				<li class=""><a href="#prop-depth"><span class="ip">depth</span></a></li>
+				<li class=""><a href="#prop-bounciness"><span class="ip">bounciness</span></a></li>
+				<li class=""><a href="#prop-centerOfMass"><span class="ip">centerOfMass</span></a></li>
+				<li class=""><a href="#prop-d"><span class="ip">d</span></a></li>
+				<li class=""><a href="#prop-density"><span class="ip">density</span></a></li>
+				<li class="deprectated"><a href="#prop-depth"><span class="ip">depth</span></a></li>
+				<li class=""><a href="#prop-diameter"><span class="ip">diameter</span></a></li>
+				<li class=""><a href="#prop-direction"><span class="ip">direction</span></a></li>
+				<li class=""><a href="#prop-drag"><span class="ip">drag</span></a></li>
+				<li class=""><a href="#prop-dynamic"><span class="ip">dynamic</span></a></li>
+				<li class="private"><a href="#prop-fixture"><span class="ip">fixture</span></a></li>
+				<li class="private"><a href="#prop-fixtureList"><span class="ip">fixtureList</span></a></li>
 				<li class=""><a href="#prop-friction"><span class="ip">friction</span></a></li>
 				<li class=""><a href="#prop-groups"><span class="ip">groups</span></a></li>
+				<li class=""><a href="#prop-h"><span class="ip">h</span></a></li>
 				<li class=""><a href="#prop-height"><span class="ip">height</span></a></li>
-				<li class=""><a href="#prop-immovable"><span class="ip">immovable</span></a></li>
+				<li class="deprectated"><a href="#prop-immovable"><span class="ip">immovable</span></a></li>
+				<li class=""><a href="#prop-isSuperFast"><span class="ip">isSuperFast</span></a></li>
+				<li class=""><a href="#prop-kinematic"><span class="ip">kinematic</span></a></li>
 				<li class=""><a href="#prop-life"><span class="ip">life</span></a></li>
 				<li class=""><a href="#prop-mass"><span class="ip">mass</span></a></li>
-				<li class=""><a href="#prop-maxSpeed"><span class="ip">maxSpeed</span></a></li>
-				<li class=""><a href="#prop-mouseActive"><span class="ip">mouseActive</span></a></li>
-				<li class=""><a href="#prop-mouseIsOver"><span class="ip">mouseIsOver</span></a></li>
-				<li class=""><a href="#prop-mouseIsPressed"><span class="ip">mouseIsPressed</span></a></li>
-				<li class=""><a href="#prop-onBounce"><span class="ip">onBounce</span></a></li>
-				<li class=""><a href="#prop-onCollide"><span class="ip">onCollide</span></a></li>
-				<li class=""><a href="#prop-onDisplace"><span class="ip">onDisplace</span></a></li>
-				<li class=""><a href="#prop-onOverlap"><span class="ip">onOverlap</span></a></li>
-				<li class=""><a href="#prop-originalHeight"><span class="ip">originalHeight</span></a></li>
-				<li class=""><a href="#prop-originalWidth"><span class="ip">originalWidth</span></a></li>
-				<li class=""><a href="#prop-position"><span class="ip">position</span></a></li>
-				<li class=""><a href="#prop-previousPosition"><span class="ip">previousPosition</span></a></li>
+				<li class=""><a href="#prop-mirrorX"><span class="ip">mirrorX</span></a></li>
+				<li class=""><a href="#prop-mirrorY"><span class="ip">mirrorY</span></a></li>
+				<li class=""><a href="#prop-pos"><span class="ip">pos</span></a></li>
 				<li class=""><a href="#prop-removed"><span class="ip">removed</span></a></li>
-				<li class=""><a href="#prop-restitution"><span class="ip">restitution</span></a></li>
-				<li class=""><a href="#prop-rotateToDirection"><span class="ip">rotateToDirection</span></a></li>
 				<li class=""><a href="#prop-rotation"><span class="ip">rotation</span></a></li>
+				<li class=""><a href="#prop-rotationDrag"><span class="ip">rotationDrag</span></a></li>
+				<li class=""><a href="#prop-rotationLocked"><span class="ip">rotationLocked</span></a></li>
 				<li class=""><a href="#prop-rotationSpeed"><span class="ip">rotationSpeed</span></a></li>
 				<li class=""><a href="#prop-scale"><span class="ip">scale</span></a></li>
+				<li class=""><a href="#prop-shape"><span class="ip">shape</span></a></li>
 				<li class=""><a href="#prop-shapeColor"><span class="ip">shapeColor</span></a></li>
+				<li class=""><a href="#prop-speed"><span class="ip">speed</span></a></li>
+				<li class=""><a href="#prop-speed"><span class="ip">speed</span></a></li>
+				<li class=""><a href="#prop-static"><span class="ip">static</span></a></li>
+				<li class=""><a href="#prop-torque"><span class="ip">torque</span></a></li>
 				<li class=""><a href="#prop-touching"><span class="ip">touching</span></a></li>
+				<li class=""><a href="#prop-vel"><span class="ip">vel</span></a></li>
 				<li class=""><a href="#prop-velocity"><span class="ip">velocity</span></a></li>
 				<li class=""><a href="#prop-visible"><span class="ip">visible</span></a></li>
+				<li class=""><a href="#prop-w"><span class="ip">w</span></a></li>
 				<li class=""><a href="#prop-width"><span class="ip">width</span></a></li>
+				<li class=""><a href="#prop-x"><span class="ip">x</span></a></li>
+				<li class=""><a href="#prop-y"><span class="ip">y</span></a></li>
 			</ul>
 		</li>
 
@@ -199,16 +200,22 @@ puts it in front of all other sprites by default.</p>
 		<div class="args">
 			<span class="paren">(</span><ul class="args-list inline commas">
 				<li class="arg">
+						<code class="optional">aniName|ani|image</code>
+				</li>
+				<li class="arg">
 						<code>x</code>
 				</li>
 				<li class="arg">
 						<code>y</code>
 				</li>
 				<li class="arg">
-						<code class="optional">width|radius</code>
+						<code class="optional">width|diameter</code>
 				</li>
 				<li class="arg">
 						<code class="optional">height</code>
+				</li>
+				<li class="arg">
+						<code class="optional">physics</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
@@ -222,7 +229,7 @@ puts it in front of all other sprites by default.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l42"><code>lib&#x2F;p5.play.js:42</code></a>
+		<a href="../files/v3_p5.play.js.html#l74"><code>v3&#x2F;p5.play.js:74</code></a>
 		</p>
 
 
@@ -235,11 +242,19 @@ puts it in front of all other sprites by default.</p>
 
 			<ul class="params-list">
 				<li class="param">
+						<code class="param-name optional">[aniName|ani|image]</code>
+						<span class="type">String  |  <a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a>  |  p5.Image</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+
+				</li>
+				<li class="param">
 						<code class="param-name">x</code>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Initial x coordinate</p>
+					<div class="param-description"><p>Horizontal position of the sprite</p>
 </div>
 
 				</li>
@@ -248,19 +263,19 @@ puts it in front of all other sprites by default.</p>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Initial y coordinate</p>
+					<div class="param-description"><p>Vertical position of the sprite</p>
 </div>
 
 				</li>
 				<li class="param">
-						<code class="param-name optional">[width|radius]</code>
+						<code class="param-name optional">[width|diameter]</code>
 						<span class="type">Number</span>
 						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
 					<div class="param-description"><p>Width of the placeholder rectangle and of
 the collider until an image or new collider are set. <em>OR</em> If height is not
-set then this parameter becomes the radius of the placeholder circle.</p>
+set then this parameter becomes the diameter of the placeholder circle.</p>
 </div>
 
 				</li>
@@ -271,7 +286,18 @@ set then this parameter becomes the radius of the placeholder circle.</p>
 
 
 					<div class="param-description"><p>Height of the placeholder rectangle and of the collider
-until an image or new collider are set createVector</p>
+until an image or new collider are set</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name optional">[physics]</code>
+						<span class="type">String</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
+
+
+					<div class="param-description"><p>collider type is 'dynamic' by default, can be
+'static', 'kinematic', or 'none'</p>
 </div>
 
 				</li>
@@ -279,6 +305,17 @@ until an image or new collider are set createVector</p>
 		</div>
 
 
+		<div class="example">
+			<h4>Example:</h4>
+
+			<div class="example-content">
+				<p>let rectangle = new Sprite(x, y, width, height);</p>
+<p>let circle = new Sprite(x, y, diameter);</p>
+<p>let line = new Sprite(x, y, [length, angle]);</p>
+<p>let chain = new Sprite(x, y, [length0, angle0, length1, angle1]);</p>
+
+			</div>
+		</div>
 </div>
         </div>
     </div>
@@ -286,154 +323,6 @@ until an image or new collider are set createVector</p>
     <div id="methods" class="page-section">
         <h2 class="off-left">Methods</h2>
         <div class="item-list">
-<div id="method-addAnimation" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>addAnimation</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-				<li class="arg">
-						<code>animation</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1214"><code>lib&#x2F;p5.play.js:1214</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Adds an animation to the sprite.
-The animation should be preloaded in the preload() function
-using loadAnimation.
-Animations require a identifying label (string) to change them.
-Animations are stored in the sprite but not necessarily displayed
-until Sprite.changeAnimation(label) is called.</p>
-<p>Usage:</p>
-<ul>
-<li>sprite.addAnimation(label, animation);</li>
-</ul>
-<p>Alternative usages. See SpriteAnimation for more information on file sequences:</p>
-<ul>
-<li>sprite.addAnimation(label, firstFrame, lastFrame);</li>
-<li>sprite.addAnimation(label, frame1, frame2, frame3...);</li>
-</ul>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String</span>
-
-
-					<div class="param-description"><p>SpriteAnimation identifier</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">animation</code>
-						<span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
-
-
-					<div class="param-description"><p>The preloaded animation</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-addImage" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>addImage</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-				<li class="arg">
-						<code class="optional">img</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1189"><code>lib&#x2F;p5.play.js:1189</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Adds an image to the sprite.
-An image will be considered a one-frame animation.
-The image should be preloaded in the preload() function using p5 loadImage.
-Animations require a identifying label (string) to change them.
-The image is stored in the sprite but not necessarily displayed
-until Sprite.changeAnimation(label) is called</p>
-<p>Usages:</p>
-<ul>
-<li>sprite.addImage(label, image);</li>
-<li>sprite.addImage(image);</li>
-</ul>
-<p>If only an image is passed no label is specified</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String  |  p5.Image</span>
-
-
-					<div class="param-description"><p>Label or image</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name optional">[img]</code>
-						<span class="type">p5.Image</span>
-						<span class="flag optional" title="This parameter is optional.">optional</span>
-
-
-					<div class="param-description"><p>Image</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
 <div id="method-addSpeed" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>addSpeed</code></span>
@@ -444,7 +333,7 @@ until Sprite.changeAnimation(label) is called</p>
 						<code>speed</code>
 				</li>
 				<li class="arg">
-						<code>angle</code>
+						<code class="optional">angle</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
@@ -458,15 +347,16 @@ until Sprite.changeAnimation(label) is called</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1155"><code>lib&#x2F;p5.play.js:1155</code></a>
+		<a href="../files/v3_p5.play.js.html#l1532"><code>v3&#x2F;p5.play.js:1532</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Pushes the sprite in a direction defined by an angle.
-The force is added to the current velocity.</p>
+	<div class="description"><p>Add to the speed of the sprite.
+If direction is not supplied, the current direction is maintained.
+If direction is not supplied and there is no current velocity, the * current rotation angle used for the direction.</p>
 </div>
 
 		<div class="params">
@@ -478,13 +368,14 @@ The force is added to the current velocity.</p>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Scalar speed to add</p>
+					<div class="param-description"><p>Scalar speed</p>
 </div>
 
 				</li>
 				<li class="param">
-						<code class="param-name">angle</code>
+						<code class="param-name optional">[angle]</code>
 						<span class="type">Number</span>
+						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
 					<div class="param-description"><p>Direction in degrees</p>
@@ -496,7 +387,7 @@ The force is added to the current velocity.</p>
 
 
 </div>
-<div id="method-addToGroup" class="method item ">
+<div id="method-addToGroup" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>addToGroup</code></span>
 
@@ -509,6 +400,7 @@ The force is added to the current velocity.</p>
 		</div>
 	</div>
 
+		<span class="flag deprecated">deprecated</span>
 
 
 
@@ -517,14 +409,15 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1090"><code>lib&#x2F;p5.play.js:1090</code></a>
+		<a href="../files/v3_p5.play.js.html#l1849"><code>v3&#x2F;p5.play.js:1849</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Adds the sprite to an existing group</p>
+	<div class="description"><p>Deprecated. Use group.push(sprite) instead.
+Adds the sprite to an existing group.</p>
 </div>
 
 		<div class="params">
@@ -543,96 +436,19 @@ The force is added to the current velocity.</p>
 
 
 </div>
-<div id="method-attractionPoint" class="method item ">
+<div id="method-ani" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>attractionPoint</code></span>
+	<span class="name"><code>ani</code></span>
 
 		<div class="args">
 			<span class="paren">(</span><ul class="args-list inline commas">
 				<li class="arg">
-						<code>magnitude</code>
-				</li>
-				<li class="arg">
-						<code>pointX</code>
-				</li>
-				<li class="arg">
-						<code>pointY</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1174"><code>lib&#x2F;p5.play.js:1174</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Pushes the sprite toward a point.
-The force is added to the current velocity.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">magnitude</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Scalar speed to add</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">pointX</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Direction x coordinate</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">pointY</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Direction y coordinate</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-bounce" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>bounce</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>target</code>
-				</li>
-				<li class="arg">
-						<code class="optional">callback</code>
+						<code>anis</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
 		<span class="returns-inline">
-			<span class="type">Boolean</span>
+			<span class="type"></span>
 		</span>
 	</div>
 
@@ -644,23 +460,78 @@ The force is added to the current velocity.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1483"><code>lib&#x2F;p5.play.js:1483</code></a>
+		<a href="../files/v3_p5.play.js.html#l1747"><code>v3&#x2F;p5.play.js:1747</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Checks if the the sprite is overlapping another sprite or a group.
-If the overlap is positive the sprites will bounce affecting each
-other's trajectories depending on their .velocity, .mass and .restitution</p>
-<p>The check is performed using the colliders. If colliders are not set
-they will be created automatically from the image/animation bounding box.</p>
-<p>A callback function can be specified to perform additional operations
-when the collision occours.
-If the target is a group the function will be called for each single
-sprite colliding. The parameter of the function are respectively the
-current sprite and the colliding sprite.</p>
+	<div class="description"><p>Changes the sprite's animation. Use <code>addAni</code> to define the
+animation(s) first.</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">anis</code>
+						<span class="type">...String</span>
+
+
+					<div class="param-description"><p>the names of one or many animations to be played in
+sequence</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+		<div class="returns">
+			<h4>Returns:</h4>
+
+			<div class="returns-description">
+					<p>A promise that fulfills when the animation or sequence of animations
+completes</p>
+
+			</div>
+		</div>
+
+</div>
+<div id="method-bounce" class="method item deprectated">
+	<div class="method-signature">
+	<span class="name"><code>bounce</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>target</code>
+				</li>
+				<li class="arg">
+						<code>callback</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+		<span class="flag deprecated">deprecated</span>
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1976"><code>v3&#x2F;p5.play.js:1976</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Deprecated, use sprite.collide instead.</p>
 </div>
 
 		<div class="params">
@@ -672,46 +543,19 @@ current sprite and the colliding sprite.</p>
 						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
-					<div class="param-description"><p>Sprite or group to check against the current one</p>
-</div>
 
 				</li>
 				<li class="param">
-						<code class="param-name optional">[callback]</code>
+						<code class="param-name">callback</code>
 						<span class="type">Function</span>
-						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
-					<div class="param-description"><p>The function to be called if overlap is positive</p>
-</div>
 
 				</li>
 			</ul>
 		</div>
 
-		<div class="returns">
-			<h4>Returns:</h4>
 
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>True if overlapping</p>
-
-			</div>
-		</div>
-
-		<div class="example">
-			<h4>Example:</h4>
-
-			<div class="example-content">
-				<pre class="code prettyprint"><code>sprite.bounce(otherSprite, explosion);
-
-function explosion(spriteA, spriteB) {
-  spriteA.remove();
-  spriteB.score++;
-}</code></pre>
-
-			</div>
-		</div>
 </div>
 <div id="method-changeAnimation" class="method item ">
 	<div class="method-signature">
@@ -734,7 +578,7 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1301"><code>lib&#x2F;p5.play.js:1301</code></a>
+		<a href="../files/v3_p5.play.js.html#l1802"><code>v3&#x2F;p5.play.js:1802</code></a>
 		</p>
 
 
@@ -766,56 +610,6 @@ has been added to.</p>
 
 
 </div>
-<div id="method-changeImage" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>changeImage</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>label</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1280"><code>lib&#x2F;p5.play.js:1280</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Changes the displayed image/animation.
-Equivalent to changeAnimation</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">label</code>
-						<span class="type">String</span>
-
-
-					<div class="param-description"><p>Image/SpriteAnimation identifier</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
 <div id="method-collide" class="method item ">
 	<div class="method-signature">
 	<span class="name"><code>collide</code></span>
@@ -830,9 +624,6 @@ Equivalent to changeAnimation</p>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
-		<span class="returns-inline">
-			<span class="type">Boolean</span>
-		</span>
 	</div>
 
 
@@ -843,23 +634,19 @@ Equivalent to changeAnimation</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1420"><code>lib&#x2F;p5.play.js:1420</code></a>
+		<a href="../files/v3_p5.play.js.html#l1951"><code>v3&#x2F;p5.play.js:1951</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Checks if the the sprite is overlapping another sprite or a group.
-If the overlap is positive the current sprite will be displace by
-the colliding one in the closest non-overlapping position.</p>
-<p>The check is performed using the colliders. If colliders are not set
-they will be created automatically from the image/animation bounding box.</p>
+	<div class="description"><p>Checks if the the sprite is colliding with another sprite or a group.
+The check is performed using the sprite's physics body (colliders).</p>
 <p>A callback function can be specified to perform additional operations
-when the collision occours.
-If the target is a group the function will be called for each single
-sprite colliding. The parameter of the function are respectively the
-current sprite and the colliding sprite.</p>
+when contact occurs. If the target is a group the function will be called
+for each single sprite colliding. The parameter of the function are
+respectively the current sprite and the colliding sprite.</p>
 </div>
 
 		<div class="params">
@@ -888,15 +675,6 @@ current sprite and the colliding sprite.</p>
 			</ul>
 		</div>
 
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>True if overlapping</p>
-
-			</div>
-		</div>
 
 		<div class="example">
 			<h4>Example:</h4>
@@ -912,7 +690,7 @@ function explosion(spriteA, spriteB) {
 			</div>
 		</div>
 </div>
-<div id="method-displace" class="method item ">
+<div id="method-displace" class="method item deprectated">
 	<div class="method-signature">
 	<span class="name"><code>displace</code></span>
 
@@ -922,15 +700,13 @@ function explosion(spriteA, spriteB) {
 						<code>target</code>
 				</li>
 				<li class="arg">
-						<code class="optional">callback</code>
+						<code>callback</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
-		<span class="returns-inline">
-			<span class="type">Boolean</span>
-		</span>
 	</div>
 
+		<span class="flag deprecated">deprecated</span>
 
 
 
@@ -939,23 +715,14 @@ function explosion(spriteA, spriteB) {
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1452"><code>lib&#x2F;p5.play.js:1452</code></a>
+		<a href="../files/v3_p5.play.js.html#l1988"><code>v3&#x2F;p5.play.js:1988</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Checks if the the sprite is overlapping another sprite or a group.
-If the overlap is positive the current sprite will displace
-the colliding one to the closest non-overlapping position.</p>
-<p>The check is performed using the colliders. If colliders are not set
-they will be created automatically from the image/animation bounding box.</p>
-<p>A callback function can be specified to perform additional operations
-when the collision occours.
-If the target is a group the function will be called for each single
-sprite colliding. The parameter of the function are respectively the
-current sprite and the colliding sprite.</p>
+	<div class="description"><p>Deprecated, use sprite.collide instead.</p>
 </div>
 
 		<div class="params">
@@ -967,75 +734,17 @@ current sprite and the colliding sprite.</p>
 						<span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a>  |  <a href="../classes/Group.html" class="crosslink">Group</a></span>
 
 
-					<div class="param-description"><p>Sprite or group to check against the current one</p>
-</div>
 
 				</li>
 				<li class="param">
-						<code class="param-name optional">[callback]</code>
+						<code class="param-name">callback</code>
 						<span class="type">Function</span>
-						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
-					<div class="param-description"><p>The function to be called if overlap is positive</p>
-</div>
 
 				</li>
 			</ul>
 		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>True if overlapping</p>
-
-			</div>
-		</div>
-
-		<div class="example">
-			<h4>Example:</h4>
-
-			<div class="example-content">
-				<pre class="code prettyprint"><code>sprite.displace(otherSprite, explosion);
-
-function explosion(spriteA, spriteB) {
-  spriteA.remove();
-  spriteB.score++;
-}</code></pre>
-
-			</div>
-		</div>
-</div>
-<div id="method-display" class="method item private">
-	<div class="method-signature">
-	<span class="name"><code>display</code></span>
-
-		<span class="paren">()</span>
-	</div>
-
-
-		<span class="flag private">private</span>
-
-		<span class="flag final">final</span>
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l944"><code>lib&#x2F;p5.play.js:944</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Manages the positioning, scale and rotation of the sprite
-Called automatically, it should not be overridden</p>
-</div>
-
 
 
 </div>
@@ -1054,180 +763,171 @@ Called automatically, it should not be overridden</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1002"><code>lib&#x2F;p5.play.js:1002</code></a>
+		<a href="../files/v3_p5.play.js.html#l810"><code>v3&#x2F;p5.play.js:810</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Manages the visuals of the sprite.
-It can be overridden with a custom drawing function.
-The 0,0 point will be the center of the sprite.
-Example:
-sprite.draw = function() { ellipse(0,0,10,10) }
-Will display the sprite as circle.</p>
+	<div class="description"><p>Manages the visuals of the sprite. It can be overridden with a
+custom drawing function in which the center of the sprite is
+at (0, 0).</p>
 </div>
 
 
 
-</div>
-<div id="method-getAnimationLabel" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>getAnimationLabel</code></span>
+		<div class="example">
+			<h4>Example:</h4>
 
-		<span class="paren">()</span>
-		<span class="returns-inline">
-			<span class="type">String</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1291"><code>lib&#x2F;p5.play.js:1291</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Returns the label of the current animation</p>
-</div>
-
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">String</span>:
-					<p>label Image/SpriteAnimation identifier</p>
+			<div class="example-content">
+				<p>sprite.draw = function() {
+// an oval
+ellipse(0,0,20,10);
+}</p>
 
 			</div>
 		</div>
-
 </div>
-<div id="method-getBoundingBox" class="method item ">
+<div id="method-move" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>getBoundingBox</code></span>
-
-		<span class="paren">()</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l878"><code>lib&#x2F;p5.play.js:878</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Returns a the bounding box of the current image</p>
-</div>
-
-
-
-</div>
-<div id="method-getDirection" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>getDirection</code></span>
-
-		<span class="paren">()</span>
-		<span class="returns-inline">
-			<span class="type">Number</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1068"><code>lib&#x2F;p5.play.js:1068</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Calculates the movement's direction in degrees.</p>
-</div>
-
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Number</span>:
-					<p>Angle in degrees</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-getSpeed" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>getSpeed</code></span>
-
-		<span class="paren">()</span>
-		<span class="returns-inline">
-			<span class="type">Number</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1058"><code>lib&#x2F;p5.play.js:1058</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Calculates the scalar speed.</p>
-</div>
-
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Number</span>:
-					<p>Scalar speed</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-limitSpeed" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>limitSpeed</code></span>
+	<span class="name"><code>move</code></span>
 
 		<div class="args">
 			<span class="paren">(</span><ul class="args-list inline commas">
 				<li class="arg">
-						<code>max</code>
+						<code>destX</code>
+				</li>
+				<li class="arg">
+						<code>destY</code>
+				</li>
+				<li class="arg">
+						<code>speed</code>
+				</li>
+				<li class="arg">
+						<code>cb</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+		<span class="returns-inline">
+			<span class="type">Promise</span>
+		</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1567"><code>v3&#x2F;p5.play.js:1567</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Move the sprite to a destination position</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">destX</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>destination x</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">destY</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>destination y</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">speed</code>
+						<span class="type">Number</span>
+
+
+					<div class="param-description"><p>scalar</p>
+</div>
+
+				</li>
+				<li class="param">
+						<code class="param-name">cb</code>
+						<span class="type">Function</span>
+
+
+					<div class="param-description"><p>callback, called when movement is complete</p>
+</div>
+
+				</li>
+			</ul>
+		</div>
+
+		<div class="returns">
+			<h4>Returns:</h4>
+
+			<div class="returns-description">
+						<span class="type">Promise</span>:
+					<p>resolves when the movement is complete</p>
+
+			</div>
+		</div>
+
+</div>
+<div id="method-moveTo" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>moveTo</code></span>
+
+		<span class="paren">()</span>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1671"><code>v3&#x2F;p5.play.js:1671</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Same as sprite.move</p>
+</div>
+
+
+
+</div>
+<div id="method-moveTowards" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>moveTowards</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>destX</code>
+				</li>
+				<li class="arg">
+						<code>destY</code>
+				</li>
+				<li class="arg">
+						<code>tracking</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
@@ -1241,14 +941,14 @@ Will display the sprite as circle.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1103"><code>lib&#x2F;p5.play.js:1103</code></a>
+		<a href="../files/v3_p5.play.js.html#l1552"><code>v3&#x2F;p5.play.js:1552</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Limits the scalar speed.</p>
+	<div class="description"><p>Move a sprite towards a position</p>
 </div>
 
 		<div class="params">
@@ -1256,173 +956,34 @@ Will display the sprite as circle.</p>
 
 			<ul class="params-list">
 				<li class="param">
-						<code class="param-name">max</code>
+						<code class="param-name">destX</code>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Max speed: positive number</p>
+					<div class="param-description"><p>destination x</p>
 </div>
 
 				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-mirrorX" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>mirrorX</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>dir</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-		<span class="returns-inline">
-			<span class="type">Number</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l896"><code>lib&#x2F;p5.play.js:896</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Sets the sprite's horizontal mirroring.
-If 1 the images displayed normally
-If -1 the images are flipped horizontally
-If no argument returns the current x mirroring</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
 				<li class="param">
-						<code class="param-name">dir</code>
+						<code class="param-name">destY</code>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Either 1 or -1</p>
+					<div class="param-description"><p>destination y</p>
 </div>
 
 				</li>
-			</ul>
-		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Number</span>:
-					<p>Current mirroring if no parameter is specified</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-mirrorY" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>mirrorY</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>dir</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-		<span class="returns-inline">
-			<span class="type">Number</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l911"><code>lib&#x2F;p5.play.js:911</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Sets the sprite's vertical mirroring.
-If 1 the images displayed normally
-If -1 the images are flipped vertically
-If no argument returns the current y mirroring</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
 				<li class="param">
-						<code class="param-name">dir</code>
+						<code class="param-name">tracking</code>
 						<span class="type">Number</span>
 
 
-					<div class="param-description"><p>Either 1 or -1</p>
+					<div class="param-description"><p>1 represents 1:1 tracking, the mouse moves to the destination immediately, 0 represents no tracking</p>
 </div>
 
 				</li>
 			</ul>
 		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Number</span>:
-					<p>Current mirroring if no parameter is specified</p>
-
-			</div>
-		</div>
-
-</div>
-<div id="method-mouseUpdate" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>mouseUpdate</code></span>
-
-		<span class="paren">()</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l752"><code>lib&#x2F;p5.play.js:752</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Updates the sprite mouse states and triggers the mouse events:
-onMouseOver, onMouseOut, onMousePressed, onMouseReleased</p>
-</div>
-
 
 
 </div>
@@ -1440,9 +1001,6 @@ onMouseOver, onMouseOut, onMousePressed, onMouseReleased</p>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
-		<span class="returns-inline">
-			<span class="type">Boolean</span>
-		</span>
 	</div>
 
 
@@ -1453,21 +1011,21 @@ onMouseOver, onMouseOut, onMousePressed, onMouseReleased</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1391"><code>lib&#x2F;p5.play.js:1391</code></a>
+		<a href="../files/v3_p5.play.js.html#l2000"><code>v3&#x2F;p5.play.js:2000</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Checks if the the sprite is overlapping another sprite or a group.
-The check is performed using the colliders. If colliders are not set
-they will be created automatically from the image/animation bounding box.</p>
+	<div class="description"><p>Checks if this sprite is overlapping with another sprite or a group.
+The check is performed using the sprite's physics body (colliders).</p>
 <p>A callback function can be specified to perform additional operations
-when the overlap occours.
-If the target is a group the function will be called for each single
-sprite overlapping. The parameter of the function are respectively the
-current sprite and the colliding sprite.</p>
+when contact occurs. If the target is a group the function will be called
+for each single sprite overlapping. The parameters of the callback function
+are the current sprite and the overlapping sprite.</p>
+<p>Since v3, this function only needs to be called once, it doesn't need to be
+used in the p5.js draw loop.</p>
 </div>
 
 		<div class="params">
@@ -1489,184 +1047,26 @@ current sprite and the colliding sprite.</p>
 						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
-					<div class="param-description"><p>The function to be called if overlap is positive</p>
+					<div class="param-description"><p>The function to be called if an overlap occurs</p>
 </div>
 
 				</li>
 			</ul>
 		</div>
 
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>True if overlapping</p>
-
-			</div>
-		</div>
 
 		<div class="example">
 			<h4>Example:</h4>
 
 			<div class="example-content">
-				<pre class="code prettyprint"><code>sprite.overlap(otherSprite, explosion);
-
-function explosion(spriteA, spriteB) {
-  spriteA.remove();
-  spriteB.score++;
-}</code></pre>
-
-			</div>
-		</div>
-</div>
-<div id="method-overlapPixel" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>overlapPixel</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>pointX</code>
-				</li>
-				<li class="arg">
-						<code>pointY</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-		<span class="returns-inline">
-			<span class="type">Boolean</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1330"><code>lib&#x2F;p5.play.js:1330</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Checks if the given point corresponds to a transparent pixel
-in the sprite's current image. It can be used to check a point collision
-against only the visible part of the sprite.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">pointX</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>x coordinate of the point to check</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">pointY</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>y coordinate of the point to check</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>result True if non-transparent</p>
+				<p>sprite.overlap(otherSprite, pickup);</p>
+<p>function pickup(spriteA, spriteB) {
+spriteA.remove();
+spriteB.itemCount++;
+}</p>
 
 			</div>
 		</div>
-
-</div>
-<div id="method-overlapPoint" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>overlapPoint</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>pointX</code>
-				</li>
-				<li class="arg">
-						<code>pointY</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-		<span class="returns-inline">
-			<span class="type">Boolean</span>
-		</span>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1362"><code>lib&#x2F;p5.play.js:1362</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Checks if the given point is inside the sprite's collider.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">pointX</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>x coordinate of the point to check</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">pointY</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>y coordinate of the point to check</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-		<div class="returns">
-			<h4>Returns:</h4>
-
-			<div class="returns-description">
-						<span class="type">Boolean</span>:
-					<p>result True if inside</p>
-
-			</div>
-		</div>
-
 </div>
 <div id="method-remove" class="method item ">
 	<div class="method-signature">
@@ -1683,7 +1083,7 @@ against only the visible part of the sprite.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1026"><code>lib&#x2F;p5.play.js:1026</code></a>
+		<a href="../files/v3_p5.play.js.html#l1833"><code>v3&#x2F;p5.play.js:1833</code></a>
 		</p>
 
 
@@ -1691,130 +1091,15 @@ against only the visible part of the sprite.</p>
 	</div>
 
 	<div class="description"><p>Removes the Sprite from the sketch.
-The removed Sprite won't be drawn or updated anymore.</p>
+The removed Sprite will not be drawn or updated anymore.</p>
 </div>
 
 
 
 </div>
-<div id="method-setCollider" class="method item ">
+<div id="method-removeColliders" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>setCollider</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>type</code>
-				</li>
-				<li class="arg">
-						<code>offsetX</code>
-				</li>
-				<li class="arg">
-						<code>offsetY</code>
-				</li>
-				<li class="arg">
-						<code>width</code>
-				</li>
-				<li class="arg">
-						<code>height</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l811"><code>lib&#x2F;p5.play.js:811</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Sets a collider for the sprite.</p>
-<p>In p5.play a Collider is an invisible circle or rectangle
-that can have any size or position relative to the sprite and which
-will be used to detect collisions and overlapping with other sprites,
-or the mouse cursor.</p>
-<p>If the sprite is checked for collision, bounce, overlapping or mouse events
-a collider is automatically created from the width and height parameter
-passed at the creation of the sprite or the from the image dimension in case
-of animated sprites.</p>
-<p>Often the image bounding box is not appropriate as the active area for
-collision detection so you can set a circular or rectangular sprite with
-different dimensions and offset from the sprite's center.</p>
-<p>There are four ways to call this method:</p>
-<ol>
-<li>setCollider("rectangle")</li>
-<li>setCollider("rectangle", offsetX, offsetY, width, height)</li>
-<li>setCollider("circle")</li>
-<li>setCollider("circle", offsetX, offsetY, radius)</li>
-</ol>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">type</code>
-						<span class="type">String</span>
-
-
-					<div class="param-description"><p>Either "rectangle" or "circle"</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">offsetX</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Collider x position from the center of the sprite</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">offsetY</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Collider y position from the center of the sprite</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">width</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Collider width or radius</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">height</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Collider height</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-setDefaultCollider" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>setDefaultCollider</code></span>
+	<span class="name"><code>removeColliders</code></span>
 
 		<span class="paren">()</span>
 	</div>
@@ -1827,31 +1112,32 @@ different dimensions and offset from the sprite's center.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l721"><code>lib&#x2F;p5.play.js:721</code></a>
+		<a href="../files/v3_p5.play.js.html#l659"><code>v3&#x2F;p5.play.js:659</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Creates a default collider matching the size of the
-placeholder rectangle or the bounding box of the image.</p>
+	<div class="description"><p>Removes the physics body collider from the sprite.</p>
+<p>Avoid using this method. It is more efficient to set the physics
+body type of the sprite to 'none'.</p>
 </div>
 
 
 
 </div>
-<div id="method-setSpeed" class="method item ">
+<div id="method-rotate" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>setSpeed</code></span>
+	<span class="name"><code>rotate</code></span>
 
 		<div class="args">
 			<span class="paren">(</span><ul class="args-list inline commas">
 				<li class="arg">
-						<code>speed</code>
+						<code>angle</code>
 				</li>
 				<li class="arg">
-						<code class="optional">angle</code>
+						<code>speed</code>
 				</li>
 			</ul><span class="paren">)</span>
 		</div>
@@ -1865,18 +1151,181 @@ placeholder rectangle or the bounding box of the image.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l1121"><code>lib&#x2F;p5.play.js:1121</code></a>
+		<a href="../files/v3_p5.play.js.html#l1722"><code>v3&#x2F;p5.play.js:1722</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Set the speed and direction of the sprite.
+	<div class="description"><p>Rotates the sprite to an angle with a specified speed.</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">angle</code>
+						<span class="type">Number</span>
+
+
+
+				</li>
+				<li class="param">
+						<code class="param-name">speed</code>
+						<span class="type">Number</span>
+
+
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+<div id="method-rotateTowards" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>rotateTowards</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>angle</code>
+				</li>
+				<li class="arg">
+						<code>tracking</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1709"><code>v3&#x2F;p5.play.js:1709</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>TODO: Rotates the sprite towards a position or angle.</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">angle</code>
+						<span class="type"></span>
+
+
+
+				</li>
+				<li class="param">
+						<code class="param-name">tracking</code>
+						<span class="type"></span>
+
+
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+<div id="method-scale" class="method item ">
+	<div class="method-signature">
+	<span class="name"><code>scale</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>UNKNOWN</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1063"><code>v3&#x2F;p5.play.js:1063</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Scales the sprite's visual size and physics body.</p>
+</div>
+
+		<div class="params">
+			<h4>Parameters:</h4>
+
+			<ul class="params-list">
+				<li class="param">
+						<code class="param-name">UNKNOWN</code>
+						<span class="type">Number</span>
+
+
+
+				</li>
+			</ul>
+		</div>
+
+
+</div>
+<div id="method-setSpeed" class="method item deprectated">
+	<div class="method-signature">
+	<span class="name"><code>setSpeed</code></span>
+
+		<div class="args">
+			<span class="paren">(</span><ul class="args-list inline commas">
+				<li class="arg">
+						<code>speed</code>
+				</li>
+				<li class="arg">
+						<code class="optional">direction</code>
+				</li>
+			</ul><span class="paren">)</span>
+		</div>
+	</div>
+
+		<span class="flag deprecated">deprecated</span>
+
+
+
+
+
+	<div class="meta">
+				<p>
+				Defined in
+		<a href="../files/v3_p5.play.js.html#l1512"><code>v3&#x2F;p5.play.js:1512</code></a>
+		</p>
+
+
+
+	</div>
+
+	<div class="description"><p>Deprecated: set direction and set speed separately</p>
+<p>Set the speed of the sprite.
 The action overwrites the current velocity.
 If direction is not supplied, the current direction is maintained.
-If direction is not supplied and there is no current velocity, the current
-rotation angle used for the direction.</p>
+If direction is not supplied and there is no current velocity, the
+current rotation angle used for the direction.</p>
 </div>
 
 		<div class="params">
@@ -1893,12 +1342,12 @@ rotation angle used for the direction.</p>
 
 				</li>
 				<li class="param">
-						<code class="param-name optional">[angle]</code>
+						<code class="param-name optional">[direction]</code>
 						<span class="type">Number</span>
 						<span class="flag optional" title="This parameter is optional.">optional</span>
 
 
-					<div class="param-description"><p>Direction in degrees</p>
+					<div class="param-description"><p>angle</p>
 </div>
 
 				</li>
@@ -1907,72 +1356,14 @@ rotation angle used for the direction.</p>
 
 
 </div>
-<div id="method-setVelocity" class="method item ">
+<div id="method-toString" class="method item ">
 	<div class="method-signature">
-	<span class="name"><code>setVelocity</code></span>
-
-		<div class="args">
-			<span class="paren">(</span><ul class="args-list inline commas">
-				<li class="arg">
-						<code>x</code>
-				</li>
-				<li class="arg">
-						<code>y</code>
-				</li>
-			</ul><span class="paren">)</span>
-		</div>
-	</div>
-
-
-
-
-
-
-	<div class="meta">
-				<p>
-				Defined in
-		<a href="../files/lib_p5.play.js.html#l1046"><code>lib&#x2F;p5.play.js:1046</code></a>
-		</p>
-
-
-
-	</div>
-
-	<div class="description"><p>Sets the velocity vector.</p>
-</div>
-
-		<div class="params">
-			<h4>Parameters:</h4>
-
-			<ul class="params-list">
-				<li class="param">
-						<code class="param-name">x</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>X component</p>
-</div>
-
-				</li>
-				<li class="param">
-						<code class="param-name">y</code>
-						<span class="type">Number</span>
-
-
-					<div class="param-description"><p>Y component</p>
-</div>
-
-				</li>
-			</ul>
-		</div>
-
-
-</div>
-<div id="method-update" class="method item ">
-	<div class="method-signature">
-	<span class="name"><code>update</code></span>
+	<span class="name"><code>toString</code></span>
 
 		<span class="paren">()</span>
+		<span class="returns-inline">
+			<span class="type"></span>
+		</span>
 	</div>
 
 
@@ -1983,18 +1374,25 @@ rotation angle used for the direction.</p>
 	<div class="meta">
 				<p>
 				Defined in
-		<a href="../files/lib_p5.play.js.html#l598"><code>lib&#x2F;p5.play.js:598</code></a>
+		<a href="../files/v3_p5.play.js.html#l1863"><code>v3&#x2F;p5.play.js:1863</code></a>
 		</p>
 
 
 
 	</div>
 
-	<div class="description"><p>Updates the sprite.
-Called automatically at the beginning of the draw cycle.</p>
+	<div class="description"><p>Returns the sprite's unique identifier</p>
 </div>
 
 
+		<div class="returns">
+			<h4>Returns:</h4>
+
+			<div class="returns-description">
+					<p>the sprite's id</p>
+
+			</div>
+		</div>
 
 </div>
         </div>
@@ -2004,63 +1402,6 @@ Called automatically at the beginning of the draw cycle.</p>
         <h2 class="off-left">Properties</h2>
 
         <div class="item-list">
-<div id="prop-_drawnWithCamera" class="property item private">
-    <h3 class="name"><code>_drawnWithCamera</code></h3>
-    <span class="type">Boolean</span>
-
-
-        <span class="flag private">private</span>
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l555"><code>lib&#x2F;p5.play.js:555</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Internal variable to keep track of whether this sprite is drawn while
-the camera is active.
-Used in Sprite.update() to know whether to use camera mouse coordinates.</p>
-
-    </div>
-
-        <p><strong>Default:</strong> false</p>
-
-
-</div>
-<div id="prop-_rotation" class="property item private">
-    <h3 class="name"><code>_rotation</code></h3>
-    <span class="type">Number</span>
-
-
-        <span class="flag private">private</span>
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l219"><code>lib&#x2F;p5.play.js:219</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Internal rotation variable (expressed in degrees).
-Note: external callers access this through the rotation property above.</p>
-
-    </div>
-
-        <p><strong>Default:</strong> 0</p>
-
-
-</div>
 <div id="prop-animation" class="property item ">
     <h3 class="name"><code>animation</code></h3>
     <span class="type"><a href="../classes/SpriteAnimation.html" class="crosslink">SpriteAnimation</a></span>
@@ -2072,14 +1413,14 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l495"><code>lib&#x2F;p5.play.js:495</code></a>
+        <a href="../files/v3_p5.play.js.html#l683"><code>v3&#x2F;p5.play.js:683</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Reference to the current animation.</p>
+        <p>Reference to the sprite's current animation.</p>
 
     </div>
 
@@ -2097,7 +1438,7 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l479"><code>lib&#x2F;p5.play.js:479</code></a>
+        <a href="../files/v3_p5.play.js.html#l133"><code>v3&#x2F;p5.play.js:133</code></a>
         </p>
 
 
@@ -2122,7 +1463,7 @@ Note: external callers access this through the rotation property above.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l503"><code>lib&#x2F;p5.play.js:503</code></a>
+        <a href="../files/v3_p5.play.js.html#l141"><code>v3&#x2F;p5.play.js:141</code></a>
         </p>
 
 
@@ -2130,91 +1471,10 @@ Note: external callers access this through the rotation property above.</p>
 
     <div class="description">
         <p>If false, animations that are stopped before they are completed,
-typically by a call to sprite.changeAnimation, will start at the frame
+typically by a call to sprite.changeAni, will start at the frame
 they were stopped at. If true, animations will always start playing from
-frame 0 unless specified by the user in a seperate anim.changeFrame
+frame 0 unless specified by the user in a separate anim.changeFrame
 call.</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-collider" class="property item ">
-    <h3 class="name"><code>collider</code></h3>
-    <span class="type">Object</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l123"><code>lib&#x2F;p5.play.js:123</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The sprite's current collider.
-It can either be an Axis Aligned Bounding Box (a non-rotated rectangle)
-or a circular collider.
-If the sprite is checked for collision, bounce, overlapping or mouse events the
-collider is automatically created from the width and height
-of the sprite or from the image dimension in case of animate sprites</p>
-<p>You can set a custom collider with Sprite.setCollider</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-currentAnimation" class="property item ">
-    <h3 class="name"><code>currentAnimation</code></h3>
-    <span class="type">String</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l487"><code>lib&#x2F;p5.play.js:487</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The current animation's label.</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-debug" class="property item ">
-    <h3 class="name"><code>debug</code></h3>
-    <span class="type">Boolean</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l453"><code>lib&#x2F;p5.play.js:453</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>If set to true, draws an outline of the collider, the depth, and center.</p>
 
     </div>
 
@@ -2222,8 +1482,8 @@ of the sprite or from the image dimension in case of animate sprites</p>
 
 
 </div>
-<div id="prop-depth" class="property item ">
-    <h3 class="name"><code>depth</code></h3>
+<div id="prop-bounciness" class="property item ">
+    <h3 class="name"><code>bounciness</code></h3>
     <span class="type">Number</span>
 
 
@@ -2233,24 +1493,273 @@ of the sprite or from the image dimension in case of animate sprites</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l250"><code>lib&#x2F;p5.play.js:250</code></a>
+        <a href="../files/v3_p5.play.js.html#l709"><code>v3&#x2F;p5.play.js:709</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Determines the rendering order within a group: a sprite with
-lower depth will appear below the ones with higher depth.</p>
-<p>Note: drawing a group before another with drawSprites will make
-its members appear below the second one, like in normal p5 canvas
-drawing.</p>
+        <p>The bounciness of the sprite's physics body.</p>
 
     </div>
 
-        <p><strong>Default:</strong> One more than the greatest existing sprite depth, when calling
-         createSprite().  When calling new Sprite() directly, depth will
-         initialize to 0 (not recommended).</p>
+
+
+</div>
+<div id="prop-centerOfMass" class="property item ">
+    <h3 class="name"><code>centerOfMass</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l725"><code>v3&#x2F;p5.play.js:725</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The center of mass of the sprite's physics body.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-d" class="property item ">
+    <h3 class="name"><code>d</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1280"><code>v3&#x2F;p5.play.js:1280</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The diameter of a circular sprite.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-density" class="property item ">
+    <h3 class="name"><code>density</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l746"><code>v3&#x2F;p5.play.js:746</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The density of the sprite's physics body.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-depth" class="property item deprectated">
+    <h3 class="name"><code>depth</code></h3>
+    <span class="type">Unknown</span>
+
+        <span class="flag deprecated">deprecated</span>
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l762"><code>v3&#x2F;p5.play.js:762</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Use .layer instead.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-diameter" class="property item ">
+    <h3 class="name"><code>diameter</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1301"><code>v3&#x2F;p5.play.js:1301</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The diameter of a circular sprite.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-direction" class="property item ">
+    <h3 class="name"><code>direction</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l775"><code>v3&#x2F;p5.play.js:775</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The angle of the sprite's movement or it's rotation angle if the
+sprite is not moving.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-drag" class="property item ">
+    <h3 class="name"><code>drag</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l796"><code>v3&#x2F;p5.play.js:796</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The amount of resistance a sprite has to being moved.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-dynamic" class="property item ">
+    <h3 class="name"><code>dynamic</code></h3>
+    <span class="type">Boolean</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l831"><code>v3&#x2F;p5.play.js:831</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>True if the sprite's physics body is dynamic.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-fixture" class="property item private">
+    <h3 class="name"><code>fixture</code></h3>
+    <span class="type">Unknown</span>
+
+
+        <span class="flag private">private</span>
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l857"><code>v3&#x2F;p5.play.js:857</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Returns the first node in a linked list of the planck physics
+body's fixtures.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-fixtureList" class="property item private">
+    <h3 class="name"><code>fixtureList</code></h3>
+    <span class="type">Unknown</span>
+
+
+        <span class="flag private">private</span>
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l867"><code>v3&#x2F;p5.play.js:867</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Returns the first node in a linked list of the planck physics
+body's fixtures.</p>
+
+    </div>
+
 
 
 </div>
@@ -2265,21 +1774,18 @@ drawing.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l111"><code>lib&#x2F;p5.play.js:111</code></a>
+        <a href="../files/v3_p5.play.js.html#l882"><code>v3&#x2F;p5.play.js:882</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Friction factor, reduces the sprite's velocity.
-The friction should be close to 0 (eg. 0.01)
-0: no friction
-1: full friction</p>
+        <p>The amount the sprite's physics body resists moving
+when rubbing against another physics body.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 0</p>
 
 
 </div>
@@ -2294,7 +1800,7 @@ The friction should be close to 0 (eg. 0.01)
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l471"><code>lib&#x2F;p5.play.js:471</code></a>
+        <a href="../files/v3_p5.play.js.html#l124"><code>v3&#x2F;p5.play.js:124</code></a>
         </p>
 
 
@@ -2302,6 +1808,31 @@ The friction should be close to 0 (eg. 0.01)
 
     <div class="description">
         <p>Groups the sprite belongs to, including allSprites</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-h" class="property item ">
+    <h3 class="name"><code>h</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1238"><code>v3&#x2F;p5.play.js:1238</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The height of the sprite.</p>
 
     </div>
 
@@ -2319,25 +1850,48 @@ The friction should be close to 0 (eg. 0.01)
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l388"><code>lib&#x2F;p5.play.js:388</code></a>
+        <a href="../files/v3_p5.play.js.html#l1263"><code>v3&#x2F;p5.play.js:1263</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Height of the sprite's current image.
-If no images or animations are set it's the height of the
-placeholder rectangle.</p>
+        <p>The height of the sprite.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 100</p>
 
 
 </div>
-<div id="prop-immovable" class="property item ">
+<div id="prop-immovable" class="property item deprectated">
     <h3 class="name"><code>immovable</code></h3>
+    <span class="type">Unknown</span>
+
+        <span class="flag deprecated">deprecated</span>
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l899"><code>v3&#x2F;p5.play.js:899</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Use .static instead.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-isSuperFast" class="property item ">
+    <h3 class="name"><code>isSuperFast</code></h3>
     <span class="type">Boolean</span>
 
 
@@ -2347,19 +1901,43 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l172"><code>lib&#x2F;p5.play.js:172</code></a>
+        <a href="../files/v3_p5.play.js.html#l922"><code>v3&#x2F;p5.play.js:922</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>If set to true the sprite won't bounce or be displaced by collisions
-Simulates an infinite mass or an anchored object.</p>
+        <p>Set this to true if the sprite goes really fast to prevent
+inaccurate physics simulation.</p>
 
     </div>
 
-        <p><strong>Default:</strong> false</p>
+
+
+</div>
+<div id="prop-kinematic" class="property item ">
+    <h3 class="name"><code>kinematic</code></h3>
+    <span class="type">Boolean</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l943"><code>v3&#x2F;p5.play.js:943</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>True if the sprite's physics body is kinematic.</p>
+
+    </div>
+
 
 
 </div>
@@ -2374,7 +1952,7 @@ Simulates an infinite mass or an anchored object.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l441"><code>lib&#x2F;p5.play.js:441</code></a>
+        <a href="../files/v3_p5.play.js.html#l215"><code>v3&#x2F;p5.play.js:215</code></a>
         </p>
 
 
@@ -2383,12 +1961,11 @@ Simulates an infinite mass or an anchored object.</p>
     <div class="description">
         <p>Cycles before self removal.
 Set it to initiate a countdown, every draw cycle the property is
-reduced by 1 unit. At 0 it will call a sprite.remove()
-Disabled if set to -1.</p>
+reduced by 1 unit. If less than or equal to 0, this sprite will be removed.</p>
 
     </div>
 
-        <p><strong>Default:</strong> -1</p>
+        <p><strong>Default:</strong> 10000000</p>
 
 
 </div>
@@ -2403,52 +1980,22 @@ Disabled if set to -1.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l161"><code>lib&#x2F;p5.play.js:161</code></a>
+        <a href="../files/v3_p5.play.js.html#l955"><code>v3&#x2F;p5.play.js:955</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>The mass determines the velocity transfer when sprites bounce
-against each other. See Sprite.bounce
-The higher the mass the least the sprite will be affected by collisions.</p>
+        <p>The mass of the sprite's physics body.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 1</p>
 
 
 </div>
-<div id="prop-maxSpeed" class="property item ">
-    <h3 class="name"><code>maxSpeed</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l101"><code>lib&#x2F;p5.play.js:101</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Set a limit to the sprite's scalar speed regardless of the direction.
-The value can only be positive. If set to -1, there's no limit.</p>
-
-    </div>
-
-        <p><strong>Default:</strong> -1</p>
-
-
-</div>
-<div id="prop-mouseActive" class="property item ">
-    <h3 class="name"><code>mouseActive</code></h3>
+<div id="prop-mirrorX" class="property item ">
+    <h3 class="name"><code>mirrorX</code></h3>
     <span class="type">Boolean</span>
 
 
@@ -2458,26 +2005,22 @@ The value can only be positive. If set to -1, there's no limit.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l289"><code>lib&#x2F;p5.play.js:289</code></a>
+        <a href="../files/v3_p5.play.js.html#l983"><code>v3&#x2F;p5.play.js:983</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>If set to true sprite will track its mouse state.
-the properties mouseIsPressed and mouseIsOver will be updated.
-Note: automatically set to true if the functions
-onMouseReleased or onMousePressed are set.</p>
+        <p>Setting mirrorX to true will mirror the sprite horizontally.</p>
 
     </div>
 
-        <p><strong>Default:</strong> false</p>
 
 
 </div>
-<div id="prop-mouseIsOver" class="property item ">
-    <h3 class="name"><code>mouseIsOver</code></h3>
+<div id="prop-mirrorY" class="property item ">
+    <h3 class="name"><code>mirrorY</code></h3>
     <span class="type">Boolean</span>
 
 
@@ -2487,24 +2030,23 @@ onMouseReleased or onMousePressed are set.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l301"><code>lib&#x2F;p5.play.js:301</code></a>
+        <a href="../files/v3_p5.play.js.html#l995"><code>v3&#x2F;p5.play.js:995</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>True if mouse is on the sprite's collider.
-Read only.</p>
+        <p>Setting mirrorY to true will mirror the sprite vertically.</p>
 
     </div>
 
 
 
 </div>
-<div id="prop-mouseIsPressed" class="property item ">
-    <h3 class="name"><code>mouseIsPressed</code></h3>
-    <span class="type">Boolean</span>
+<div id="prop-pos" class="property item ">
+    <h3 class="name"><code>pos</code></h3>
+    <span class="type">Object</span>
 
 
 
@@ -2513,281 +2055,14 @@ Read only.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l310"><code>lib&#x2F;p5.play.js:310</code></a>
+        <a href="../files/v3_p5.play.js.html#l1191"><code>v3&#x2F;p5.play.js:1191</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>True if mouse is pressed on the sprite's collider.
-Read only.</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-onBounce" class="property item ">
-    <h3 class="name"><code>onBounce</code></h3>
-    <span class="type">Function</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l545"><code>lib&#x2F;p5.play.js:545</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Called if the sprite bounced another sprite when checked with
-the bounce function.</p>
-
-    </div>
-
-
-
-        <h4>Sub-properties:</h4>
-
-        <ul class="params-list">
-            <li class="param">
-                    <code class="param-name">other</code>
-                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
-
-                <div class="param-description">
-                    <p>Receives the sprite that this sprite bounced.</p>
-
-                </div>
-
-            </li>
-        </ul>
-</div>
-<div id="prop-onCollide" class="property item ">
-    <h3 class="name"><code>onCollide</code></h3>
-    <span class="type">Function</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l525"><code>lib&#x2F;p5.play.js:525</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Called if the sprite collided with another sprite when checked with
-the collide function.</p>
-
-    </div>
-
-
-
-        <h4>Sub-properties:</h4>
-
-        <ul class="params-list">
-            <li class="param">
-                    <code class="param-name">other</code>
-                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
-
-                <div class="param-description">
-                    <p>Receives the sprite that this sprite collided with.</p>
-
-                </div>
-
-            </li>
-        </ul>
-</div>
-<div id="prop-onDisplace" class="property item ">
-    <h3 class="name"><code>onDisplace</code></h3>
-    <span class="type">Function</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l535"><code>lib&#x2F;p5.play.js:535</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Called if the sprite displaces another sprite when checked with
-the displace function.</p>
-
-    </div>
-
-
-
-        <h4>Sub-properties:</h4>
-
-        <ul class="params-list">
-            <li class="param">
-                    <code class="param-name">other</code>
-                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
-
-                <div class="param-description">
-                    <p>Receives the sprite that this sprite displaces.</p>
-
-                </div>
-
-            </li>
-        </ul>
-</div>
-<div id="prop-onOverlap" class="property item ">
-    <h3 class="name"><code>onOverlap</code></h3>
-    <span class="type">Function</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l515"><code>lib&#x2F;p5.play.js:515</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Called if the sprite overlaps with another sprite when checked with
-the overlap function.</p>
-
-    </div>
-
-
-
-        <h4>Sub-properties:</h4>
-
-        <ul class="params-list">
-            <li class="param">
-                    <code class="param-name">other</code>
-                    <span class="type"><a href="../classes/Sprite.html" class="crosslink">Sprite</a></span>
-
-                <div class="param-description">
-                    <p>Receives the sprite that this sprite overlaps with.</p>
-
-                </div>
-
-            </li>
-        </ul>
-</div>
-<div id="prop-originalHeight" class="property item ">
-    <h3 class="name"><code>originalHeight</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l422"><code>lib&#x2F;p5.play.js:422</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Unscaled height of the sprite
-If no images or animations are set it's the height of the
-placeholder rectangle.</p>
-
-    </div>
-
-        <p><strong>Default:</strong> 100</p>
-
-
-</div>
-<div id="prop-originalWidth" class="property item ">
-    <h3 class="name"><code>originalWidth</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l411"><code>lib&#x2F;p5.play.js:411</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Unscaled width of the sprite
-If no images or animations are set it's the width of the
-placeholder rectangle.</p>
-
-    </div>
-
-        <p><strong>Default:</strong> 100</p>
-
-
-</div>
-<div id="prop-position" class="property item ">
-    <h3 class="name"><code>position</code></h3>
-    <span class="type">p5.Vector</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l66"><code>lib&#x2F;p5.play.js:66</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The sprite's position of the sprite as a vector (x,y).</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-previousPosition" class="property item ">
-    <h3 class="name"><code>previousPosition</code></h3>
-    <span class="type">p5.Vector</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l73"><code>lib&#x2F;p5.play.js:73</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>The sprite's position at the beginning of the last update as a vector (x,y).</p>
+        <p>Set the position vector {x, y}</p>
 
     </div>
 
@@ -2805,70 +2080,14 @@ placeholder rectangle.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l433"><code>lib&#x2F;p5.play.js:433</code></a>
+        <a href="../files/v3_p5.play.js.html#l154"><code>v3&#x2F;p5.play.js:154</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>True if the sprite has been removed.</p>
-
-    </div>
-
-
-
-</div>
-<div id="prop-restitution" class="property item ">
-    <h3 class="name"><code>restitution</code></h3>
-    <span class="type">Number</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l185"><code>lib&#x2F;p5.play.js:185</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Coefficient of restitution. The velocity lost after bouncing.
-1: perfectly elastic, no energy is lost
-0: perfectly inelastic, no bouncing
-less than 1: inelastic, this is the most common in nature
-greater than 1: hyper elastic, energy is increased like in a pinball bumper</p>
-
-    </div>
-
-        <p><strong>Default:</strong> 1</p>
-
-
-</div>
-<div id="prop-rotateToDirection" class="property item ">
-    <h3 class="name"><code>rotateToDirection</code></h3>
-    <span class="type">Boolean</span>
-
-
-
-
-
-    <div class="meta">
-                <p>
-                Defined in
-        <a href="../files/lib_p5.play.js.html#l240"><code>lib&#x2F;p5.play.js:240</code></a>
-        </p>
-
-
-    </div>
-
-    <div class="description">
-        <p>Automatically lock the rotation property of the visual element
-(image or animation) to the sprite's movement direction and vice versa.</p>
+        <p>True if the sprite was removed from the world</p>
 
     </div>
 
@@ -2887,19 +2106,67 @@ greater than 1: hyper elastic, energy is increased like in a pinball bumper</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l198"><code>lib&#x2F;p5.play.js:198</code></a>
+        <a href="../files/v3_p5.play.js.html#l1012"><code>v3&#x2F;p5.play.js:1012</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Rotation in degrees of the visual element (image or animation)
-Note: this is not the movement's direction, see getDirection.</p>
+        <p>The angle of the sprite's rotation, not the direction it is moving.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 0</p>
+
+
+</div>
+<div id="prop-rotationDrag" class="property item ">
+    <h3 class="name"><code>rotationDrag</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1036"><code>v3&#x2F;p5.play.js:1036</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The amount of the sprite resists rotating.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-rotationLocked" class="property item ">
+    <h3 class="name"><code>rotationLocked</code></h3>
+    <span class="type">Boolean</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l844"><code>v3&#x2F;p5.play.js:844</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>If true the sprite can not rotate.</p>
+
+    </div>
+
 
 
 </div>
@@ -2914,19 +2181,17 @@ Note: this is not the movement's direction, see getDirection.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l230"><code>lib&#x2F;p5.play.js:230</code></a>
+        <a href="../files/v3_p5.play.js.html#l1048"><code>v3&#x2F;p5.play.js:1048</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Rotation change in degrees per frame of thevisual element (image or animation)
-Note: this is not the movement's direction, see getDirection.</p>
+        <p>The speed of the sprite's rotation.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 0</p>
 
 
 </div>
@@ -2941,20 +2206,43 @@ Note: this is not the movement's direction, see getDirection.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l266"><code>lib&#x2F;p5.play.js:266</code></a>
+        <a href="../files/v3_p5.play.js.html#l419"><code>v3&#x2F;p5.play.js:419</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Determines the sprite's scale.
-Example: 2 will be twice the native size of the visuals,
-0.5 will be half. Scaling up may make images blurry.</p>
+        <p>Scales the appearance of the sprite but not its collider.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 1</p>
+
+
+</div>
+<div id="prop-shape" class="property item ">
+    <h3 class="name"><code>shape</code></h3>
+    <span class="type">String</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l163"><code>v3&#x2F;p5.play.js:163</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The kind of shape: 'box', 'circle', 'polygon', or 'chain'</p>
+
+    </div>
+
+        <p><strong>Default:</strong> box</p>
 
 
 </div>
@@ -2969,7 +2257,7 @@ Example: 2 will be twice the native size of the visuals,
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l462"><code>lib&#x2F;p5.play.js:462</code></a>
+        <a href="../files/v3_p5.play.js.html#l491"><code>v3&#x2F;p5.play.js:491</code></a>
         </p>
 
 
@@ -2981,8 +2269,140 @@ placeholder rectangle</p>
 
     </div>
 
+        <p><strong>Default:</strong> a randomly generated color</p>
 
 
+</div>
+<div id="prop-speed" class="property item ">
+    <h3 class="name"><code>speed</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1091"><code>v3&#x2F;p5.play.js:1091</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The sprite's speed.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-speed" class="property item ">
+    <h3 class="name"><code>speed</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1107"><code>v3&#x2F;p5.play.js:1107</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The sprite's speed.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">speed</code>
+                    <span class="type">Number</span>
+
+                <div class="param-description">
+                    <p>that the sprite will move at in the direction of its current rotation</p>
+
+                </div>
+
+            </li>
+        </ul>
+</div>
+<div id="prop-static" class="property item ">
+    <h3 class="name"><code>static</code></h3>
+    <span class="type">Boolean</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1120"><code>v3&#x2F;p5.play.js:1120</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Is the sprite's physics collider static?</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-torque" class="property item ">
+    <h3 class="name"><code>torque</code></h3>
+    <span class="type">Unknown</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1133"><code>v3&#x2F;p5.play.js:1133</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Apply a torque on the sprite's physics body.
+Torque is the force that causes rotation.
+A positive torque will rotate the sprite clockwise.
+A negative torque will rotate the sprite counter-clockwise.</p>
+
+    </div>
+
+
+
+        <h4>Sub-properties:</h4>
+
+        <ul class="params-list">
+            <li class="param">
+                    <code class="param-name">torque</code>
+                    <span class="type">Number</span>
+
+                <div class="param-description">
+                    <p>The amount of torque to apply.</p>
+
+                </div>
+
+            </li>
+        </ul>
 </div>
 <div id="prop-touching" class="property item ">
     <h3 class="name"><code>touching</code></h3>
@@ -2995,7 +2415,7 @@ placeholder rectangle</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l144"><code>lib&#x2F;p5.play.js:144</code></a>
+        <a href="../files/v3_p5.play.js.html#l361"><code>v3&#x2F;p5.play.js:361</code></a>
         </p>
 
 
@@ -3014,9 +2434,9 @@ collider.</p>
 
 
 </div>
-<div id="prop-velocity" class="property item ">
-    <h3 class="name"><code>velocity</code></h3>
-    <span class="type">p5.Vector</span>
+<div id="prop-vel" class="property item ">
+    <h3 class="name"><code>vel</code></h3>
+    <span class="type">Unknown</span>
 
 
 
@@ -3025,15 +2445,40 @@ collider.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l92"><code>lib&#x2F;p5.play.js:92</code></a>
+        <a href="../files/v3_p5.play.js.html#l284"><code>v3&#x2F;p5.play.js:284</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>The sprite's velocity as a vector (x,y)
-Velocity is speed broken down to its vertical and horizontal components.</p>
+        <p>A vector representing how fast the sprite is moving horizontally
+and vertically.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-velocity" class="property item ">
+    <h3 class="name"><code>velocity</code></h3>
+    <span class="type">Unknown</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l321"><code>v3&#x2F;p5.play.js:321</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>Verbose/legacy version of sprite.vel</p>
 
     </div>
 
@@ -3051,7 +2496,7 @@ Velocity is speed broken down to its vertical and horizontal components.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l280"><code>lib&#x2F;p5.play.js:280</code></a>
+        <a href="../files/v3_p5.play.js.html#l226"><code>v3&#x2F;p5.play.js:226</code></a>
         </p>
 
 
@@ -3066,6 +2511,31 @@ Velocity is speed broken down to its vertical and horizontal components.</p>
 
 
 </div>
+<div id="prop-w" class="property item ">
+    <h3 class="name"><code>w</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1201"><code>v3&#x2F;p5.play.js:1201</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The width of the sprite.</p>
+
+    </div>
+
+
+
+</div>
 <div id="prop-width" class="property item ">
     <h3 class="name"><code>width</code></h3>
     <span class="type">Number</span>
@@ -3077,20 +2547,67 @@ Velocity is speed broken down to its vertical and horizontal components.</p>
     <div class="meta">
                 <p>
                 Defined in
-        <a href="../files/lib_p5.play.js.html#l365"><code>lib&#x2F;p5.play.js:365</code></a>
+        <a href="../files/v3_p5.play.js.html#l1221"><code>v3&#x2F;p5.play.js:1221</code></a>
         </p>
 
 
     </div>
 
     <div class="description">
-        <p>Width of the sprite's current image.
-If no images or animations are set it's the width of the
-placeholder rectangle.</p>
+        <p>The width of the sprite.</p>
 
     </div>
 
-        <p><strong>Default:</strong> 100</p>
+
+
+</div>
+<div id="prop-x" class="property item ">
+    <h3 class="name"><code>x</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1157"><code>v3&#x2F;p5.play.js:1157</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The horizontal position of the sprite.</p>
+
+    </div>
+
+
+
+</div>
+<div id="prop-y" class="property item ">
+    <h3 class="name"><code>y</code></h3>
+    <span class="type">Number</span>
+
+
+
+
+
+    <div class="meta">
+                <p>
+                Defined in
+        <a href="../files/v3_p5.play.js.html#l1174"><code>v3&#x2F;p5.play.js:1174</code></a>
+        </p>
+
+
+    </div>
+
+    <div class="description">
+        <p>The vertical position of the sprite.</p>
+
+    </div>
+
 
 
 </div>

@@ -3,63 +3,55 @@
 
 let asterisk, ghost, draggedSprite;
 
+function preload() {
+	ghost = new Sprite(200, 200);
+	ghost.addAni('assets/ghost_spin0001.png', 3);
+
+	asterisk = new Sprite(600, 200, 110);
+	asterisk.addAni('stretch', 'assets/asterisk_stretching0001.png', 8);
+	asterisk.addAni('transform', 'assets/asterisk_circle0001.png', 8);
+	asterisk.ani.frameDelay = 1;
+	asterisk.ani.looping = false;
+	asterisk.addAni('assets/asterisk_normal0001.png', 3);
+}
+
 function setup() {
 	createCanvas(800, 400);
-
-	ghost = createSprite(200, 200);
-	ghost.addAnimation('normal', 'assets/ghost_spin0001.png', 'assets/ghost_spin0003.png');
-	//detect the mouse position and click on this sprite
-	//if no collider is defined, the image bounding box will be checked
-	ghost.mouseActive = true;
-
-	asterisk = createSprite(600, 200);
-	asterisk.addAnimation('normal', 'assets/asterisk_normal0001.png', 'assets/asterisk_normal0003.png');
-	asterisk.addAnimation('stretch', 'assets/asterisk_stretching0001.png', 'assets/asterisk_stretching0008.png');
-	let anim = asterisk.addAnimation('transform', 'assets/asterisk_circle0001.png', 'assets/asterisk_circle0008.png');
-
-	//if defined, the collider will be used for mouse events
-	asterisk.setCollider('circle', 0, 0, 64);
-
-	//I can assign functions to be called upon specific mouse events
-	//within the function "this" will reference the sprite that triggered the event
-	asterisk.onMouseOver = function () {
-		this.changeAnimation('stretch');
-	};
-
-	asterisk.onMouseOut = function () {
-		this.changeAnimation('normal');
-	};
-
-	asterisk.onMousePressed = function () {
-		this.changeAnimation('transform');
-		this.animation.goToFrame(this.animation.getLastFrame());
-		if (draggedSprite == null) {
-			draggedSprite = this;
-		}
-	};
-
-	asterisk.onMouseReleased = function () {
-		this.changeAnimation('transform');
-		this.animation.goToFrame(0);
-		if (draggedSprite == this) {
-			draggedSprite = null;
-		}
-	};
 }
 
 function draw() {
-	background(255, 255, 255);
+	background(255);
 
-	if (draggedSprite != null) {
-		draggedSprite.position.x = mouse.x;
-		draggedSprite.position.y = mouse.y;
+	if (ghost.mouse.hovering()) ghost.rotation -= 5;
+
+	// ghost becomes invisible if the left mouse button is
+	// being pressed while hovering over it
+	ghost.visible = !ghost.mouse.pressing();
+
+	if (asterisk.mouse.pressed()) {
+		asterisk.ani = 'transform';
+		asterisk.ani.play(0); // play the animation starting from frame 0
 	}
 
-	//if a sprite is mouseActive true I can check if the mouse is over its collider
-	//and if the button is pressed
-	if (ghost.mouseIsOver) ghost.rotation -= 10;
+	if (asterisk.mouse.dragging()) {
+		asterisk.moveTowards(mouse.x + asterisk.mouse.x, mouse.y + asterisk.mouse.y, 1);
+	}
 
-	ghost.visible = !ghost.mouseIsPressed;
+	if (asterisk.mouse.released()) {
+		asterisk.ani = ['transform', '!transform', 'default'];
+	}
 
-	drawSprites();
+	if (asterisk.mouse.hoveredOn()) {
+		asterisk.ani = 'stretch';
+	}
+
+	if (asterisk.mouse.hoveredOut()) {
+		if (asterisk.ani.name == 'transform') {
+			// reverse the transform animation (use ! before the animation name),
+			// when it's completed play the default animation
+			asterisk.ani = ['!transform', 'default'];
+		} else {
+			asterisk.ani = 'default';
+		}
+	}
 }
