@@ -33,6 +33,7 @@ function setup() {
 	ball.rotationLocked = true;
 	ball.speed = serveSpeed;
 	ball.friction = 0;
+	ball.d = 100;
 
 	let pallette = { w: color(255), ' ': color(0, 0, 0, 0) };
 	net = spriteArt('w \n w\n'.repeat(height / 2), 2, pallette);
