@@ -437,6 +437,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 			let lastG = this.groups[this.groups.length - 1];
 			for (let prop of spriteProps) {
+				if (prop == 'collider') continue;
 				let val = lastG[prop];
 				if (val === undefined) continue;
 				if (typeof val == 'function') val = val();
