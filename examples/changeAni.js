@@ -53,7 +53,7 @@ function draw() {
 		ghost.vel.x = 0;
 	}
 
-	if (mouseIsPressed) {
+	if (mouse.pressing()) {
 		// the rotation is not part of the spinning animation
 		ghost.rotation -= 10;
 		ghost.ani = 'spinning';
