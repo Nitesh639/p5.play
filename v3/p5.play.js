@@ -71,13 +71,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 
 	let contacts = [];
 
-	let inPreload = true;
-	const _setup = this._setup;
-	this._setup = () => {
-		inPreload = false;
-		_setup();
-	};
-
 	/**
 	 * Take a look at the Sprite reference pages before reading these docs.
 	 * https://molleindustria.github.io/p5.play/ref/sprite.html
@@ -4310,8 +4303,6 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 				pInst._decrementPreload();
 			}
 			return img;
-		} else if (!inPreload) {
-			throw new Error('Loading images and animations must be done in preload!');
 		}
 		img = _loadImage.call(pInst, url, (_img) => {
 			_img.w = _img.width;
