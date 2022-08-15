@@ -43,6 +43,7 @@ function setup() {
 function draw() {
 	background(255);
 
+	// turn the camera on
 	camera.on();
 
 	// mouse trailer, the speed is inversely proportional to the mouse distance

@@ -219,9 +219,9 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 			 *
 			 * @property life
 			 * @type {Number}
-			 * @default 10000000
+			 * @default 100000000
 			 */
-			this.life = 10000000;
+			this.life = 100000000;
 
 			/**
 			 * The sprite's visibility.
@@ -4663,7 +4663,7 @@ p5.prototype.registerMethod('init', function p5PlayInit() {
 	this.contro = new Contros();
 });
 
-// camera push called before p5.js draw()
+// called before each p5.js draw function call
 p5.prototype.registerMethod('pre', function () {
 	this.mouse.x = this.mouseX;
 	this.mouse.y = this.mouseY;
@@ -4683,6 +4683,7 @@ p5.prototype.registerMethod('pre', function () {
 	}
 });
 
+// called after each p5.js draw function call
 p5.prototype.registerMethod('post', function p5playPostDraw() {
 	if (this.mouse.left == -1) this.mouse.left = 0;
 	if (this.mouse.center == -1) this.mouse.center = 0;
