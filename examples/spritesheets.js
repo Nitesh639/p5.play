@@ -11,28 +11,25 @@ function preload() {
 	world.gravity.y = 10;
 
 	// Create the Player sprite and add it's animations
-	player = new Sprite(70, 200, 20, 94);
+	player = new Sprite(70, 200, 70, 94);
 	player.spriteSheet = loadImage('assets/player_spritesheet.png');
-	player.addImg('walk', {
-		frames: [
-			[0, 0],
-			[71, 0],
-			[142, 0],
-			[0, 95],
-			[71, 95],
-			[142, 95],
-			[213, 0],
-			[284, 0],
-			[213, 95],
-			[355, 0],
-			[284, 95]
-		],
-		size: [70, 94]
-	});
-	player.addImg('stand', [284, 95, 70, 94]);
+	player.addImg('walk', [
+		[0, 0],
+		[71, 0],
+		[142, 0],
+		[0, 95],
+		[71, 95],
+		[142, 95],
+		[213, 0],
+		[284, 0],
+		[213, 95],
+		[355, 0],
+		[284, 95]
+	]);
+	player.addImg('stand', [284, 95]);
 	player.addAni('jump', [
-		[66, 190, 70, 94],
-		[422, 95, 70, 94]
+		[66, 190],
+		[422, 95]
 	]);
 	player.ani.frameDelay = 16;
 	player.ani.looping = false;
@@ -66,7 +63,8 @@ function preload() {
 function setup() {
 	createCanvas(800, 400);
 
-	player.w = 40;
+	// makes the sprite's collider smaller
+	player.w = 20;
 }
 
 function draw() {
@@ -88,7 +86,7 @@ function draw() {
 		player.ani = 'stand';
 	}
 
-	allSprites.debug = true;
+	allSprites.debug = mouse.pressing();
 }
 
 function keyPressed() {
