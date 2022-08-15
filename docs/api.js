@@ -4,7 +4,8 @@ YUI.add("yuidoc-meta", function(Y) {
         "Camera",
         "Group",
         "Sprite",
-        "SpriteAnimation"
+        "SpriteAnimation",
+        "p5.play"
     ],
     "modules": [],
     "allModules": [],

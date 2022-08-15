@@ -27,7 +27,7 @@
             </li>
         </div>
         <form class="navbar-form pull-right" style="line-height: 40px; height: 40px;">
-            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/Sprite", "classes/SpriteAnimation"]'>
+            <input style="margin-top: 0;" type="text" class="search-query" placeholder="Search for classes/modules..." data-obj='["classes/Camera", "classes/Group", "classes/p5.play", "classes/Sprite", "classes/SpriteAnimation"]'>
         </form>
     </div>
 </div>
@@ -40,6 +40,7 @@
         <ul id="api-classes" class="nav nav-list">
                 <li><a href="../classes/Camera.html">Camera</a></li>
                 <li><a href="../classes/Group.html">Group</a></li>
+                <li><a href="../classes/p5.play.html">p5.play</a></li>
                 <li><a href="../classes/Sprite.html">Sprite</a></li>
                 <li><a href="../classes/SpriteAnimation.html">SpriteAnimation</a></li>
         </ul>
@@ -154,26 +155,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	let contacts = [];
 
 	/**
-	 * What is a sprite? Sprites are ghosts!
-	 *
-	 * Video game developers use the word sprite to refer to
-	 * characters, items, enemies, or any other objects that
-	 * move above a background.
-	 *
-	 * In p5.play a sprite can be anything. Sprites have
-	 * properties such as: position, width, height, and speed.
-	 * They can be displayed using a simple shape, image, or animation.
-	 *
-	 * By default sprites have a dynamic physics collider.
-	 * Colliders are used to resolve overlaps or collisions
-	 * with other sprites.
+	 * Take a look at the Sprite reference pages before reading these docs.
+	 * https://molleindustria.github.io/p5.play/ref/sprite.html
+	 * https://molleindustria.github.io/p5.play/ref/sprite2.html
 	 *
 	 * Every sprite you create is added to the allSprites
 	 * group and put on the top layer, in front of all other
 	 * previously created sprites.
-	 *
-	 * Look at all the examples to learn how to create many different
-	 * kinds of sprites.
 	 *
 	 * @example
 	 *
@@ -301,9 +289,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 *
 			 * @property life
 			 * @type {Number}
-			 * @default 10000000
+			 * @default 100000000
 			 */
-			this.life = 10000000;
+			this.life = 100000000;
 
 			/**
 			 * The sprite&#x27;s visibility.
@@ -427,13 +415,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			this.mirror = {
 				get x() {
-					return _this._mirror.x;
+					return _this._mirror.x &lt; 0;
 				},
 				set x(val) {
 					_this._mirror.x = val ? -1 : 1;
 				},
 				get y() {
-					return _this._mirror.y;
+					return _this._mirror.y &lt; 0;
 				},
 				set y(val) {
 					_this._mirror.y = val ? -1 : 1;
@@ -519,6 +507,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			let lastG = this.groups[this.groups.length - 1];
 			for (let prop of spriteProps) {
+				if (prop == &#x27;collider&#x27;) continue;
 				let val = lastG[prop];
 				if (val === undefined) continue;
 				if (typeof val == &#x27;function&#x27;) val = val();
@@ -747,8 +736,39 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * @method removeColliders
 		 */
 		removeColliders() {
+			if (!this.body) return;
 			this.p.world.destroyBody(this.body);
 			this.body = undefined;
+		}
+
+		/**
+		 * Clones the collider&#x27;s props to be transferred to a new collider.
+		 * @private
+		 */
+		_cloneBodyProps() {
+			let body = {};
+			let props = [...spriteProps];
+			let deletes = [
+				&#x27;w&#x27;,
+				&#x27;h&#x27;,
+				&#x27;width&#x27;,
+				&#x27;height&#x27;,
+				&#x27;shape&#x27;,
+				&#x27;d&#x27;,
+				&#x27;diameter&#x27;,
+				&#x27;dynamic&#x27;,
+				&#x27;static&#x27;,
+				&#x27;kinematic&#x27;,
+				&#x27;collider&#x27;
+			];
+			for (let del of deletes) {
+				let i = props.indexOf(del);
+				if (i &gt;= 0) props.splice(i, 1);
+			}
+			for (let prop of props) {
+				body[prop] = this[prop];
+			}
+			return body;
 		}
 
 		// get aabb() {
@@ -821,8 +841,15 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		set collider(val) {
 			if (this._collider == val) return;
 			this._collider = val;
+			let bodyProps;
+			if (this._collider == &#x27;none&#x27;) bodyProps = this._cloneBodyProps();
 			this.removeColliders();
-			if (val != &#x27;none&#x27;) this.addCollider();
+			if (this._collider != &#x27;none&#x27;) {
+				this.addCollider();
+				for (let prop in bodyProps) {
+					this[prop] = bodyProps[prop];
+				}
+			}
 		}
 
 		/**
@@ -1069,7 +1096,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * @type {Boolean}
 		 */
 		get mirrorX() {
-			return this._mirror.x;
+			return this._mirror.x &lt; 0;
 		}
 		set mirrorX(val) {
 			this._mirror.x = val ? -1 : 1;
@@ -1081,7 +1108,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		 * @type {Boolean}
 		 */
 		get mirrorY() {
-			return this._mirror.y;
+			return this._mirror.y &lt; 0;
 		}
 		set mirrorY(val) {
 			this._mirror.y = val ? -1 : 1;
@@ -1371,14 +1398,30 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		set d(val) {
 			if (this._diameter == val) return;
 			this._diameter = val;
-			if (this.shape == &#x27;box&#x27;) {
+			let prevShape = this.shape;
+			if (prevShape != &#x27;circle&#x27; &amp;&amp; prevShape != &#x27;box&#x27;) {
+				throw new Error(&#x27;Invalid assignment to diameter on a non-circle or non-box sprite&#x27;);
+			}
+			if (prevShape == &#x27;box&#x27;) {
+				let bodyProps;
+				if (this._collider == &#x27;none&#x27;) {
+					bodyProps = this._cloneBodyProps();
+				}
 				this.removeColliders();
 				this._h = undefined;
 				this.shape = undefined;
-				this.addCollider(0, 0, val);
+				if (this._collider != &#x27;none&#x27;) {
+					this.addCollider(0, 0, val);
+					for (let prop in bodyProps) {
+						this[prop] = bodyProps[prop];
+					}
+				}
+				this.shape = &#x27;circle&#x27;;
 			}
 			this._w = val;
 			this._hw = val * 0.5;
+			if (prevShape == &#x27;box&#x27;) return;
+			this._resizeCollider();
 		}
 		/**
 		 * The diameter of a circular sprite.
@@ -1408,17 +1451,21 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		// TODO make this work for other shapes
-		_resizeCollider() {
+		_resizeCollider(w, h) {
 			if (!this.body) return;
 			if (this.shape == &#x27;circle&#x27;) {
 				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 					let sh = fxt.m_shape;
-					let v = scaleTo({ x: this.w, y: this.h }, this.tileSize);
+					let v = scaleTo({ x: w || this.w, y: 0 }, this.tileSize);
 					sh.m_radius = v.x * 0.5;
 				}
 			} else {
+				let bodyProps = this._cloneBodyProps();
 				this.removeColliders();
 				this.addCollider();
+				for (let prop in bodyProps) {
+					this[prop] = bodyProps[prop];
+				}
 			}
 		}
 
@@ -1534,7 +1581,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 			this.p.translate(x, y);
 			if (this.rotation) this.p.rotate(this.rotation);
-			this.p.scale(this.scale * this.mirror.x, this.scale * this.mirror.y);
+			this.p.scale(this.scale * this._mirror.x, this.scale * this._mirror.y);
 
 			this._draw();
 
@@ -1594,7 +1641,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * Deprecated: set direction and set speed separately
 		 *
-		 * Set the speed of the sprite.
+		 * Sets the speed of the sprite.
 		 * The action overwrites the current velocity.
 		 * If direction is not supplied, the current direction is maintained.
 		 * If direction is not supplied and there is no current velocity, the
@@ -3210,12 +3257,14 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				let args = [...arguments];
 				let name, ani;
 				if (args[0] instanceof SpriteAnimation) {
-					ani = args[0].clone();
+					// ani = args[0].clone();
+					ani = args[0];
 					name = ani.name || &#x27;default&#x27;;
 					ani.name = name;
 				} else if (args[1] instanceof SpriteAnimation) {
 					name = args[0];
-					ani = args[1].clone();
+					// ani = args[1].clone();
+					ani = args[1];
 					ani.name = name;
 				} else {
 					ani = new SpriteAnimation(this, ...args);
@@ -3496,7 +3545,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * Activates the camera.
 		 * The canvas will be drawn according to the camera position and scale until
-		 * Camera.off() is called
+		 * camera.off() is called
 		 *
 		 * @method on
 		 */
@@ -3510,7 +3559,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * Deactivates the camera.
 		 * The canvas will be drawn normally, ignoring the camera&#x27;s position
-		 * and scale until Camera.on() is called
+		 * and scale until camera.on() is called
 		 *
 		 * @method off
 		 */
@@ -3619,6 +3668,10 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	this.Tiles = Tiles;
 
 	/**
+	 * @class p5.play
+	 */
+
+	/**
 	 * @method createTiles
 	 * @param {String|Array} tiles String or array of strings
 	 */
@@ -3724,7 +3777,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	};
 
 	/**
-	 * Returns the sprites at
+	 * Returns the sprites at a position.
 	 *
 	 * @method getSpriteAt
 	 * @param {Number} x
@@ -3778,6 +3831,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		sprites.sort((a, b) =&gt; (a.layer - b.layer) * -1);
 		return sprites[0];
 	};
+
+	// some code from https://github.com/bobcgausa/cook-js
 
 	// const debugDraw = (canvas, scale, world) =&gt; {
 	// 	const context = canvas.getContext(&#x27;2d&#x27;);
@@ -4347,10 +4402,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			// if not finished loading, add callback to the list
 			if (!img.modified) {
 				if (cb) img.cbs.push(cb);
+				else pInst._decrementPreload();
 			} else {
 				if (cb) cb(); // if already loaded, call callback immediately
+				pInst._decrementPreload();
 			}
-			pInst._decrementPreload();
 			return img;
 		}
 		img = _loadImage.call(pInst, url, (_img) =&gt; {
@@ -4677,7 +4733,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	this.contro = new Contros();
 });
 
-// camera push called before p5.js draw()
+// called before each p5.js draw function call
 p5.prototype.registerMethod(&#x27;pre&#x27;, function () {
 	this.mouse.x = this.mouseX;
 	this.mouse.y = this.mouseY;
@@ -4697,6 +4753,7 @@ p5.prototype.registerMethod(&#x27;pre&#x27;, function () {
 	}
 });
 
+// called after each p5.js draw function call
 p5.prototype.registerMethod(&#x27;post&#x27;, function p5playPostDraw() {
 	if (this.mouse.left == -1) this.mouse.left = 0;
 	if (this.mouse.center == -1) this.mouse.center = 0;

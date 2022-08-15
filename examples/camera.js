@@ -16,7 +16,7 @@ function preload() {
 	ghost = new Sprite(400, 200, 50, 100);
 
 	ghost.addAni('floating', 'assets/ghost_standing0001.png', 7);
-	ghost.ani.offY = 18;
+	ghost.ani.offset.y = 18;
 
 	ghost.addAni('moving', 'assets/ghost_walk0001.png', 4);
 
