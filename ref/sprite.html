@@ -138,10 +138,9 @@ sprite.speed = cos(frameCount);
 			</div>
 		</div>
 		<div class="big break"></div>
-		<!-- <nav><a href="sprite2.html">Next</a></nav> -->
 		<div>
 			<h2>Sprite physics</h2>
-			<p>A sprite's collider is used to detect overlaps and collide with other sprites.</p>
+			<p>A sprite's collider is used to detect collisions with other sprites.</p>
 			<p>By default, sprites have a dynamic physics collider that allows the sprite to move freely and be affected by
 				gravity.</p>
 			<p>There's another collider type called 'static'. Sprites that have a static collider can't be moved by other
@@ -207,64 +206,60 @@ floor.collider = 'dynamic';
 			</p>
 			<p>If you want a sprite to interact with other sprites while it's moving, change
 				the sprite's x/y velocity, speed/direction, or use the move or moveTowards methods.</p>
+			<p>Remember the p5.js setup function only runs once at the beginning of your sketch so move sprites in draw!
+			</p>
 			<p>Use your mouse to interact with these mini-sketches!</p>
 		</div>
 		<div>
-			<script type="text/p5" name="moveTowards" horiz>
-let player;
+			<script type="text/p5" name="idle player" lines="11" base-3>
+let player, block;
 
 function setup() {
-	createCanvas(200, 200);
+	createCanvas(500, 100);
 
 	player = new Sprite();
 	player.diameter = 50;
+	player.x = 100;
+
+	block = new Sprite();
 }
 
 function draw() {
 	clear();
-	player.moveTowards(mouse.x, mouse.y);
 }
 					</script>
 		</div>
 		<div class="break"></div>
-		<div>
-			<script type="text/p5" name="move" horiz>
-let player;
-
-function setup() {
-	createCanvas(200, 200);
-
-	player = new Sprite();
-	player.diameter = 50;
+		<div class="minis horiz">
+			<div>
+				<script type="text/p5" name="teleport" base="3">
+if (mouse.pressed()) {
+	player.x = mouse.x;
+	player.y = mouse.y;
 }
-
-function draw() {
-	clear();
-	if (mouse.held()) {
-		player.move(mouse.x, mouse.y, 8);
-	}
-}
-					</script>
+						</script>
+			</div>
+			<div>
+				<script type="text/p5" name="moveTowards" base="3">
+player.moveTowards(mouse.x, mouse.y);
+				</script>
+			</div>
 		</div>
-		<div>
-			<script type="text/p5" name="teleport" horiz>
-let player;
-
-function setup() {
-	createCanvas(200, 200);
-
-	player = new Sprite();
-	player.diameter = 50;
+		<div class="minis horiz">
+			<div>
+				<script type="text/p5" name="move" base="3">
+if (mouse.held()) {
+	player.move(mouse.x, mouse.y, 8);
 }
-
-function draw() {
-	clear();
-	if (mouse.pressed()) {
-		player.x = mouse.x;
-		player.y = mouse.y;
-	}
-}
-							</script>
+						</script>
+			</div>
+			<div>
+				<script type="text/p5" name="velocity" base="3">
+if (kb.pressing('a')) player.vel.x = -5;
+else if (kb.pressing('d')) player.vel.x = 5;
+else player.vel.x = 0;
+			</script>
+			</div>
 		</div>
 		<div class="big break"></div>
 		<div>
@@ -313,7 +308,7 @@ function draw() {
 	clear();
 }
 					</script>
-			<script type="text/p5" name="dynamic and static colliders" lines="10" horiz>
+			<script type="text/p5" name="ball on the floor" lines="10" horiz>
 let ball, floor;
 
 function setup() {
@@ -329,6 +324,47 @@ function draw() {
 	clear();
 }
 					</script>
+		</div>
+		<div class="big break"></div>
+		<div>
+			<h2>Overlap</h2>
+			<p>Sprites collide by default but they can also overlap!</p>
+		</div>
+		<div>
+			<script type="text/p5" name="overlap" horiz lines="8">
+function setup() {
+	createCanvas(200, 128);
+
+	sprite1 = new Sprite(90, 50);
+	sprite2 = new Sprite(115, 75);
+
+	sprite1.overlap(sprite2);
+}
+
+function draw() {
+	clear();
+}
+					</script>
+		</div>
+		<div>
+			<script type="text/p5" name="overlap" horiz lines="16">
+let player, coin;
+
+function setup() {
+	createCanvas(200, 200);
+
+	coin = new Sprite();
+	coin.x = 150;
+	coin.diameter = 10;
+	coin.shapeColor = 'yellow';
+
+	player = new Sprite();
+}
+
+function draw() {
+	clear();
+}
+			</script>
 		</div>
 		<div class="big break"></div>
 
