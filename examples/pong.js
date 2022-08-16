@@ -30,7 +30,7 @@ function setup() {
 	});
 
 	ball.bounciness = 1;
-	ball.rotationLocked = true;
+	ball.rotationLock = true;
 	ball.speed = serveSpeed;
 	ball.friction = 0;
 

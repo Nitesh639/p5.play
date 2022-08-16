@@ -5,7 +5,7 @@ function setup() {
 	createCanvas(384, 200);
 
 	allSprites.tileSize = 32;
-	allSprites.rotationLocked = true;
+	allSprites.rotationLock = true;
 
 	player = new Sprite(1, 1);
 

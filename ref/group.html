@@ -22,7 +22,6 @@
 		<a href="sprite_animation.html">SpriteAnimation</a>
 		<a href="tiles.html">Tiles</a>
 		<a href="camera.html">Camera</a>
-		<a href="joints.html">Joints</a>
 	</nav>
 	<div class="main">
 		<div class="top big break"></div>
@@ -34,19 +33,59 @@
 			</p>
 		</div>
 		<div>
-			<script type="text/p5">
-let player, items;
+			<script type="text/p5" name="coins" lines="12">
+let coins;
 
 function setup() {
-	createCanvas(400, 400);
+	createCanvas(500, 50);
 
-	player = new Sprite();
+	coins = new Group();
+	coins.shapeColor = 'yellow';
 
-	items = new Group();
-	for (let i = 0; i < 10; i++) {
+	// create 26 new coins in a line
+	for (let i = 0; i < 26; i++) {
+		new coins.Sprite(i * 20, 25, 10);
+	}
+}
 
+function draw() {
+	clear();
 }
 </script>
+		</div>
+		<div>
+			<!-- <script type="text/p5" name="coins">
+let player, coins;
+console.log('hi');
+
+function setup() {
+	createCanvas(500, 50);
+
+	coins = new Group();
+	coins.shapeColor = 'yellow';
+
+	for (let i = 0; i < 26; i++) {
+		new coins.Sprite(i * 20, 25, 10);
+	}
+
+	player = new Sprite(450, 25, 40);
+
+	player.overlap(coins, collectCoin);
+}
+
+function collectCoin(player, coin) {
+	coin.remove();
+}
+
+function draw() {
+	clear();
+	text('Press the a key to move the sprite left', 6, 12);
+	if (!mouse.isOnCanvas) return;
+	if (kb.pressing('a')) player.vel.x = -5;
+	else if (kb.pressing('d')) player.vel.x = 5;
+	else player.vel.x = 0;
+}
+			</script> -->
 		</div>
 		<div class="big break"></div>
 		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy

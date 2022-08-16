@@ -25,7 +25,7 @@ function setup() {
 	ball.friction = 0;
 
 	paddle = new Sprite(width / 2, height - 50, 100, 20, 'dynamic');
-	paddle.rotationLocked = true;
+	paddle.rotationLock = true;
 
 	bricks = new Group();
 	bricks.tile = '=';

@@ -35,7 +35,7 @@ function preload() {
 	player.ani.looping = false;
 
 	player.layer = 2;
-	player.rotationLocked = true;
+	player.rotationLock = true;
 	player.autoResetAnimations = true;
 
 	loadJSON('assets/tiles.json', (tileFrames) => {

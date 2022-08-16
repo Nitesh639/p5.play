@@ -23,6 +23,7 @@ nav {
 	font-size: 24px;
 	font-weight: bold;
 	padding-top: 8px;
+	user-select: none;
 }
 
 .main h3 {

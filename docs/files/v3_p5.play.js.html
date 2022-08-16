@@ -82,8 +82,14 @@
 <div class="file">
     <pre class="prettyprint linenums">
 /**
- * p5.play v3
- * Upgraded and maintained by Quinton Ashley @quinton-ashley, 2022
+ * p5.play
+ *
+ * @version 3
+ * @author quinton-ashley
+ * @year 2022
+ * @license gpl-v3-only
+ *
+ * Upgraded and maintained by Quinton Ashley @qashto, 2022
  * https://quintos.org
  *
  * p5.play was founded by Paolo Pedercini @molleindustria, 2015
@@ -121,6 +127,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		&#x27;debug&#x27;,
 		&#x27;diameter&#x27;,
 		&#x27;direction&#x27;,
+		// &#x27;directionLock&#x27;,
 		&#x27;drag&#x27;,
 		&#x27;dynamic&#x27;,
 		&#x27;friction&#x27;,
@@ -135,7 +142,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		&#x27;mirrorY&#x27;,
 		&#x27;rotation&#x27;,
 		&#x27;rotationDrag&#x27;,
-		&#x27;rotationLocked&#x27;,
+		&#x27;rotationLock&#x27;,
 		&#x27;rotationSpeed&#x27;,
 		&#x27;shape&#x27;,
 		&#x27;shapeColor&#x27;,
@@ -146,13 +153,10 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		&#x27;w&#x27;,
 		&#x27;width&#x27;,
 		&#x27;x&#x27;,
-		&#x27;y&#x27;
+		&#x27;xLock&#x27;,
+		&#x27;y&#x27;,
+		&#x27;yLock&#x27;
 	];
-
-	let spritesCreated = 0;
-	let groupsCreated = 0;
-
-	let contacts = [];
 
 	/**
 	 * Take a look at the Sprite reference pages before reading these docs.
@@ -190,6 +194,34 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		constructor(x, y, w, h, collider) {
 			this.p = pInst;
 			let args = [...arguments];
+
+			let group, ani;
+
+			if (args[0] !== undefined &amp;&amp; args[0] instanceof Group) {
+				group = args[0];
+				args = args.slice(1);
+			}
+
+			if (args[0] !== undefined &amp;&amp; typeof args[0] != &#x27;number&#x27;) {
+				// ani instanceof p5.Image
+				// shift
+				ani = args[0];
+				args = args.slice(1);
+			}
+
+			x = args[0];
+			y = args[1];
+			w = args[2];
+			h = args[3];
+			collider = args[4];
+
+			if (Array.isArray(w) || (!isNaN(w) &amp;&amp; typeof h == &#x27;string&#x27;)) {
+				collider = h;
+				h = undefined;
+			} else if (isNaN(w)) {
+				collider = w;
+				w = undefined;
+			}
 
 			/**
 			 * Groups the sprite belongs to, including allSprites
@@ -239,40 +271,16 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			 */
 			this.shape;
 
-			let ani, group;
-
-			if (args[0] !== undefined &amp;&amp; args[0] instanceof Group) {
-				group = args[0];
-				args = args.slice(1);
+			if (group) {
 				group.push(this);
-				for (let _ani in group.animations) {
-					ani = _ani;
-					break;
+				if (!ani) {
+					for (let _ani in group.animations) {
+						ani = _ani;
+						break;
+					}
 				}
 			} else {
 				group = this.p.allSprites;
-			}
-			if (args[0] !== undefined &amp;&amp; typeof args[0] != &#x27;number&#x27;) {
-				// ani instanceof p5.Image
-				// shift
-				ani = args[0];
-				args = args.slice(1);
-			}
-
-			if (arguments.length != args.length) {
-				x = args[0];
-				y = args[1];
-				w = args[2];
-				h = args[3];
-				collider = args[4];
-			}
-
-			if (Array.isArray(w) || (!isNaN(w) &amp;&amp; typeof h == &#x27;string&#x27;)) {
-				collider = h;
-				h = undefined;
-			} else if (isNaN(w)) {
-				collider = w;
-				w = undefined;
 			}
 
 			if (group.dynamic) collider ??= &#x27;dynamic&#x27;;
@@ -502,8 +510,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.drag = 0;
 			this.debug = false;
 			this._shift = {};
-			this.idNum = spritesCreated;
-			spritesCreated++;
+			this.idNum = this.p.world.spritesCreated;
+			this.p.world.spritesCreated++;
 
 			let lastG = this.groups[this.groups.length - 1];
 			for (let prop of spriteProps) {
@@ -953,13 +961,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		/**
 		 * If true the sprite can not rotate.
 		 *
-		 * @property rotationLocked
+		 * @property rotationLock
 		 * @type {Boolean}
 		 */
-		get rotationLocked() {
+		get rotationLock() {
 			return this.body.isFixedRotation();
 		}
-		set rotationLocked(val) {
+		set rotationLock(val) {
 			this.body.setFixedRotation(val);
 		}
 
@@ -1398,8 +1406,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		set d(val) {
 			if (this._diameter == val) return;
 			this._diameter = val;
+
 			let prevShape = this.shape;
-			if (prevShape != &#x27;circle&#x27; &amp;&amp; prevShape != &#x27;box&#x27;) {
+			if (this.body &amp;&amp; prevShape != &#x27;circle&#x27; &amp;&amp; prevShape != &#x27;box&#x27;) {
 				throw new Error(&#x27;Invalid assignment to diameter on a non-circle or non-box sprite&#x27;);
 			}
 			if (prevShape == &#x27;box&#x27;) {
@@ -1525,6 +1534,8 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				this.x += this.vel.x;
 				this.y += this.vel.y;
 			}
+			if (this.xLock) this.y = this.previousPosition.y;
+			if (this.yLock) this.y = this.previousPosition.y;
 			for (let prop in this.mouse) {
 				if (this.mouse[prop] == -1) this.mouse[prop] = 0;
 			}
@@ -1540,6 +1551,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			else if (this.body) {
 				for (let fxt = this.fixtureList; fxt; fxt = fxt.getNext()) {
 					this._drawFixture(fxt);
+				}
+			} else {
+				this.p.stroke(120);
+				if (this.shape == &#x27;box&#x27;) {
+					this.p.rect(0, 0, this.w, this.h);
+				} else if (this.shape == &#x27;circle&#x27;) {
+					this.p.circle(0, 0, this.d);
 				}
 			}
 		}
@@ -1689,8 +1707,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		moveTowards(destX, destY, tracking) {
 			if (!destX &amp;&amp; !destY) return;
 			tracking ??= 0.1;
-			this.vel.x = (destX - this.x) * tracking * this.tileSize;
-			this.vel.y = (destY - this.y) * tracking * this.tileSize;
+			if (destX !== undefined &amp;&amp; destX !== null) {
+				this.vel.x = (destX - this.x) * tracking * this.tileSize;
+			}
+			if (destY !== undefined &amp;&amp; destY !== null) {
+				this.vel.y = (destY - this.y) * tracking * this.tileSize;
+			}
 		}
 
 		/**
@@ -1999,83 +2021,83 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			return &#x27;s&#x27; + this.idNum;
 		}
 
-		createJoint(type, { body }, props, anchor) {
-			let j;
-			const bodyA = this;
-			j = {
-				bodyA: this.body,
-				bodyB: body,
-				length: props.length != undefined ? props.length / plScale : null,
-				frequencyHz: props.frequencyHz,
-				dampingRatio: props.dampingRatio,
-				collideConnected: props.collideConnected,
-				maxLength: props.maxLength != undefined ? props.maxLength / plScale : null,
-				userData: props.userData,
-				lengthA: props.lengthA != undefined ? props.lengthA / plScale : null,
-				lengthB: props.lengthB != undefined ? props.lengthB / plScale : null,
-				ratio: props.ratio,
-				groundAnchorA: props.groundAnchorA ? scaleTo(props.groundAnchorA) : new pl.Vec2(0, 0),
-				groundAnchorB: props.groundAnchorB ? scaleTo(props.groundAnchorB) : new pl.Vec2(0, 0),
-				enableLimit: props.enableLimit,
-				enableMotor: props.enableMotor,
-				lowerAngle: props.lowerAngle,
-				maxMotorTorque: props.maxMotorTorque,
-				maxMotorForce: props.maxMotorForce,
-				motorSpeed: props.motorSpeed,
-				referenceAngle: props.referenceAngle,
-				upperAngle: props.upperAngle,
-				maxForce: props.maxForce,
-				maxTorque: props.maxTorque,
-				localAxisA: props.localAxisA,
-				upperTranslation: props.upperTranslation ? props.upperTranslation / plScale : 1,
-				lowerTranslation: props.lowerTranslation ? props.lowerTranslation / plScale : 1,
-				angularOffset: props.angularOffset,
-				joint1: props.joint1,
-				joint2: props.joint2,
-				correctionFactor: props.correctionFactor,
-				linearOffset: props.linearOffset ? scaleTo(props.linearOffset) : new pl.Vec2(0, 0)
-			};
-			if (anchor) {
-				j.localAnchorA = bodyA.body.getLocalPoint(scaleTo(anchor));
-				j.localAnchorB = body.getLocalPoint(scaleTo(anchor));
-			} else {
-				j.localAnchorA = props.localAnchorA ? scaleTo(props.localAnchorA) : new pl.Vec2(0, 0);
-				j.localAnchorB = props.localAnchorB ? scaleTo(props.localAnchorB) : new pl.Vec2(0, 0);
-			}
-			if (type == &#x27;distance&#x27;) {
-				j = pl.DistanceJoint(j);
-			} else if (type == &#x27;pulley&#x27;) {
-				j = pl.PulleyJoint(j);
-			} else if (type == &#x27;wheel&#x27;) {
-				j = pl.WheelJoint(j);
-			} else if (type == &#x27;rope&#x27;) {
-				j = pl.RopeJoint(j);
-			} else if (type == &#x27;weld&#x27;) {
-				j = pl.WeldJoint(j);
-			} else if (type == &#x27;revolute&#x27;) {
-				j = pl.RevoluteJoint(j);
-			} else if (type == &#x27;gear&#x27;) {
-				j = pl.GearJoint(j);
-			} else if (type == &#x27;friction&#x27;) {
-				j = pl.FrictionJoint(j);
-			} else if (type == &#x27;motor&#x27;) {
-				j = pl.MotorJoint(j);
-			} else if (type == &#x27;prismatic&#x27;) {
-				j = pl.PrismaticJoint(j);
-			} else if (type == &#x27;mouse&#x27;) {
-				/*j = new box2d.b2MouseJointDef();
-            j.bodyA = bodyA!=null?bodyA.body:b2world.CreateBody(new box2d.b2BodyDef());
-            j.bodyB = bodyB.body;
-            j.target = b2scaleTo(props.xy);
-            j.collideConnected = true;
-            j.maxForce = props.maxForce||(1000.0 * bodyB.body.GetMass());
-            j.frequencyHz = props.frequency||5;  // Try a value less than 5 (0 for no elasticity)
-            j.dampingRatio = props.damping||0.9; // Ranges between 0 and 1 (1 for no springiness)
-            bodyB.body.SetAwake(true);
-            bodyA=bodyB;*/
-			}
-			return world.createJoint(j);
-		}
+		// createJoint(type, { body }, props, anchor) {
+		// 	let j;
+		// 	const bodyA = this;
+		// 	j = {
+		// 		bodyA: this.body,
+		// 		bodyB: body,
+		// 		length: props.length != undefined ? props.length / plScale : null,
+		// 		frequencyHz: props.frequencyHz,
+		// 		dampingRatio: props.dampingRatio,
+		// 		collideConnected: props.collideConnected,
+		// 		maxLength: props.maxLength != undefined ? props.maxLength / plScale : null,
+		// 		userData: props.userData,
+		// 		lengthA: props.lengthA != undefined ? props.lengthA / plScale : null,
+		// 		lengthB: props.lengthB != undefined ? props.lengthB / plScale : null,
+		// 		ratio: props.ratio,
+		// 		groundAnchorA: props.groundAnchorA ? scaleTo(props.groundAnchorA) : new pl.Vec2(0, 0),
+		// 		groundAnchorB: props.groundAnchorB ? scaleTo(props.groundAnchorB) : new pl.Vec2(0, 0),
+		// 		enableLimit: props.enableLimit,
+		// 		enableMotor: props.enableMotor,
+		// 		lowerAngle: props.lowerAngle,
+		// 		maxMotorTorque: props.maxMotorTorque,
+		// 		maxMotorForce: props.maxMotorForce,
+		// 		motorSpeed: props.motorSpeed,
+		// 		referenceAngle: props.referenceAngle,
+		// 		upperAngle: props.upperAngle,
+		// 		maxForce: props.maxForce,
+		// 		maxTorque: props.maxTorque,
+		// 		localAxisA: props.localAxisA,
+		// 		upperTranslation: props.upperTranslation ? props.upperTranslation / plScale : 1,
+		// 		lowerTranslation: props.lowerTranslation ? props.lowerTranslation / plScale : 1,
+		// 		angularOffset: props.angularOffset,
+		// 		joint1: props.joint1,
+		// 		joint2: props.joint2,
+		// 		correctionFactor: props.correctionFactor,
+		// 		linearOffset: props.linearOffset ? scaleTo(props.linearOffset) : new pl.Vec2(0, 0)
+		// 	};
+		// 	if (anchor) {
+		// 		j.localAnchorA = bodyA.body.getLocalPoint(scaleTo(anchor));
+		// 		j.localAnchorB = body.getLocalPoint(scaleTo(anchor));
+		// 	} else {
+		// 		j.localAnchorA = props.localAnchorA ? scaleTo(props.localAnchorA) : new pl.Vec2(0, 0);
+		// 		j.localAnchorB = props.localAnchorB ? scaleTo(props.localAnchorB) : new pl.Vec2(0, 0);
+		// 	}
+		// 	if (type == &#x27;distance&#x27;) {
+		// 		j = pl.DistanceJoint(j);
+		// 	} else if (type == &#x27;pulley&#x27;) {
+		// 		j = pl.PulleyJoint(j);
+		// 	} else if (type == &#x27;wheel&#x27;) {
+		// 		j = pl.WheelJoint(j);
+		// 	} else if (type == &#x27;rope&#x27;) {
+		// 		j = pl.RopeJoint(j);
+		// 	} else if (type == &#x27;weld&#x27;) {
+		// 		j = pl.WeldJoint(j);
+		// 	} else if (type == &#x27;revolute&#x27;) {
+		// 		j = pl.RevoluteJoint(j);
+		// 	} else if (type == &#x27;gear&#x27;) {
+		// 		j = pl.GearJoint(j);
+		// 	} else if (type == &#x27;friction&#x27;) {
+		// 		j = pl.FrictionJoint(j);
+		// 	} else if (type == &#x27;motor&#x27;) {
+		// 		j = pl.MotorJoint(j);
+		// 	} else if (type == &#x27;prismatic&#x27;) {
+		// 		j = pl.PrismaticJoint(j);
+		// 	} else if (type == &#x27;mouse&#x27;) {
+		// 		/*j = new box2d.b2MouseJointDef();
+		//         j.bodyA = bodyA!=null?bodyA.body:b2world.CreateBody(new box2d.b2BodyDef());
+		//         j.bodyB = bodyB.body;
+		//         j.target = b2scaleTo(props.xy);
+		//         j.collideConnected = true;
+		//         j.maxForce = props.maxForce||(1000.0 * bodyB.body.GetMass());
+		//         j.frequencyHz = props.frequency||5;  // Try a value less than 5 (0 for no elasticity)
+		//         j.dampingRatio = props.damping||0.9; // Ranges between 0 and 1 (1 for no springiness)
+		//         bodyB.body.SetAwake(true);
+		//         bodyA=bodyB;*/
+		// 	}
+		// 	return this.p.world.createJoint(j);
+		// }
 
 		/**
 		 * Checks if the the sprite is colliding with another sprite or a group.
@@ -2520,26 +2542,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		}
 
 		/**
-		 * Objects are passed by reference so to have different sprites
-		 * using the same animation you need to clone it.
-		 *
-		 * @private
-		 * @return {SpriteAnimation} A clone of the current animation
-		 */
-		clone() {
-			let myClone = new SpriteAnimation(); //empty
-			myClone.spriteSheet = this.spriteSheet;
-			myClone.images = this.images.slice();
-			myClone.offset.x = this.offset.x;
-			myClone.offset.y = this.offset.y;
-			myClone.frameDelay = this.frameDelay;
-			myClone.playing = this.playing;
-			myClone.looping = this.looping;
-			myClone.rotation = this.rotation;
-			return myClone;
-		}
-
-		/**
 		 * Draws the animation at coordinate x and y.
 		 * Updates the frames automatically.
 		 *
@@ -2865,10 +2867,13 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			// by default for allSprites it is set to true, for all other groups it is undefined
 			this.shouldCull;
 
-			this.idNum = groupsCreated;
-			groupsCreated++;
+			this.idNum = 0;
 
-			if (this.p.world) this.p.world.groups[this.idNum] = this;
+			if (this.p.world) {
+				this.idNum = this.p.world.groupsCreated;
+				this.p.world.groups[this.idNum] = this;
+				this.p.world.groupsCreated++;
+			}
 
 			let _this = this;
 
@@ -3257,13 +3262,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 				let args = [...arguments];
 				let name, ani;
 				if (args[0] instanceof SpriteAnimation) {
-					// ani = args[0].clone();
 					ani = args[0];
 					name = ani.name || &#x27;default&#x27;;
 					ani.name = name;
 				} else if (args[1] instanceof SpriteAnimation) {
 					name = args[0];
-					// ani = args[1].clone();
 					ani = args[1];
 					ani.name = name;
 				} else {
@@ -3359,6 +3362,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			this.palettes = this.p.world?.palettes || [];
 
 			this.groups = [this.p.allSprites];
+			this.groupsCreated = 1;
+			this.spritesCreated = 0;
+			this.contacts = [];
 
 			this.on(&#x27;begin-contact&#x27;, this._beginContact);
 			this.on(&#x27;end-contact&#x27;, this._endContact);
@@ -3418,11 +3424,11 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			// log(a, b);
 			let cb = _findContactCB(contactType, a, b);
 			if (cb) {
-				contacts.push([cb, a, b]);
+				this.contacts.push([cb, a, b]);
 				return;
 			}
 			cb = _findContactCB(contactType, b, a);
-			if (cb) contacts.push([cb, b, a]);
+			if (cb) this.contacts.push([cb, b, a]);
 		}
 
 		_endContact(contact) {
@@ -3697,83 +3703,17 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 		// 2nd and 3rd arguments are velocity and position iterations
 		this.world.step(timeStep || 1 / 60, velocityIterations || 8, positionIterations || 3);
 
-		for (let c of contacts) {
+		for (let c of this.world.contacts) {
 			if (typeof c[0] == &#x27;function&#x27;) {
 				c[0](c[1], c[2]);
 			}
 		}
-		contacts = [];
+		this.world.contacts = [];
 
 		for (let s of this.allSprites) {
 			s.update();
 		}
 		this.p5play.autoUpdateSprites = false;
-
-		if (!this.p5play.mouseTracking) return;
-
-		let sprites = p5.prototype.getSpritesAt(this.camera.mouse.x, this.camera.mouse.y);
-		sprites.sort((a, b) =&gt; (a.layer - b.layer) * -1);
-
-		let uiSprites = p5.prototype.getSpritesAt(this.mouse.x, this.mouse.y, this.allSprites, false);
-		uiSprites.sort((a, b) =&gt; (a.layer - b.layer) * -1);
-
-		sprites = sprites.concat(uiSprites);
-
-		let ms;
-		if (this.mouse.pressing()) {
-			if (!this.p5play.mouseSprite?.mouse.draggable) {
-				// if sprite is being dragged,
-				// it should be dragged behind sprites on higher layers
-				for (let s of sprites) {
-					if (s == this.p5play.mouseSprite) {
-						ms = s;
-						break;
-					}
-				}
-			} else {
-				ms = this.p5play.mouseSprite;
-			}
-			// mouse press is being held
-			if (ms) {
-				ms.mouse.left = this.mouse.left;
-				ms.mouse.x = ms.x - this.mouse.x;
-				ms.mouse.y = ms.y - this.mouse.y;
-			} else if (sprites.length) {
-				ms = sprites[0];
-				ms.mouse.left = 1;
-				// old mouse sprite (if there was one) is no longer being pressed
-				if (this.p5play.mouseSprite) {
-					this.p5play.mouseSprite.mouse.left = 0;
-					this.p5play.mouseSprite.mouse.draggable = false;
-				}
-				this.p5play.mouseSprite = ms;
-			}
-		}
-
-		for (let s of sprites) {
-			s.mouse.hover++;
-		}
-
-		for (let s of this.p5play.mouseSprites) {
-			if ((!this.p5play.mouseSprite?.mouse.draggable || s != ms) &amp;&amp; !sprites.includes(s)) {
-				s.mouse.hover = -1;
-				s.mouse.left = 0;
-				s.mouse.draggable = false;
-			}
-		}
-		this.p5play.mouseSprites = sprites;
-
-		if (this.mouse.left == -1 &amp;&amp; this.p5play.mouseSprite) {
-			// mouse released on the sprite only if it&#x27;s being
-			// hovered over
-			if (this.p5play.mouseSprite.mouse.hover &gt; 0) {
-				this.p5play.mouseSprite.mouse.left = -1;
-			} else {
-				this.p5play.mouseSprite.mouse.left = 0;
-				this.p5play.mouseSprite.mouse.draggable = false;
-			}
-			this.p5play.mouseSprite = null;
-		}
 	};
 
 	/**
@@ -4273,7 +4213,9 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	let _keyIsDown = this.keyIsDown;
 
 	/**
-	 * Check if key is down.
+	 * Use kb.pressing(keyName) instead.
+	 *
+	 * Check if user is pressing a key.
 	 *
 	 * @method keyIsDown
 	 * @param {string} keyName
@@ -4281,24 +4223,6 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 */
 	this.keyIsDown = function (keyName) {
 		return _keyIsDown.call(pInst, getKeyCode(keyName));
-	};
-
-	/**
-	 * Use keyIsDown instead.
-	 *
-	 * @deprecated
-	 * @method isKeyDown
-	 */
-	this.isKeyDown = function (keyName) {
-		return pInst.keyIsDown(keyName);
-	};
-
-	/**
-	 * Same as keyIsDown
-	 * @method keyDown
-	 */
-	this.keyDown = function (keyName) {
-		return pInst.keyIsDown(keyName);
 	};
 
 	const _createCanvas = this.createCanvas;
@@ -4489,6 +4413,18 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	 */
 	this.camera = new Camera();
 
+	/**
+	 * Root class for storing the state of inputs (mouse, keyboard,
+	 * gamepads).
+	 *
+	 * -2 means input was pressed and released on the same frame
+	 * -1 means input was released
+	 * 0 means input is not pressed
+	 * 1 means input was pressed
+	 * &gt;1 means input is still being pressed
+	 * 12 means input was held, pressed for 12 frames
+	 * &gt;12 means input was held, pressed for 12 or more frames
+	 */
 	class InputDevice {
 		constructor() {}
 
@@ -4500,12 +4436,12 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		pressed(inp) {
 			inp ??= this.default;
-			return this[inp] == 1;
+			return this[inp] == 1 || this[inp] == -2;
 		}
 
 		pressing(inp) {
 			inp ??= this.default;
-			return this[inp] &gt; 0;
+			return this[inp] &gt; 0 || this[inp] == -2;
 		}
 
 		held(inp) {
@@ -4520,7 +4456,7 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 
 		released(inp) {
 			inp ??= this.default;
-			return this[inp] == -1;
+			return this[inp] == -1 || this[inp] == -2;
 		}
 	}
 
@@ -4537,6 +4473,10 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			inp ??= this.default;
 			this.draggable = true;
 			return this[inp] &gt;= 12;
+		}
+
+		get isOnCanvas() {
+			return this.x &gt;= 0 &amp;&amp; this.x &lt; pInst.width &amp;&amp; this.y &gt;= 0 &amp;&amp; this.y &lt; pInst.height;
 		}
 	}
 
@@ -4560,6 +4500,59 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 			return this.hover == -1;
 		}
 	}
+
+	const _onmousedown = this._onmousedown;
+
+	this._onmousedown = function (e) {
+		let btn = &#x27;left&#x27;;
+		if (e.button === 1) btn = &#x27;center&#x27;;
+		else if (e.button === 2) btn = &#x27;right&#x27;;
+
+		this.mouse[btn]++;
+
+		let ms;
+		if (this.p5play.mouseSprites.length) {
+			ms = this.p5play.mouseSprites[0];
+			ms.mouse[btn] = 1;
+			// old mouse sprite didn&#x27;t have the mouse released on it
+			// so it just gets set to 0 (not pressed)
+			if (this.p5play.mouseSprite) {
+				this.p5play.mouseSprite.mouse[btn] = 0;
+				if (btn == &#x27;left&#x27;) {
+					this.p5play.mouseSprite.mouse.draggable = false;
+				}
+			}
+			this.p5play.mouseSprite = ms;
+		}
+
+		_onmousedown.call(this, e);
+	};
+
+	const _onmouseup = this._onmouseup;
+
+	this._onmouseup = function (e) {
+		let btn = &#x27;left&#x27;;
+		if (e.button === 1) btn = &#x27;center&#x27;;
+		else if (e.button === 2) btn = &#x27;right&#x27;;
+
+		if (this.mouse[btn] &gt; 1) this.mouse[btn] = -1;
+		else this.mouse[btn] = -2;
+
+		if (this.p5play.mouseSprite) {
+			if (this.p5play.mouseSprite.mouse.hover &gt; 0) {
+				if (this.p5play.mouseSprite.mouse[btn] &gt; 1) {
+					this.p5play.mouseSprite.mouse[btn] = -1;
+				} else {
+					this.p5play.mouseSprite.mouse[btn] = -2;
+				}
+			} else {
+				this.p5play.mouseSprite.mouse[btn] = 0;
+				this.p5play.mouseSprite.mouse.draggable = false;
+			}
+		}
+
+		_onmouseup.call(this, e);
+	};
 
 	/**
 	 * 
@@ -4594,11 +4587,30 @@ p5.prototype.registerMethod(&#x27;init&#x27;, function p5PlayInit() {
 	class KeyBoard extends InputDevice {
 		constructor() {
 			super();
+			this.default = &#x27; &#x27;;
 		}
 	}
 
 	this.kb = new KeyBoard();
 	this.keyboard = this.kb;
+
+	const _onkeydown = this._onkeydown;
+
+	this._onkeydown = function (e) {
+		if (!this.kb[e.key] || this.kb[e.key] &lt; 0) {
+			this.kb[e.key] = 1;
+		}
+		_onkeydown.call(this, e);
+	};
+
+	const _onkeyup = this._onkeyup;
+
+	this._onkeyup = function (e) {
+		if (this.kb[e.key] &gt; 0) this.kb[e.key] = -1;
+		else this.kb[e.key] = -2;
+
+		_onkeyup.call(this, e);
+	};
 
 	class Contro extends InputDevice {
 		constructor() {
@@ -4741,32 +4753,88 @@ p5.prototype.registerMethod(&#x27;pre&#x27;, function () {
 	if (this.frameCount == 1) {
 		// this stops the right click menu from appearing
 		this.canvas.addEventListener(&#x27;contextmenu&#x27;, (event) =&gt; event.preventDefault());
-
-		const _mousePressed = this.mousePressed;
-
-		this.mousePressed = function () {
-			if (this.mouseButton == this.LEFT) this.mouse.left = 1;
-			else if (this.mouseButton == this.CENTER) this.mouse.center = 1;
-			else if (this.mouseButton == this.RIGHT) this.mouse.right = 1;
-			if (_mousePressed) _mousePressed.call(this, ...arguments);
-		};
 	}
 });
 
 // called after each p5.js draw function call
 p5.prototype.registerMethod(&#x27;post&#x27;, function p5playPostDraw() {
-	if (this.mouse.left == -1) this.mouse.left = 0;
-	if (this.mouse.center == -1) this.mouse.center = 0;
-	if (this.mouse.right == -1) this.mouse.right = 0;
+	for (let btn of [&#x27;left&#x27;, &#x27;center&#x27;, &#x27;right&#x27;]) {
+		if (this.mouse[btn] &lt; 0) this.mouse[btn] = 0;
+		else if (this.mouse[btn] &gt; 0) this.mouse[btn]++;
 
-	if (this.mouseIsPressed) {
-		if (this.mouseButton == this.LEFT) this.mouse.left++;
-		else if (this.mouseButton == this.CENTER) this.mouse.center++;
-		else if (this.mouseButton == this.RIGHT) this.mouse.right++;
-	} else {
-		this.mouse.left = this.mouse.left &gt; 0 ? -1 : 0;
-		this.mouse.center = this.mouse.center &gt; 0 ? -1 : 0;
-		this.mouse.right = this.mouse.right &gt; 0 ? -1 : 0;
+		if (this.p5play.mouseSprite) {
+			if (this.p5play.mouseSprite.mouse[btn] &lt; 0) {
+				this.p5play.mouseSprite.mouse[btn] = 0;
+			}
+		}
+	}
+
+	for (let k in this.kb) {
+		if (this.kb[k] &lt; 0) this.kb[k] = 0;
+		else if (this.kb[k] &gt; 0) this.kb[k]++;
+	}
+
+	if (this.p5play.mouseTracking) {
+		if (this.p5play.mouseSprite) {
+			let val = 0;
+			for (let btn of [&#x27;left&#x27;, &#x27;center&#x27;, &#x27;right&#x27;]) {
+				val += this.p5play.mouseSprite.mouse[btn];
+			}
+			if (val == 0) this.p5play.mouseSprite = null;
+		}
+
+		let sprites = p5.prototype.getSpritesAt(this.camera.mouse.x, this.camera.mouse.y);
+		sprites.sort((a, b) =&gt; (a.layer - b.layer) * -1);
+
+		let uiSprites = p5.prototype.getSpritesAt(this.mouse.x, this.mouse.y, this.allSprites, false);
+		uiSprites.sort((a, b) =&gt; (a.layer - b.layer) * -1);
+
+		sprites = sprites.concat(uiSprites);
+
+		let ms;
+		if (this.mouse.pressing(&#x27;left&#x27;) || this.mouse.pressing(&#x27;center&#x27;) || this.mouse.pressing(&#x27;right&#x27;)) {
+			// mouse sprite is not draggable
+			if (!this.p5play.mouseSprite?.mouse.draggable) {
+				// if sprite is being dragged,
+				// it should be dragged behind sprites on higher layers
+				for (let s of sprites) {
+					if (s == this.p5play.mouseSprite) {
+						ms = s;
+						break;
+					}
+				}
+			} else {
+				ms = this.p5play.mouseSprite;
+			}
+			if (ms) {
+				// mouse press is being held
+				ms.mouse.left = this.mouse.left;
+				ms.mouse.center = this.mouse.center;
+				ms.mouse.right = this.mouse.right;
+				ms.mouse.x = ms.x - this.mouse.x;
+				ms.mouse.y = ms.y - this.mouse.y;
+			} else if (this.p5play.mouseSprite) {
+				this.p5play.mouseSprite.mouse.left = 0;
+				this.p5play.mouseSprite.mouse.center = 0;
+				this.p5play.mouseSprite.mouse.right = 0;
+				this.p5play.mouseSprite.mouse.draggable = false;
+			}
+		}
+
+		for (let s of sprites) {
+			s.mouse.hover++;
+		}
+
+		for (let s of this.p5play.mouseSprites) {
+			if ((!this.p5play.mouseSprite?.mouse.draggable || s != ms) &amp;&amp; !sprites.includes(s)) {
+				s.mouse.hover = -1;
+				s.mouse.left = 0;
+				s.mouse.center = 0;
+				s.mouse.right = 0;
+				s.mouse.draggable = false;
+			}
+		}
+		this.p5play.mouseSprites = sprites;
 	}
 
 	if (!this.allSprites.length) return;
