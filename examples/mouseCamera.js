@@ -28,6 +28,9 @@ function draw() {
 	if (s1.mouse.pressed()) {
 		s1.rotation += 10;
 	}
+	if (s1.mouse.pressed('right')) {
+		s1.rotation -= 10;
+	}
 
 	s1.draw();
 
@@ -42,6 +45,9 @@ function draw() {
 	}
 
 	if (s2.mouse.pressed()) {
+		s2.rotation += 10;
+	}
+	if (s2.mouse.pressed('right')) {
 		s2.rotation -= 10;
 	}
 

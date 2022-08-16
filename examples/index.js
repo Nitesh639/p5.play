@@ -102,7 +102,7 @@ let examples = {
 	},
 	'User Input': {
 		mouseEvents: 'mouse events on sprites',
-		keyPresses: 'keyboard and mouse input [TODO]'
+		keyPresses: 'keyboard and mouse input'
 	},
 	Camera: {
 		camera: 'using the virtual camera',

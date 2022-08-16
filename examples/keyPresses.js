@@ -36,15 +36,19 @@ function draw() {
 		asterisk.ani = 'normal';
 	}
 
-	if (kb.pressed('x') || mouse.pressed('left') || contro.pressed('a')) {
+	if (kb.pressed('x') || mouse.pressed('left')) {
 		asterisk.jump();
 	}
 
-	if (kb.released('z') || mouse.released('right')) {
-		ghost.rotationSpeed = 0;
+	if (kb.pressing('z') || mouse.pressing('right')) {
+		ghost.rotationSpeed = 4;
 	}
 
 	if (kb.holding('z') || mouse.holding('right')) {
 		ghost.rotationSpeed = -7;
+	}
+
+	if (kb.released('z') || mouse.released('right')) {
+		ghost.rotationSpeed = 0;
 	}
 }

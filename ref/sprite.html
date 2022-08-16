@@ -21,6 +21,7 @@
 		<a href="group.html">Group</a>
 		<a href="sprite_animation.html">SpriteAnimation</a>
 		<a href="tiles.html">Tiles</a>
+		<a href="camera.html">Camera</a>
 		<a href="joints.html">Joints</a>
 	</nav>
 	<div class="main">
@@ -267,10 +268,73 @@ function draw() {
 							</script>
 		</div>
 		<div class="big break"></div>
+		<div>
+			<h2>Create Sprites faster</h2>
+			<p>Inside the Sprite constructor, <code>new Sprite()</code>, you can specify the sprite's position, size, and
+				collider
+				type.</p>
+			<p>As you saw on the first Sprite reference page, adding these inputs to the constructor is optional. But, if you
+				do want to set the sprite's size in the constructor you'll need to also set it's position before the size.</p>
+			<p>
+				By default, if no inputs are given to the Sprite constructor, new sprites are positioned at the center of the
+				canvas, with a width and height of 50 pixels, and a dynamic collider.
+			</p>
+			<script type="text/p5" name="default sprite" lines="3" horiz>
+function setup() {
+	new Sprite();
+}
+
+function draw() {
+	clear();
+}
+					</script>
+		</div>
+		<div class="minis horiz">
+			<script type="text/p5" name="Ooo!" horiz lines="18">
+let box, circle;
+
+function setup() {
+	createCanvas(50, 200);
+	world.gravity.y = 10;
+
+	//             	( x,  y,  w,  h, collider)
+	box = new Sprite(25, 70, 10, 90, 'static');
+	// same as setting the values separately
+	// box.x = 25;
+	// box.y = 60;
+	// box.width = 10;
+	// box.height = 90;
+	// box.collider = 'static';
+
+	// 					 	     ( x,   y,  d, collider)
+	circle = new Sprite(25, 140, 10, 'static');
+}
+
+function draw() {
+	clear();
+}
+					</script>
+			<script type="text/p5" name="dynamic and static colliders" lines="10" horiz>
+let ball, floor;
+
+function setup() {
+	createCanvas(100, 160);
+	world.gravity.y = 10;
+	
+	ball = new Sprite(50, 30, 50);
+
+	floor = new Sprite(50, 155, 400, 5, 'static');
+}
+
+function draw() {
+	clear();
+}
+					</script>
+		</div>
+		<div class="big break"></div>
 
 		<footer>
-			<div><a href="../docs/classes/Sprite.html">View the full Sprite class
-					documentation</a></div>
+			<div>To unlock the second page of the Sprite reference you must read all the other reference pages!</div>
 		</footer>
 		<div class="big break"></div>
 		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
@@ -281,6 +345,7 @@ function draw() {
 	</div>
 
 	<script src="p5-mini.js"></script>
+	<script src="pageCounter.js"></script>
 </body>
 
 </html>

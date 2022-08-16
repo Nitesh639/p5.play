@@ -141,6 +141,9 @@ p {
 	text-align: center;
 }
 
+footer span {
+	font-size: 0.9em;
+}
 .text-small {
 	font-size: 0.8em;
 }

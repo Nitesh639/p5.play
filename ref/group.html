@@ -21,6 +21,7 @@
 		<a href="group.html" class="active">Group</a>
 		<a href="sprite_animation.html">SpriteAnimation</a>
 		<a href="tiles.html">Tiles</a>
+		<a href="camera.html">Camera</a>
 		<a href="joints.html">Joints</a>
 	</nav>
 	<div class="main">
@@ -31,7 +32,21 @@
 				could
 				contain coin sprites that the player can collect.
 			</p>
-			<p>...reference page in progress. Coming soon!</p>
+		</div>
+		<div>
+			<script type="text/p5">
+let player, items;
+
+function setup() {
+	createCanvas(400, 400);
+
+	player = new Sprite();
+
+	items = new Group();
+	for (let i = 0; i < 10; i++) {
+
+}
+</script>
 		</div>
 		<div class="big break"></div>
 		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
@@ -40,4 +55,9 @@
 		</div>
 		<div class="break"></div>
 	</div>
+
+	<script src="p5-mini.js"></script>
+	<script src="pageCounter.js"></script>
 </body>
+
+</html>
