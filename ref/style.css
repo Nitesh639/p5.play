@@ -85,7 +85,7 @@ p {
 
 .main > .break {
 	width: 100%;
-	height: 1%;
+	height: 20px;
 }
 
 .big.break {

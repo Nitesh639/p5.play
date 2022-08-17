@@ -28,15 +28,17 @@
 		<div>
 			<h2>What is a Group?</h2>
 			<p>
-				In p5.play a Group is a collection of sprites with similar traits and
+				In p5.play a Group is an array of sprites with similar traits and
 				behaviors. For example the dots in Pac-Man!
 			</p>
 			<p>
-				In the mini example, the color of the sprite's shape is yellow for each new dots sprite that gets created.
+				In the "dots" mini example, the color of the sprite's shape is yellow for
+				each new dots sprite that's created.
 			</p>
 		</div>
-		<div>
-			<script type="text/p5" name="dots" lines="10">
+		<script type="text/p5" name="dots" lines="12" base-0>
+let dots;
+
 function setup() {
 	createCanvas(500, 50);
 
@@ -51,15 +53,79 @@ function setup() {
 function draw() {
 	clear();
 }
-			</script>
-		</div>
-		<div class="big break"></div>
-		<!-- <div>
-			<h2></h2>
+		</script>
+		<div class="break"></div>
+		<div>
 			<p>
-				When you change the
+				You can access a sprite in a group by index just like with standard
+				JavaScript arrays.
 			</p>
-		</div> -->
+		</div>
+		<script type="text/p5" name="green dot" base="0">
+dots[5].shapeColor = 'green';
+		</script>
+		<div class="break"></div>
+		<div>
+			<p>
+				Changing the property of a group will change that property
+				for all of the sprites in the group.
+			</p>
+		</div>
+		<script type="text/p5" name="green dots" base="0">
+dots.shapeColor = 'green';
+		</script>
+		<div class="big break"></div>
+		<div>
+			<h2>Property functions</h2>
+		</div>
+		<script type="text/p5" name="throw gems" horiz>
+let player, gems;
+
+function setup() {
+	createCanvas(160, 296);
+
+	gems = new Group();
+	gems.diameter = 10;
+	gems.x = () => random(0, width);
+	gems.y = () => random(0, height);
+	gems.amount = 20;
+
+	player = new Sprite();
+}
+
+function draw() {
+	clear();
+	player.moveTowards(mouse.x, mouse.y);
+}
+		</script>
+		<div class="break"></div>
+		<div>
+			<h2>Group overlap</h2>
+		</div>
+		<script type="text/p5" name="collect gems" horiz>
+let player, gems;
+
+function setup() {
+	createCanvas(160, 352);
+
+	gems = new Group();
+	gems.diameter = 10;
+	gems.x = () => random(0, width);
+	gems.y = () => random(0, height);
+	gems.amount = 20;
+
+	player = new Sprite();
+
+	player.overlap(gems, (player, gem) => {
+		gem.remove();
+	});
+}
+
+function draw() {
+	clear();
+	player.moveTowards(mouse.x, mouse.y);
+}
+				</script>
 		<div class="big break"></div>
 		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
 			version of p5.play?
