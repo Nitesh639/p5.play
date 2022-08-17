@@ -56,9 +56,9 @@ function draw() {
 		ghost.ani = 'floating';
 	}
 	if (ghost.vel.x < 0) {
-		ghost.mirrorX = true;
+		ghost.mirror.x = true;
 	} else {
-		ghost.mirrorX = false;
+		ghost.mirror.x = false;
 	}
 
 	// a camera is created automatically at the beginning

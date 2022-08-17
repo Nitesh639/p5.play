@@ -92,10 +92,10 @@ function draw() {
 function keyPressed() {
 	if (key == 'a') {
 		player.ani = 'walk';
-		player.mirrorX = true;
+		player.mirror.x = true;
 	} else if (key == 'd') {
 		player.ani = 'walk';
-		player.mirrorX = false;
+		player.mirror.x = false;
 	}
 	if (key == 'w') {
 		player.ani = 'jump';

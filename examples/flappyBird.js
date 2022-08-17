@@ -63,7 +63,7 @@ function draw() {
 			if (pipeH < 200) {
 				pipeH = height - (height - GROUND_Y) - (pipeH + MIN_OPENING);
 				pipe = createSprite(bird.position.x + width, pipeH / 2 - 100, 80, pipeH);
-				pipe.mirrorY(-1);
+				pipe.mirror.y(-1);
 				pipe.addImage(pipeImg);
 				pipes.add(pipe);
 			}

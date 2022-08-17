@@ -14,7 +14,7 @@
 </head>
 
 <body>
-	<nav>
+	<nav id="topNav">
 		<a href="../index.html" class="active"><img src="../logo.svg" class="logo">p5.play</a>
 		<span>:</span>
 		<a href="sprite.html">Sprite</a>
@@ -23,8 +23,8 @@
 		<a href="tiles.html">Tiles</a>
 		<a href="camera.html">Camera</a>
 	</nav>
-	<div class="main">
-		<div class="top big break"></div>
+	<div class="top break"></div>
+	<div id="page-0" class="page">
 		<div>
 			<h2>What is a Group?</h2>
 			<p>
@@ -32,8 +32,8 @@
 				behaviors. For example the dots in Pac-Man!
 			</p>
 			<p>
-				In the "dots" mini example, the color of the sprite's shape is yellow for
-				each new dots sprite that's created.
+				In the "dots" mini example, each new dots sprite inherits the
+				dots group shape color, which is set to yellow.
 			</p>
 		</div>
 		<script type="text/p5" name="dots" lines="12" base-0>
@@ -54,7 +54,6 @@ function draw() {
 	clear();
 }
 		</script>
-		<div class="break"></div>
 		<div>
 			<p>
 				You can access a sprite in a group by index just like with standard
@@ -64,7 +63,6 @@ function draw() {
 		<script type="text/p5" name="green dot" base="0">
 dots[5].shapeColor = 'green';
 		</script>
-		<div class="break"></div>
 		<div>
 			<p>
 				Changing the property of a group will change that property
@@ -74,35 +72,22 @@ dots[5].shapeColor = 'green';
 		<script type="text/p5" name="green dots" base="0">
 dots.shapeColor = 'green';
 		</script>
-		<div class="big break"></div>
+		<div>
+			<p>
+				You can even move all the sprites in a group at the same time!
+			</p>
+		</div>
+		<script type="text/p5" name="moving dots" base="0">
+dots.moveTowards(null, mouse.y);
+		</script>
+	</div>
+	<div id="page-1" class="page">
 		<div>
 			<h2>Property functions</h2>
+			<p>When you set a sprite property in a group with a function, each new sprite created using that group will use
+				the function to evaluate the property.</p>
 		</div>
 		<script type="text/p5" name="throw gems" horiz>
-let player, gems;
-
-function setup() {
-	createCanvas(160, 296);
-
-	gems = new Group();
-	gems.diameter = 10;
-	gems.x = () => random(0, width);
-	gems.y = () => random(0, height);
-	gems.amount = 20;
-
-	player = new Sprite();
-}
-
-function draw() {
-	clear();
-	player.moveTowards(mouse.x, mouse.y);
-}
-		</script>
-		<div class="break"></div>
-		<div>
-			<h2>Group overlap</h2>
-		</div>
-		<script type="text/p5" name="collect gems" horiz>
 let player, gems;
 
 function setup() {
@@ -112,30 +97,62 @@ function setup() {
 	gems.diameter = 10;
 	gems.x = () => random(0, width);
 	gems.y = () => random(0, height);
-	gems.amount = 20;
+	gems.amount = 80;
 
 	player = new Sprite();
-
-	player.overlap(gems, (player, gem) => {
-		gem.remove();
-	});
 }
 
 function draw() {
 	clear();
 	player.moveTowards(mouse.x, mouse.y);
 }
-				</script>
-		<div class="big break"></div>
-		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
-			version of p5.play?
-			<a href="../v2/index.html">Click here</a>.
+		</script>
+		<div>
+			<p>When evaluating a group sprite's property you can even use its index.</p>
+			<p>i is the index of the sprite in the group, it's the input parameter given to group property functions when
+				they are evaluated.</p>
 		</div>
-		<div class="break"></div>
+		<div>
+			<h2>Group overlap</h2>
+		</div>
+		<script type="text/p5" name="collect gems" horiz>
+let player, gems;
+
+function setup() {
+	createCanvas(160, 456);
+
+	gems = new Group();
+	gems.diameter = 10;
+	gems.x = () => random(0, width);
+	gems.y = () => random(0, height);
+	gems.amount = 80;
+
+	player = new Sprite();
+
+	player.overlap(gems, collect);
+}
+
+function collect(player, gem) {
+	gem.remove();
+}
+
+function draw() {
+	clear();
+	player.moveTowards(mouse.x, mouse.y);
+}
+			</script>
 	</div>
 
+	<div class="break"></div>
+	<nav id="pageNav"></nav>
+	<div class="break"></div>
+	<footer class="text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
+		version of p5.play?
+		<a href="../v2/index.html">Click here</a>.
+	</footer>
+
+	<script src="ref.js"></script>
 	<script src="p5-mini.js"></script>
-	<script src="pageCounter.js"></script>
 </body>
 
 </html>

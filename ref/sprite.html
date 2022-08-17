@@ -11,11 +11,6 @@
 	<script src="../v3/planck.js"></script>
 	<script src="../v3/p5.play.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/ace.min.js"></script>
-	<script>
-		window.p5m = {
-			autoLoad: false
-		}
-	</script>
 </head>
 
 <body>
@@ -28,7 +23,7 @@
 		<a href="tiles.html">Tiles</a>
 		<a href="camera.html">Camera</a>
 	</nav>
-	<div class="top big break"></div>
+	<div class="top break"></div>
 	<div id="page-0" class="page">
 		<div>
 			<h2>What is a sprite?</h2>
@@ -87,12 +82,12 @@ function draw() {
 			</div>
 			<div>
 				<script type="text/p5" name="velocity.x" base="1">
-				sprite.vel.x = cos(frameCount);
+				sprite.vel.x = cos(frame);
 			</script>
 			</div>
 			<div>
 				<script type="text/p5" name="velocity.y">
-				sprite.vel.y = cos(frameCount);
+				sprite.vel.y = cos(frame);
 			</script>
 			</div>
 			<div>
@@ -132,7 +127,7 @@ sprite.shapeColor = c;
 			<div>
 				<script type="text/p5" name="speed">
 sprite.direction = 45;
-sprite.speed = cos(frameCount);
+sprite.speed = cos(frame);
 			</script>
 			</div>
 			<div>
@@ -385,22 +380,25 @@ function draw() {
 }
 		</script>
 	</div>
+	<div id="page-5" class="page">
+		<div>
+			<h2>Chain and Polygon Colliders</h2>
+			<p>In addition to rectangle and circle colliders you can also make chains of lines and polygons!</p>
+			<p>Chains can be made with a list of vertexes or with line lengths and angles.</p>
+			<p>Examples coming soon!</p>
+		</div>
+	</div>
 
-	<div class="big break"></div>
-
+	<div class="break"></div>
 	<nav id="pageNav"></nav>
-
-	<div class="big break"></div>
-
+	<div class="break"></div>
 	<footer class="text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
 		version of p5.play?
 		<a href="../v2/index.html">Click here</a>.
 	</footer>
-	<div class="break"></div>
 
-	<script src="p5-mini.js"></script>
-	<script src="pageCounter.js"></script>
 	<script src="ref.js"></script>
+	<script src="p5-mini.js"></script>
 </body>
 
 </html>
