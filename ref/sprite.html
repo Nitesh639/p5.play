@@ -219,7 +219,7 @@ function setup() {
 
 	player = new Sprite();
 	player.diameter = 50;
-	player.x = 100;
+	player.x = 400;
 
 	block = new Sprite();
 }
@@ -327,7 +327,7 @@ function draw() {
 		</div>
 		<div class="big break"></div>
 		<div>
-			<h2>Overlap</h2>
+			<h2>Sprite overlap</h2>
 			<p>Sprites collide by default but they can also overlap!</p>
 		</div>
 		<div>
@@ -346,25 +346,58 @@ function draw() {
 }
 					</script>
 		</div>
+		<div class="break"></div>
 		<div>
-			<script type="text/p5" name="overlap" horiz lines="16">
-let player, coin;
+			<script type="text/p5" name="pillar stomp!" horiz>
+let player, pillar;
 
 function setup() {
-	createCanvas(200, 200);
+	createCanvas(100, 400);
+	world.gravity.y = 10;
 
-	coin = new Sprite();
-	coin.x = 150;
-	coin.diameter = 10;
-	coin.shapeColor = 'yellow';
+	pillar = new Sprite(50, 400, 30, 600, 'static');
 
-	player = new Sprite();
+	player = new Sprite(50, 0, 50);
+
+	player.collide(pillar, stomp);
+}
+
+function stomp() {
+	if (player.vel.y < -0.9) {
+		pillar.h -= 52;
+	}
 }
 
 function draw() {
 	clear();
+	if (mouse.pressed()) {
+		player.vel.y = -5;
+	}
 }
 			</script>
+		</div>
+		<div>
+			<script type="text/p5" name="overlap collect">
+let player, coin;
+
+function setup() {
+	createCanvas(500, 100);
+
+	coin = new Sprite(400, 50, 30);
+	coin.shapeColor = 'yellow';
+
+	player = new Sprite(50, 50);
+	
+	player.overlap(coin, () => coin.remove());
+}
+
+function draw() {
+	clear();
+	if (mouse.isOnCanvas) {
+		player.moveTowards(mouse.x, mouse.y);
+	}
+}
+					</script>
 		</div>
 		<div class="big break"></div>
 

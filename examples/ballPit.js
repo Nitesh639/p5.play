@@ -47,10 +47,8 @@ function setup() {
 function draw() {
 	background(220);
 	status();
-}
 
-function mousePressed() {
-	circles.direction = 90;
+	if (mouse.pressed()) circles.direction = 90;
 }
 
 function status() {

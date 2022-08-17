@@ -26,67 +26,40 @@
 	<div class="main">
 		<div class="top big break"></div>
 		<div>
-			<h2>Grouping sprites</h2>
-			<p>In p5.play a Group is a collection of sprites with similar traits and behaviors. For example, a coins group
-				could
-				contain coin sprites that the player can collect.
+			<h2>What is a Group?</h2>
+			<p>
+				In p5.play a Group is a collection of sprites with similar traits and
+				behaviors. For example the dots in Pac-Man!
+			</p>
+			<p>
+				In the mini example, the color of the sprite's shape is yellow for each new dots sprite that gets created.
 			</p>
 		</div>
 		<div>
-			<script type="text/p5" name="coins" lines="12">
-let coins;
-
+			<script type="text/p5" name="dots" lines="10">
 function setup() {
 	createCanvas(500, 50);
 
-	coins = new Group();
-	coins.shapeColor = 'yellow';
-
-	// create 26 new coins in a line
+	dots = new Group();
+	dots.shapeColor = 'yellow';
+	
 	for (let i = 0; i < 26; i++) {
-		new coins.Sprite(i * 20, 25, 10);
+		new dots.Sprite(i * 20, 25, 10);
 	}
 }
 
 function draw() {
 	clear();
 }
-</script>
+			</script>
 		</div>
-		<div>
-			<!-- <script type="text/p5" name="coins">
-let player, coins;
-console.log('hi');
-
-function setup() {
-	createCanvas(500, 50);
-
-	coins = new Group();
-	coins.shapeColor = 'yellow';
-
-	for (let i = 0; i < 26; i++) {
-		new coins.Sprite(i * 20, 25, 10);
-	}
-
-	player = new Sprite(450, 25, 40);
-
-	player.overlap(coins, collectCoin);
-}
-
-function collectCoin(player, coin) {
-	coin.remove();
-}
-
-function draw() {
-	clear();
-	text('Press the a key to move the sprite left', 6, 12);
-	if (!mouse.isOnCanvas) return;
-	if (kb.pressing('a')) player.vel.x = -5;
-	else if (kb.pressing('d')) player.vel.x = 5;
-	else player.vel.x = 0;
-}
-			</script> -->
-		</div>
+		<div class="big break"></div>
+		<!-- <div>
+			<h2></h2>
+			<p>
+				When you change the
+			</p>
+		</div> -->
 		<div class="big break"></div>
 		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
 			version of p5.play?
