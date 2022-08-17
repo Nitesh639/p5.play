@@ -11,10 +11,15 @@
 	<script src="../v3/planck.js"></script>
 	<script src="../v3/p5.play.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.8.1/ace.min.js"></script>
+	<script>
+		window.p5m = {
+			autoLoad: false
+		}
+	</script>
 </head>
 
 <body>
-	<nav>
+	<nav id="topNav">
 		<a href="../index.html" class="active"><img src="../logo.svg" class="logo">p5.play</a>
 		<span>:</span>
 		<a href="sprite.html" class="active">Sprite</a>
@@ -23,8 +28,8 @@
 		<a href="tiles.html">Tiles</a>
 		<a href="camera.html">Camera</a>
 	</nav>
-	<div class="main">
-		<div class="top big break"></div>
+	<div class="top big break"></div>
+	<div id="page-0" class="page">
 		<div>
 			<h2>What is a sprite?</h2>
 			<p>A sprite is a ghost!</p>
@@ -69,7 +74,6 @@ function draw() {
 		</script>
 			</div>
 		</div>
-		<div class="break"></div>
 		<div class="minis">
 			<div>
 				<script type="text/p5" name="x">
@@ -137,7 +141,8 @@ sprite.speed = cos(frameCount);
 			</script>
 			</div>
 		</div>
-		<div class="big break"></div>
+	</div>
+	<div id="page-1" class="page">
 		<div>
 			<h2>Sprite physics</h2>
 			<p>A sprite's collider is used to detect collisions with other sprites.</p>
@@ -171,11 +176,10 @@ function draw() {
 }
 					</script>
 		</div>
-		<div class="break"></div>
 		<div class="minis">
 			<div>
 				<script type="text/p5" name="bounciness" base="2">
-// number between 0 and 1
+// scale of 0 to 1
 ball.bounciness = 1;
 						</script>
 			</div>
@@ -199,7 +203,8 @@ floor.collider = 'dynamic';
 						</script>
 			</div>
 		</div>
-		<div class="big break"></div>
+	</div>
+	<div id="page-2" class="page">
 		<div>
 			<h2>Sprite movement</h2>
 			<p>There are a few ways to move a sprite. Note that directly changing a sprite's position teleports it.
@@ -210,8 +215,7 @@ floor.collider = 'dynamic';
 			</p>
 			<p>Use your mouse to interact with these mini-sketches!</p>
 		</div>
-		<div>
-			<script type="text/p5" name="idle player" lines="11" base-3>
+		<script type="text/p5" name="idle player" lines="11" base-3>
 let player, block;
 
 function setup() {
@@ -227,41 +231,28 @@ function setup() {
 function draw() {
 	clear();
 }
-					</script>
-		</div>
-		<div class="break"></div>
-		<div class="minis horiz">
-			<div>
-				<script type="text/p5" name="teleport" base="3">
+		</script>
+		<script type="text/p5" name="teleport" base="3">
 if (mouse.pressed()) {
 	player.x = mouse.x;
 	player.y = mouse.y;
 }
-						</script>
-			</div>
-			<div>
-				<script type="text/p5" name="moveTowards" base="3">
-player.moveTowards(mouse.x, mouse.y);
-				</script>
-			</div>
-		</div>
-		<div class="minis horiz">
-			<div>
-				<script type="text/p5" name="move" base="3">
-if (mouse.held()) {
-	player.move(mouse.x, mouse.y, 8);
-}
-						</script>
-			</div>
-			<div>
-				<script type="text/p5" name="velocity" base="3">
+		</script>
+		<script type="text/p5" name="velocity" base="3">
 if (kb.pressing('a')) player.vel.x = -5;
 else if (kb.pressing('d')) player.vel.x = 5;
 else player.vel.x = 0;
-			</script>
-			</div>
-		</div>
-		<div class="big break"></div>
+		</script>
+		<script type="text/p5" name="moveTowards" base="3">
+player.moveTowards(mouse.x, mouse.y);
+				</script>
+		<script type="text/p5" name="move" base="3">
+if (mouse.held()) {
+	player.move(mouse.x, mouse.y, 8);
+}
+		</script>
+	</div>
+	<div id="page-3" class="page">
 		<div>
 			<h2>Create Sprites faster</h2>
 			<p>Inside the Sprite constructor, <code>new Sprite()</code>, you can specify the sprite's position, size, and
@@ -307,31 +298,31 @@ function setup() {
 function draw() {
 	clear();
 }
-					</script>
+			</script>
 			<script type="text/p5" name="ball on the floor" lines="10" horiz>
 let ball, floor;
 
 function setup() {
-	createCanvas(100, 160);
+	createCanvas(80, 160);
 	world.gravity.y = 10;
 	
-	ball = new Sprite(50, 30, 50);
+	ball = new Sprite(40, 30, 50);
 
-	floor = new Sprite(50, 155, 400, 5, 'static');
+	floor = new Sprite(40, 155, 80, 5, 'static');
 }
 
 function draw() {
 	clear();
 }
-					</script>
+			</script>
 		</div>
-		<div class="big break"></div>
+	</div>
+	<div id="page-4" class="page">
 		<div>
 			<h2>Sprite overlap</h2>
 			<p>Sprites collide by default but they can also overlap!</p>
 		</div>
-		<div>
-			<script type="text/p5" name="overlap" horiz lines="8">
+		<script type="text/p5" name="overlap" horiz lines="8">
 function setup() {
 	createCanvas(200, 128);
 
@@ -344,20 +335,17 @@ function setup() {
 function draw() {
 	clear();
 }
-					</script>
-		</div>
-		<div class="break"></div>
-		<div>
-			<script type="text/p5" name="pillar stomp!" horiz>
+		</script>
+		<script type="text/p5" name="pillar stomp!" horiz>
 let player, pillar;
 
 function setup() {
-	createCanvas(100, 400);
+	createCanvas(60, 480);
 	world.gravity.y = 10;
 
-	pillar = new Sprite(50, 400, 30, 600, 'static');
+	pillar = new Sprite(30, 480, 30, 720, 'static');
 
-	player = new Sprite(50, 0, 50);
+	player = new Sprite(30, 0, 50);
 
 	player.collide(pillar, stomp);
 }
@@ -374,10 +362,8 @@ function draw() {
 		player.vel.y = -5;
 	}
 }
-			</script>
-		</div>
-		<div>
-			<script type="text/p5" name="overlap collect">
+		</script>
+		<script type="text/p5" name="overlap collect">
 let player, coin;
 
 function setup() {
@@ -397,23 +383,24 @@ function draw() {
 		player.moveTowards(mouse.x, mouse.y);
 	}
 }
-					</script>
-		</div>
-		<div class="big break"></div>
-
-		<footer>
-			<div>To unlock the second page of the Sprite reference you must read all the other reference pages!</div>
-		</footer>
-		<div class="big break"></div>
-		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
-			version of p5.play?
-			<a href="../v2/index.html">Click here</a>.
-		</div>
-		<div class="break"></div>
+		</script>
 	</div>
+
+	<div class="big break"></div>
+
+	<nav id="pageNav"></nav>
+
+	<div class="big break"></div>
+
+	<footer class="text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
+		version of p5.play?
+		<a href="../v2/index.html">Click here</a>.
+	</footer>
+	<div class="break"></div>
 
 	<script src="p5-mini.js"></script>
 	<script src="pageCounter.js"></script>
+	<script src="ref.js"></script>
 </body>
 
 </html>

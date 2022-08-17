@@ -76,7 +76,8 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			else div.className += ' vert';
 			div.id = 'p5m-' + id;
 			div.style = script.style.cssText;
-			script.replaceWith(div);
+			script.after(div);
+			this.elem = div;
 
 			let title = document.createElement('div');
 			title.className = 'p5m-title';
@@ -121,6 +122,7 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			editor.setOptions({
 				minLines: 1,
 				maxLines: lines,
+				// fontSize: '14px',
 				showFoldWidgets: false,
 				showGutter: props.gutter || false,
 				tabSize: 2,
@@ -168,13 +170,28 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 		}
 
 		reset() {}
-	}
 
-	let els = [...document.getElementsByTagName('script')];
-	for (let el of els) {
-		let head = el.outerHTML.slice(0, 30);
-		if (head.includes('text/p5')) {
-			p5m.minis.push(new MiniEditor(el, p5m.minis.length));
+		remove() {
+			this.sketch.remove();
+			this.editor.destroy();
+			this.editor.container.remove();
+			this.elem.remove();
 		}
 	}
+
+	p5m.loadMinis = function (elem) {
+		elem = elem || document;
+		let els = [...elem.getElementsByTagName('script')];
+		for (let el of els) {
+			let head = el.outerHTML.slice(0, 30);
+			if (head.includes('text/p5')) {
+				p5m.minis.push(new MiniEditor(el, p5m.minis.length));
+			}
+		}
+	};
+
+	if (p5m.autoLoad !== false) p5m.autoLoad = true;
+	if (p5m.autoLoad) p5m.loadMinis();
+
+	p5m.ready();
 });
