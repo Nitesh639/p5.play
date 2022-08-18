@@ -4,18 +4,17 @@
 	"contributors": [
 		"quinton-ashley <qashto@gmail.com>"
 	],
-	"description": "A website for p5.play",
+	"description": "Redirects to p5play.org",
 	"dependencies": {
 		"yuidocjs": "^0.10.2"
 	},
 	"license": "LGPL-2.1",
 	"homepage": "https://github.com/molleindustria/p5.play/tree/gh-pages",
 	"scripts": {
-		"docs": "yuidoc .;rm docs/assets/favicon.ico|rm docs/assets/favicon.ico;cp favicon.ico docs/assets/favicon.ico|cp favicon.png docs/assets/favicon.png",
 		"v": "npm version patch --force",
 		"V": "npm version minor --force",
 		"version": "git add -A",
 		"postversion": "git push"
 	},
-	"version": "1.1.120"
+	"version": "1.1.121"
 }
