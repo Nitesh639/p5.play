@@ -14,7 +14,7 @@
 </head>
 
 <body>
-	<nav>
+	<nav id="topNav">
 		<a href="index.html" class="active"><img src="logo.svg" class="logo">p5.play</a>
 		<span>:</span>
 		<a href="ref/sprite.html">Learn</a>
@@ -27,8 +27,9 @@
 				src="https://static.npmjs.com/1996fcfdf7ca81ea795f67f093d7f449.png" alt="npm"></a>
 		<a href=""></a>
 	</nav>
-	<div class="main">
-		<div class="top big break"></div>
+	<div class="top big break"></div>
+
+	<div class="page" style="display: flex;">
 		<div>
 			<h3>
 				<a href="https://github.com/molleindustria/p5.play" style="font-size: 48px;">p5.play</a> is a 2D game engine
@@ -58,9 +59,7 @@
 					href="https://www.npmjs.com/package/p5.play">npm</a>.
 			</p>
 		</div>
-		<div class="minis horiz">
-			<div>
-				<script type="text/p5" name="tumbler" base-0 no-editor>
+		<script type="text/p5" name="tumbler" base-0 no-editor>
 let tumbler, x, y, sides, len, angle;
 
 function setup() {
@@ -104,32 +103,34 @@ function dropSprite() {
 function mousePressed() {
 	dropSprite();
 }
-	</script>
-			</div>
-		</div>
-		<div class="big break"></div>
-		<footer>
-			<div>
-				Currently led by <strong>Quinton Ashley</strong> |
-				<a href="http://quintos.org/" target="_blank">quintos.org</a> |
-				<a href="https://twitter.com/qashto" target="_blank">@qashto</a>
-			</div>
-			<div>
-				Initiated by <strong>Paolo Pedercini</strong> |
-				<a href="http://molleindustria.org/" target="_blank">molleindustria.org</a> |
-				<a href="https://twitter.com/molleindustria" target="_blank">@molleindustria</a>
-			</div>
-			<div><span>
-					Huge thanks to Bradley C. Buchanan, Chayarat Wangweera, Zhiyuan Guo, Aarnav Gupta, Richard Chen, and
-					Carter Noa!</span></div>
-		</footer>
-		<div class="big break"></div>
-		<div class="double text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
-			version of p5.play?
-			<a href="v2/index.html">Click here</a>.
-		</div>
-		<div class="break"></div>
+		</script>
 	</div>
+
+	<div class="break"></div>
+
+	<div class="credits">
+		<div>
+			Currently led by <strong>Quinton Ashley</strong> |
+			<a href="http://quintos.org/" target="_blank">quintos.org</a> |
+			<a href="https://twitter.com/qashto" target="_blank">@qashto</a>
+		</div>
+		<div>
+			Initiated by <strong>Paolo Pedercini</strong> |
+			<a href="http://molleindustria.org/" target="_blank">molleindustria.org</a> |
+			<a href="https://twitter.com/molleindustria" target="_blank">@molleindustria</a>
+		</div>
+		<div>
+			<span>
+				Huge thanks to Bradley C. Buchanan, Chayarat Wangweera, Zhiyuan Guo, Aarnav Gupta, Richard Chen, and
+				Carter Noa!
+			</span>
+		</div>
+	</div>
+	<div class="break"></div>
+	<footer class="text-small">Created by Quinton Ashley (@quinton-ashley) Copyright 2022. Looking for the legacy
+		version of p5.play?
+		<a href="../v2/index.html">Click here</a>.
+	</footer>
 
 	<script src="ref/p5-mini.js"></script>
 </body>
