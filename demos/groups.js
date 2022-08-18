@@ -2,7 +2,9 @@
 
 let clouds, ghosts, asterisk;
 
-function preload() {
+function setup() {
+	createCanvas(800, 400);
+
 	// Most games have sprites that have similar properties and behaviors,
 	// such as the ghosts in PacMan. Use sprite groups to easily create
 	// sprites that have the same traits as other sprites in the group.
@@ -36,10 +38,6 @@ function preload() {
 
 		new clouds.Sprite(random(0, 800), random(0, 400));
 	}
-}
-
-function setup() {
-	createCanvas(800, 400);
 }
 
 function draw() {
