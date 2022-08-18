@@ -47,6 +47,7 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 
 	class MiniEditor {
 		constructor(script, id) {
+			this.id = id;
 			let code = script.innerHTML.trim();
 
 			let attrs = script.getAttributeNames();
@@ -90,11 +91,22 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			title.append(span);
 			div.append(title);
 
-			if (!props['no-editor']) {
+			if (!props['no-editor'] && props['editor-btn']) {
 				let editBtn = document.createElement('button');
 				editBtn.className = 'p5m-edit';
 				editBtn.innerHTML = '{ }';
-				editBtn.onclick = () => this.editor.focus();
+				editBtn.onclick = () => {
+					let ed = document.getElementById('p5m-editor-' + id);
+					let pr = document.getElementById('p5m-preview-' + id);
+					if (ed.style.display == 'none') {
+						ed.style.display = 'block';
+						pr.style.width = 'unset';
+						this.editor.focus();
+					} else {
+						pr.style.width = '100%';
+						ed.style.display = 'none';
+					}
+				};
 				title.append(editBtn);
 			}
 
@@ -108,13 +120,14 @@ ace.config.loadModule('ace/ext/language_tools', function () {
 			div.append(main);
 
 			let preview = document.createElement('div');
+			preview.id = 'p5m-preview-' + id;
 			preview.className = 'p5m-preview';
 			main.append(preview);
 			this.preview = preview;
 
 			let ed = document.createElement('div');
-			ed.className = 'p5m-editor';
 			ed.id = 'p5m-editor-' + id;
+			ed.className = 'p5m-editor';
 			ed.innerHTML = code;
 			main.append(ed);
 

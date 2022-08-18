@@ -20,7 +20,6 @@ a:hover {
 nav {
 	font-size: 24px;
 	font-weight: bold;
-	padding-top: 8px;
 	user-select: none;
 }
 
@@ -55,6 +54,10 @@ nav a {
 nav a.active,
 nav a:hover {
 	color: #ed225d;
+}
+
+#topNav {
+	padding-top: 8px;
 }
 
 #topNav a.active,
